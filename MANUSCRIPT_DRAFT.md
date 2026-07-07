@@ -1217,17 +1217,41 @@ architecture.
    population) and managed mango horticulture is an unvalidated domain-transfer assumption
    in this study. Whether field-DBH-derived labels (e.g., Chave et al., 2014) would reduce
    the allometric tautology R², and by how much, is not established here.
-3. **Partial census:** detected crowns represent 14–29% of the true tree population,
-   biased toward larger, more isolated crowns. Results are not representative of small or
-   understorey trees.
-4. **Non-linear proxies:** PDS is a linear (r²-based) measure; non-linear crown-area
+3. **Partial census:** detected density (57.5 trees/ha) falls within a verified
+   Bengaluru-specific reference range (19.95–127.06 trees/ha; Section II) rather than
+   below it as an earlier draft, using a miscited reference, claimed — but that range
+   itself spans a factor of ~6.4× between a city-wide average and a single comparable
+   campus, so it bounds plausibility without pinning down an exact completeness
+   percentage. Detection is known to be biased toward larger, more isolated crowns by
+   construction (minimum area/circularity filtering, Section IV-A); results are not
+   representative of small or understorey trees regardless of where the true count
+   falls in that range.
+4. **The AGB label is itself a deterministic function of the geometry this paper
+   tests for over-reliance on.** Every GKVK AGB value is `exp(a + b·ln(area))` —
+   crown area explains 99.7% of label variance by construction (Table I), not as an
+   empirical finding. This is the precondition that makes RPPT's residualization
+   approach necessary in the first place, but it also means no feature at GKVK can be
+   validated against a label that is independent of crown geometry: RPPT's residual
+   target is itself only a proxy for "genuine biological signal," not a direct
+   biological measurement. A feature with real RBIS>0 at GKVK has been shown to
+   correlate with what OLS regression leaves unexplained after removing area and
+   diameter — a strictly weaker claim than "correlates with field-measured biomass."
+   Zero field-measured AGB exists anywhere in this dataset (a field campaign — even a
+   modest destructive or non-destructive DBH/height subsample — is the single
+   highest-value future addition to this line of work, not closeable with existing
+   data). This limitation does not invalidate the paper's proxy-detection claims
+   (Gabor genuinely fails to predict what OLS-on-geometry cannot already predict,
+   regardless of whether that residual is "true biology"), but it does mean RPPT
+   currently diagnoses *geometry-independence*, not *biological validity*, and the
+   two should not be conflated when reading this paper's results.
+5. **Non-linear proxies:** PDS is a linear (r²-based) measure; non-linear crown-area
    mediation is only indirectly probed here via the multi-model benchmark and the
    nonlinear-baseline check, not via a dedicated non-linear PDS analogue (e.g., a
    mutual-information-based test).
-5. **Radiometric preprocessing validity:** DOS-1 was applied to a commercial basemap
+6. **Radiometric preprocessing validity:** DOS-1 was applied to a commercial basemap
    product without confirmed at-sensor radiance documentation (Section II); we treat this
    step as a heuristic normalization, not a validated physical correction.
-6. **GSD generalization tested once, at small scale, inconclusively:** the boundary-edge-
+7. **GSD generalization tested once, at small scale, inconclusively:** the boundary-edge-
    density mechanism (Section IV-C) was tested across three Gabor kernel sizes at GKVK's
    0.30 m GSD, and, in Section V-J, at a real, much finer ReforesTree GSD (~1.2 cm) on
    n=100 crowns from one tile. That test found no positive Gabor R² in either direction —
@@ -1235,17 +1259,14 @@ architecture.
    underlying allometric tautology at that site is itself weak (Section VI-B). Whether the
    mechanism's *magnitude* (as opposed to its mere presence) transfers across GSDs remains
    genuinely untested at adequate statistical power.
-7. **Incomplete nonlinear-baseline sensitivity coverage:** the nonlinear-baseline
+8. **Incomplete nonlinear-baseline sensitivity coverage:** the nonlinear-baseline
    robustness check (Section V-E) was run for three of seven feature groups (Gabor, VI
    ensemble, json_exg); the "full", "geometry", and "spectral_only" groups' RF-based LSI
    values (Table II) are discussed qualitatively in Section VI-E but not directly
    re-verified against a nonlinear baseline.
-8. **Permutation testing scope:** permutation significance tests (Section IV-F) use Ridge
+9. **Permutation testing scope:** permutation significance tests (Section IV-F) use Ridge
    only, for computational tractability at n=10,483; we do not report permutation p-values
    for the tree-ensemble models.
-9. **Crown-detection determinism unverified:** we have not re-run the crown detection
-   pipeline on the same input tile to confirm bit-identical output, a basic reproducibility
-   check flagged in REPRODUCIBILITY_RPPT_PAPER.md but not completed in this revision.
 10. **Pseudoreplication / effective sample size not corrected:** all reported CIs and
     p-values (Sections IV-F, V-B–D, V-I) treat n=10,483 crowns as independent observations
     via row-level bootstrap and permutation. Crowns are spatially clustered (same tile,
@@ -1519,7 +1540,11 @@ bootstrap resampling and permutation tests use `numpy.random.default_rng(seed=42
 model seeds (RandomForestRegressor, XGBRegressor, LGBMRegressor, ElasticNet) are
 `random_state=42` throughout except where seed variation is the object of study. Repeat
 execution of `run_leakage_diagnostics.py` was verified byte-identical across two
-consecutive runs on the same environment (see `REPRODUCE.md`).
+consecutive runs on the same environment (see `REPRODUCE.md`). **Crown-detection
+determinism** was also verified this session: `run_gkvk_isprs.py` was run twice on the
+same input imagery and produced n=10,483 crowns identically both times (~207–250s per
+run on an 8-core CPU) — the basic reproducibility check `REPRODUCIBILITY_RPPT_PAPER.md`
+had previously flagged as outstanding is now closed.
 
 **Environment:** exact package versions from the environment used to generate this
 revision's numbers are pinned in `requirements-lock.txt` (generated via `pip freeze`).
