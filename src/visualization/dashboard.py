@@ -44,6 +44,7 @@ def main():
         page = st.radio(
             "Select Phase",
             [
+                "GKVK Real-Data Study (RPPT)",
                 "Overview",
                 "Vegetation Segmentation",
                 "Crown Detection",
@@ -54,7 +55,9 @@ def main():
             ],
         )
 
-    if page == "Overview":
+    if page == "GKVK Real-Data Study (RPPT)":
+        _gkvk_real_study_page()
+    elif page == "Overview":
         _overview_page()
     elif page == "Vegetation Segmentation":
         _segmentation_page()
@@ -70,8 +73,93 @@ def main():
         _validation_page()
 
 
+def _gkvk_real_study_page():
+    import streamlit as st
+
+    st.header("GKVK Bengaluru — Real-Data RPPT Study")
+    st.success(
+        "All numbers on this page are computed from real ESRI World Imagery "
+        "(0.3 m GSD) over the GKVK Bengaluru campus and real crown detections "
+        "— **no synthetic or simulated data**. This is the evidence base for "
+        "MANUSCRIPT_DRAFT.md. (The other pages in this sidebar visualize a "
+        "separate synthetic-data smoke test of the generic 8-phase pipeline "
+        "skeleton and are not manuscript evidence.)"
+    )
+
+    report_path = Path("outputs/gkvk/reports/gkvk_isprs_report.json")
+    if not report_path.exists():
+        st.warning("Run `python scripts/run_gkvk_isprs.py` first to generate this report.")
+        return
+    report = load_results(str(report_path))
+
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric("Trees detected", f"{report['total_trees']:,}")
+    col2.metric("Area", f"{report['area_ha']:.1f} ha")
+    col3.metric("Total AGB", f"{report['total_agb_Mg']:,.1f} Mg")
+    col4.metric("Total carbon", f"{report['total_carbon_MgC']:,.1f} MgC")
+
+    st.metric("Mean carbon density", f"{report['carbon_density_mean_MgC_ha']:.2f} MgC/ha",
+               help=f"IPCC 2006 Table 4.7 reference range: "
+                    f"{report['accuracy']['carbon_plausibility']['reference_range_MgC_ha']} MgC/ha "
+                    f"(within range: {report['accuracy']['carbon_plausibility']['within_reference']})")
+
+    st.subheader("Species composition")
+    import pandas as pd
+    sp_df = pd.DataFrame([
+        {"Species": sp, "Count": v["count"], "Carbon (MgC)": round(v["total_carbon_MgC"], 1),
+         "95% CI": f"[{v['ci_lower_MgC']:.0f}, {v['ci_upper_MgC']:.0f}]"}
+        for sp, v in report.get("by_species", {}).items()
+    ])
+    st.dataframe(sp_df, use_container_width=True)
+
+    st.subheader("Detection density plausibility")
+    dd = report["accuracy"]["detection_density"]
+    st.write(f"Detected density: **{dd['density_trees_ha']:.1f} trees/ha** "
+             f"— {dd['note']} (reference range {dd['reference_range']} trees/ha)")
+    st.caption(dd["reference_source"])
+
+    st.subheader("RPPT leakage diagnostics (Table II)")
+    leak_path = Path("outputs/gkvk/reports/leakage_diagnostics.json")
+    if leak_path.exists():
+        leak = load_results(str(leak_path))
+        rows = []
+        for gname, g in leak["groups"].items():
+            rows.append({
+                "Feature group": gname,
+                "R²_raw": g["r2_raw_agb"],
+                "R²_resid": g["r2_allometric_residuals"],
+                "LSI": g["lsi"] if g["lsi"] == g["lsi"] else "undefined (below R²_raw floor)",
+            })
+        st.dataframe(pd.DataFrame(rows), use_container_width=True)
+        st.caption(f"Allometric baseline R²={leak['allometric_baseline']['r2']:.4f}  |  "
+                   f"GRI={leak.get('gri')}")
+    else:
+        st.info("Run `python scripts/run_leakage_diagnostics.py` to populate this table.")
+
+    st.subheader("Mango-subgroup exclusion check (leakage mechanism)")
+    rob_path = Path("outputs/gkvk/reports/robustness_checks.json")
+    if rob_path.exists():
+        rob = load_results(str(rob_path))
+        mc = rob.get("mango_exclusion_check", {})
+        st.write(
+            f"Excluding {mc.get('n_excluded_mango'):,} mango crowns "
+            f"(n={mc.get('n_remaining'):,} remaining): "
+            f"json_exg_mean RBIS = **{mc.get('json_exg_rbis')}** "
+            f"(full-sample RBIS = 0.243 in Table III) — "
+            f"{'signal collapses, consistent with circular mango-label construction' if mc.get('json_exg_rbis', 1) < 0.05 else 'signal persists'}."
+        )
+    else:
+        st.info("Run `python scripts/run_robustness_checks.py` to populate this check.")
+
+
 def _overview_page():
     import streamlit as st
+    st.info(
+        "This page and the phase pages below visualize a **synthetic-data "
+        "smoke test** of the generic pipeline skeleton (orchestration/capability "
+        "check only). For the real GKVK study behind the manuscript, see the "
+        "'GKVK Real-Data Study (RPPT)' page in the sidebar."
+    )
     st.header("Project Overview")
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Phases Completed", "0/8", "0%")

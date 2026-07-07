@@ -85,11 +85,32 @@ def crown_size_distribution(crowns: List[Dict]) -> Dict:
 def detection_density(
     n_crowns: int,
     area_ha: float,
-    reference_range: Tuple[float, float] = (200.0, 800.0),
+    reference_range: Tuple[float, float] = (19.95, 127.06),
 ) -> Dict:
     """
-    Compare detected tree density with literature reference range and report
-    honest detection completeness bounds.
+    Compare detected tree density with a verified, site-relevant literature
+    reference range and report honest detection completeness bounds.
+
+    CITATION FIX: the reference range previously used here (200-800 trees/ha)
+    had no traceable source, and a separate range (50-450 trees/ha, in
+    run_statistical_validation.py) and manuscript text (200-400 trees/ha,
+    citing Singh et al. 2010) disagreed with it and, in the manuscript's
+    case, cited a study of Jaipur, not Bengaluru -- see
+    SCIENTIFIC_RECONCILIATION_REPORT.md for the audit that found this.
+
+    The default range is now anchored to two real, verified, Bengaluru-
+    specific figures from Ramachandra, Aithal, Kulkarni & Vinay (2017),
+    "Green Spaces in Bengaluru: Quantification through Geospatial
+    Techniques," Indian Forester, 143(4):307-320:
+      - Lower bound (19.95 trees/ha): Bengaluru city-wide average tree
+        density (1,478,412 trees citywide / 741 km^2).
+      - Upper bound (127.06 trees/ha): Indian Institute of Science (IISc)
+        Bengaluru campus, 178 ha, 22,616 remote-sensing-detected trees,
+        field-validated against a real ground census of 22,201 trees (~97%
+        agreement). This is the closest available real analog to GKVK
+        (also a large Bengaluru institutional/university campus, 182.41 ha)
+        found in the literature, though it is not GKVK-specific -- a direct
+        GKVK campus tree census would be strictly better if one exists.
 
     Detection completeness = detected_density / reference_density.
     Both a lower bound (vs. reference_max) and upper bound (vs. reference_min)
@@ -142,6 +163,15 @@ def detection_density(
         "estimated_true_trees_hi": int(n_crowns / completeness_lower),
         "note": note,
         "completeness_note": completeness_note,
+        "reference_source": (
+            "Ramachandra, Aithal, Kulkarni & Vinay (2017), 'Green Spaces in "
+            "Bengaluru: Quantification through Geospatial Techniques,' Indian "
+            "Forester, 143(4):307-320. Lower bound = Bengaluru city-wide average "
+            "(1,478,412 trees / 741 km^2); upper bound = IISc Bengaluru campus "
+            "(178 ha, 22,616 remote-sensing-detected trees, field-validated "
+            "against a 22,201-tree ground census, ~97% agreement) -- the closest "
+            "available real analog to GKVK's own campus, though not GKVK-specific."
+        ),
     }
 
 

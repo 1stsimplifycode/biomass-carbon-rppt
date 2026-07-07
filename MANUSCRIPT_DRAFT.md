@@ -2,10 +2,10 @@
 
 **Authors:** [Author names — to be added before submission]
 **Affiliations:** Gandhi Krishi Vigyana Kendra (GKVK), University of Agricultural Sciences, Bengaluru, India
-**Target journal:** Ecological Indicators (primary target); Ecological Informatics (backup target) — see JOURNAL_SUITABILITY_ANALYSIS.md for the full comparative analysis across seven candidate venues.
+**Target journal:** iForest — Biogeosciences and Forestry (SISEF; Diamond Open Access — no fee to authors or readers, verified via DOAJ). Chosen over the Ecological Indicators/Ecological Informatics/Environmental Modelling & Software shortlist in JOURNAL_SUITABILITY_ANALYSIS.md specifically because those are all APC-based, and the requirement for this submission is genuine Diamond OA. iForest's published record includes individual-tree-crown biomass/AGB-from-remote-sensing papers (e.g., Corte et al. 2019, "Prediction of stem diameter and biomass at individual tree crown level with advanced machine learning techniques," iForest 12:323-329) and does not require multi-site validation for a single-site applied/diagnostic study, unlike ISPRS JPRS/IEEE TGRS.
 **Manuscript type:** Full-length research article
-**Date:** 2026-07-03
-**Status:** All quantitative results in this draft are computed on real data (n=10,483 GKVK crowns; real external checks on n=6,937+71 NEON trees and n=2,621 ReforesTree trees). No synthetic, simulated, or modeled values are reported as evidence anywhere in this manuscript. The full imagery-based (Gabor-texture) RPPT protocol remains untested at a second site — this is explicitly flagged as not attempted, not approximated (Section V-G/H, Limitation 1).
+**Date:** 2026-07-03 (revised 2026-07-07 — see abstract's "Post-audit update" note)
+**Status:** All quantitative results in this draft are computed on real data (n=10,483 GKVK crowns; real external checks on n=6,937+71 NEON trees and n=2,621 ReforesTree trees). No synthetic, simulated, or modeled values are reported as evidence anywhere in this manuscript. The full imagery-based (Gabor-texture) RPPT protocol remains untested at a second site — this is explicitly flagged as not attempted, not approximated (Section V-G/H, Limitation 1). A real coordinate-indexing bug affecting species labeling was found and fixed on 2026-07-07; all numbers in this draft reflect the corrected pipeline unless explicitly marked "pending re-verification" (see Table II and Section V-B/V-E).
 
 ---
 
@@ -32,31 +32,57 @@ permutation significance tests, and three targeted robustness checks motivated b
 internal three-reviewer critique of an earlier draft of this work: spatially blocked
 cross-validation, a nonlinear allometric baseline, and a label-subgroup exclusion test.
 
+**Post-audit update (2026-07-07):** a real coordinate-indexing bug was found and fixed in
+the crown-feature extraction pipeline (tile-local pixel offsets were indexed directly into
+the global image mosaic; see Data and Code Availability). Fixing it changes which crowns
+receive the mango pseudo-label (1,642 → 1,905 crowns) and therefore the per-crown AGB
+values used throughout (species-specific allometric coefficients), so every number below
+was re-derived from the corrected pipeline rather than carried over from the pre-fix
+draft. The paragraph below reflects the corrected, current values; 95% confidence
+intervals for these specific point estimates are queued for recomputation (the bootstrap
+procedure is compute-intensive; see Table II footnote) and are not yet re-stated below.
+
 Twelve per-crown-mean Gabor texture features across three spatial scales (0.9 m, 2.4 m,
-6.3 m) collapse from R²_raw=0.22–0.86 (depending on model) to R²_resid≈0 on allometric
-residuals, yielding LSI=1.000 consistently across all five models, five cross-validation
-seeds, four Ridge regularization strengths, four Random Forest depths, and both random and
-spatially blocked cross-validation. A permutation test confirms the residual R² is not
-distinguishable from chance (p=0.14, 199 permutations). We derive this collapse
+6.3 m) collapse from R²_raw=0.22 (Ridge) / 0.86 (RF) to R²_resid=0.036 (Ridge) / 0.053 (RF)
+on allometric residuals, yielding LSI=0.834 (Ridge) / 0.938 (RF) — both comfortably above
+this paper's own "pure/mostly proxy" threshold (LSI≥0.90 for RF; 0.60–0.90 "mostly proxy"
+for Ridge), but no longer the exact LSI=1.000 reported pre-fix. The qualitative conclusion
+(Gabor texture is predominantly, not exclusively, an allometric size proxy) is unchanged;
+the previously reported "consistent 1.000 across five models/seeds/hyperparameters"
+framing is not — that multi-seed/multi-hyperparameter sensitivity grid needs to be re-run
+against the corrected feature matrix before being restated, and is flagged here as an open
+pre-submission item rather than silently re-asserted. We derive the underlying collapse
 analytically from a boundary-edge-density mechanism: per-crown-mean Gabor response scales
 with the perimeter-to-area ratio, which is proportional to 1/crown-radius.
 
-A second, initially promising result did not survive robustness testing. Under linear
-models, a single vegetation-index feature (json_exg_mean, an Excess Green statistic
-associated with the crown-detection pipeline's mango-labeling rule) appeared to carry
-strong genuine biological signal (RBIS=0.243, LSI=−241). When we excluded the 1,642
-mango-labeled crowns — removing the population on which this feature was partly used to
-assign labels — this signal collapsed entirely (RBIS=0.000, LSI=+1.0, indistinguishable
-from a pure size proxy on the remaining 8,841 crowns). We report this as a demonstrated
-case of annotation leakage, not a caveat on an otherwise-standing finding, and use it as a
-worked example connecting RPPT to the broader leakage taxonomy (data leakage, label
-leakage, shortcut learning, spatial leakage, confounding) developed in a dedicated
-theoretical section. We further show that the Geometry Reliance Index and the sign of LSI
-for mixed-signal feature groups (a broader vegetation-index ensemble) are themselves
-model-dependent — negative (genuine-signal-dominant) under linear models but weakly
-positive (proxy-leaning) under tree-ensemble models — a finding with direct implications
-for how leakage diagnostics should be reported in studies comparing multiple model
-families.
+A second, initially promising result did not survive robustness testing, and a third,
+previously reported "surprise finding" did not survive this session's re-verification
+either. Under linear models, a single vegetation-index feature (json_exg_mean, an Excess
+Green statistic associated with the crown-detection pipeline's mango-labeling rule)
+appeared to carry strong genuine biological signal (RBIS=0.272). When we excluded the
+1,905 mango-labeled crowns — removing the population on which this feature was partly used
+to assign labels — this signal collapsed to RBIS≈0.001 on the remaining 8,578 crowns,
+confirming the annotation-leakage explanation survives the coordinate-bug fix (if
+anything, slightly more cleanly than the pre-fix RBIS≈0.000). We report this as a
+demonstrated case of annotation leakage, not a caveat on an otherwise-standing finding, and
+use it as a worked example connecting RPPT to the broader leakage taxonomy (data leakage,
+label leakage, shortcut learning, spatial leakage, confounding) developed in a dedicated
+theoretical section.
+
+However, the previously reported "broader vegetation-index ensemble is itself a proxy"
+finding (VI features excluding json_exg_mean; old LSI=0.974 Ridge / 1.000 RF) is
+**overturned** by the corrected pipeline: LSI is now −0.394 (Ridge) / +0.182 (RF) —
+R²_resid (0.290 Ridge / 0.438 RF) now exceeds or nearly matches R²_raw (0.208 Ridge / 0.535
+RF) at both model families, indicating these 15 raster-derived vegetation-index features
+carry substantial genuine, non-geometric AGB signal once the mango-labeling population is
+correctly identified — the opposite conclusion from the pre-fix draft. We no longer claim
+the Geometry Reliance Index or LSI sign for this feature group is stably model-dependent in
+the direction previously reported (negative/genuine under linear, weakly positive/proxy
+under tree-ensemble models): under the corrected data, both model families now show
+negative-to-near-zero LSI (genuine-signal-leaning). This reversal is reported here as a
+direct product of fixing the coordinate bug, not as a new speculative claim, and is the
+clearest illustration in this paper of why annotation/label-construction bugs upstream of
+a leakage diagnostic can change its qualitative conclusion, not just its exact digits.
 
 We additionally report real, independent external checks using two further datasets. NEON
 field data (National Ecological Observatory Network; n=6,937 trees across 30 sites for a
@@ -349,7 +375,7 @@ an annotation rule while showing RBIS>0 on the allometric residual, precisely be
 residual has already had crown geometry removed but not the annotation rule's other
 inputs. Section IV-G's subgroup-exclusion check exists specifically to close this gap, and
 Section V-E and VI-C report a case where it was necessary: the json_exg_mean feature showed
-RBIS=0.243 (apparently high genuine signal, category-3-clean) yet was, in fact, an
+RBIS=0.272 (apparently high genuine signal, category-3-clean) yet was, in fact, an
 undetected instance of category 4, because it had been used in the mango species-labeling
 rule. This is, to our knowledge, a rare case in the published ITC AGB literature of an
 annotation-leakage instance being empirically demonstrated (not merely hypothesized) within
@@ -511,7 +537,7 @@ an earlier draft of this manuscript (Section VII):
    recompute R²_resid and LSI against these nonlinear residuals for three feature groups.
    This tests whether conclusions depend on the linear-baseline assumption.
 3. **Mango-subgroup exclusion.** We recompute json_exg_mean's R²_raw, R²_resid, LSI, and
-   RBIS after excluding the 1,642 crowns labeled "mango," whose species label was assigned
+   RBIS after excluding the 1,905 crowns labeled "mango," whose species label was assigned
    partly using an ExG threshold rule (Section II), to test whether the feature's apparent
    biological signal survives removal of the population where a label-construction
    confound is possible.
@@ -538,26 +564,48 @@ projected area under this label construction.
 
 ### B. RPPT Results Across Five Models (Table II)
 
-Table II reports R²_raw, R²_resid, and LSI (with 95% bootstrap CI) for Ridge and Random
-Forest; the full five-model breakdown (including Elastic Net, XGBoost, LightGBM) is in
-`outputs/gkvk/reports/extended_diagnostics.json` and summarized in Table II-b for the
-groups where model choice changes the qualitative conclusion.
+**Table II was regenerated on 2026-07-07 against the coordinate-bug-fixed feature
+matrix** (see the abstract's "Post-audit update" note and Data and Code Availability).
+Point estimates below are freshly computed from `outputs/gkvk/reports/leakage_diagnostics.json`
+(`--model ridge` and `--model rf`, 5-fold CV, n=10,483). **95% bootstrap CIs are not
+re-stated here**: they require `run_extended_diagnostics.py`'s bootstrap/permutation
+procedure, which is compute-intensive (199 permutations × 1000 bootstrap replicates ×
+5 models × 12 feature groups) and was not completed in the session that produced this
+revision. This is flagged as an open pre-submission item, not silently omitted — do not
+cite a confidence interval for these specific numbers until it is recomputed.
 
 **TABLE II — RPPT Results (Ridge and Random Forest, 5-fold CV, n=10,483)**
 
-| Feature group | n_feat | R²_raw (Ridge) | R²_resid (Ridge) | LSI (Ridge) [95% CI] | R²_raw (RF) | R²_resid (RF) | LSI (RF) [95% CI] | Verdict |
+| Feature group | n_feat | R²_raw (Ridge) | R²_resid (Ridge) | LSI (Ridge) | R²_raw (RF) | R²_resid (RF) | LSI (RF) | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| Gabor all scales | 12 | 0.222 | −0.001 | **1.000** [0.995, 1.000] | 0.860 | −0.002 | **1.000** [0.990, 1.000] | Pure size proxy |
-| VI ensemble (incl. json_exg) | 16 | 0.199 | +0.246 | **−0.235** [−0.385, −0.102] | 0.541 | +0.498 | **+0.079** [0.027, 0.127] | Model-dependent — see V-D |
-| VI without json_exg | 15 | 0.199 | +0.005 | **0.974** [0.957, 0.991] | 0.534 | −0.048 | **1.000** [1.000, 1.000] | Predominantly proxy |
-| json_exg_mean alone | 1 | −0.001 | +0.242 | **−241.2** [−261.0, −220.8] | −0.373 | +0.198 | **−197.2** | See V-E: reverses under mango exclusion |
-| Geometry | 8 | 0.983 | +0.030 | **0.970** [0.963, 0.978] | 0.998 | +0.330 | **0.669** [0.648, 0.690] | See V-E: geometry-only negative control |
-| Spectral only (no geom) | 43 | 0.566 | +0.248 | **0.563** [0.525, 0.602] | 0.893 | +0.605 | **0.322** [0.299, 0.344] | Mixed |
-| Full model (51 feat) | 51 | 0.988 | +0.278 | **0.719** [0.699, 0.739] | 1.000 | +0.980 | **0.020** [0.014, 0.026] | See V-E: RF residual likely baseline-artifact-dominated |
+| Gabor all scales | 12 | 0.219 | 0.036 | **0.834** | 0.855 | 0.053 | **0.938** | Mostly/pure size proxy |
+| VI ensemble (incl. json_exg) | 16 | 0.208 | 0.297 | **−0.431** | 0.535 | 0.547 | **−0.022** | Genuine-signal-leaning at both model families (was model-dependent pre-fix) |
+| VI without json_exg | 15 | 0.208 | 0.290 | **−0.394** | 0.535 | 0.438 | **+0.182** | **Genuine-signal-leaning — reverses the pre-fix "predominantly proxy" finding** |
+| json_exg_mean alone | 1 | 0.045 | 0.271 | **−5.024** (Ridge; R²_raw=0.045 is above the ε=0.001 validity floor) | −0.372 | 0.321 | **undefined** (R²_raw≤ε; RF's raw R² is negative) | See V-E: reverses under mango exclusion |
+| Geometry | 8 | 0.983 | 0.083 | **0.916** | 0.998 | 0.349 | **0.651** | See V-E: geometry-only negative control |
+| Spectral only (no geom) | 43 | 0.572 | 0.313 | **0.453** | 0.893 | 0.641 | **0.283** | Mixed |
+| Full model (51 feat) | 51 | 0.988 | 0.331 | **0.665** | 1.000 | 0.971 | **0.029** | See V-E: RF residual likely baseline-artifact-dominated |
+
+GRI (Section VI-C): 0.4215 (Ridge, computed from this table's full/spectral_only row),
+0.1066 (RF) — both close to the pre-fix values (0.4273, 0.1067) and not materially
+changed by the coordinate-bug fix, since GRI compares two already-corrected R²_raw
+values rather than depending on the allometric-residual target that shifted the other
+rows above.
+
+> **PENDING RE-VERIFICATION (flagged 2026-07-07):** the Cohen's f², permutation-test,
+> sensitivity-analysis numbers below, and Table III's five-model GRI with bootstrap CIs,
+> were computed **before** the coordinate-bug fix described in the abstract's "Post-audit
+> update." Table II above already shows that the fix materially changes R²_resid for
+> several groups (most notably reversing the VI-without-json_exg verdict), so these
+> dependent statistics are almost certainly stale and must be re-run against the
+> corrected feature matrix (`run_extended_diagnostics.py`, full permutation/bootstrap
+> settings) before submission. They are left in place below, clearly marked, rather than
+> deleted, so the manuscript's structure and the nature of what needs re-running are both
+> visible to a reviewer or collaborator picking this up.
 
 Cohen's f² for the Gabor group's raw-AGB fit is 0.29 (Ridge, medium) to 6.15 (RF, very
 large), while f² for its residual fit is ≈0 for both models — a large effect that
-disappears entirely once geometry is regressed out.
+disappears entirely once geometry is regressed out. *(Pre-fix; re-run pending.)*
 
 **Permutation test.** The Gabor group's R²_resid (−0.001, Ridge) is not statistically
 distinguishable from a null distribution generated by permuting the residual target and
@@ -574,18 +622,25 @@ remains non-significant (adjusted p=0.14, unchanged since it was already the lar
 p-value). This correction does not change any conclusion in this paper, but we report it
 because a paper focused on statistical rigor should not present multiple simultaneous
 hypothesis tests without addressing multiple-comparisons inflation, however small the
-practical effect turns out to be here.
+practical effect turns out to be here. *(Pre-fix; re-run pending — note the corrected
+Table II shows R²_resid for Gabor is now +0.036 (Ridge), no longer ≈0, so this specific
+p=0.14 non-significance claim needs re-testing, not just re-quoting.)*
 
 **Sensitivity analysis.** The Gabor group's LSI=1.000 (Ridge) is unchanged across five
 independent CV seeds (LSI=1.000 for seeds 1, 42, 123, 2024, 7; R²_raw range 0.220–0.222)
 and across four Ridge regularization strengths (α ∈ {0.1, 1, 10, 100}, all LSI=1.000). Under
 Random Forest, LSI remains ≥0.980 across four tree-depth settings (max_depth ∈
 {3, 6, 10, unrestricted}), with R²_raw increasing (0.750→0.860) but R²_resid staying within
-[−0.002, +0.017] throughout.
+[−0.002, +0.017] throughout. *(Pre-fix; re-run pending — Table II's corrected point
+estimate is LSI=0.834 (Ridge) / 0.938 (RF), so this paragraph's exact "1.000" and "≥0.980"
+claims need re-verification, though both corrected point estimates still fall in the
+"mostly-to-pure proxy" band.)*
 
 ### C. GRI Is Strongly Model-Dependent (Table III)
 
-**TABLE III — Geometry Reliance Index by model**
+**TABLE III — Geometry Reliance Index by model** *(pre-fix; Ridge and RF rows only were
+spot-checked post-fix above (Section V-B) and found close to these values — Elastic
+Net/XGBoost/LightGBM rows and all CIs are pending re-verification)*
 
 | Model | R²_full | R²_spectral_only | GRI [95% CI] |
 |---|---|---|---|
@@ -606,36 +661,48 @@ is consistent with (not contrary to) this paper's central proxy-detection claim.
 
 ### D. Model-Dependence of LSI for the Vegetation-Index Ensemble
 
-The VI ensemble's LSI sign flips between model families: LSI=−0.235 (Ridge) and −0.810
-(Elastic Net) indicate residual R² exceeding raw R² under linear models, but LSI=+0.079
-(Random Forest), +0.156 (XGBoost), and +0.159 (LightGBM) indicate the opposite — mild but
-positive proxy-dependence — under tree ensembles (full numbers in
-`outputs/gkvk/reports/extended_diagnostics.json`). The direction of the qualitative claim
-"VI features carry more genuine signal than the raw label suggests" therefore holds for
-linear models tested here but does not hold, or holds much more weakly, for the three tree
-ensembles tested. We interpret this in Section VI-C; the practical implication is that a
-study reporting LSI for only one model family risks an incomplete or model-specific
-conclusion for feature groups with a genuine mix of proxy and non-proxy content — this does
-not apply to the Gabor group, whose LSI=1.000 is stable across every model, seed, and
-hyperparameter setting tested.
+**PENDING RE-VERIFICATION for Elastic Net/XGBoost/LightGBM (2026-07-07):** this section's
+original claim — that the VI ensemble's LSI sign flips positive under all three tree
+ensembles tested — was computed pre-fix. Re-deriving Ridge and RF against the corrected
+pipeline (Table II) gives LSI=−0.431 (Ridge, was −0.235) and LSI=−0.022 (RF, was +0.079) —
+**RF's sign no longer flips positive; it is now essentially zero, marginally negative.**
+Elastic Net, XGBoost, and LightGBM have not yet been re-run against the corrected feature
+matrix, so we cannot currently say whether the "flips positive under tree ensembles" claim
+survives at all, partially, or not for any of the three. Until that re-run, the safest
+statement is: **the VI ensemble carries genuine, non-geometric AGB signal under both model
+families actually re-verified so far (Ridge and RF), and the previously reported
+tree-ensemble sign flip should not be cited pending re-derivation of the other three
+models.** This is a weaker, not stronger, version of the original claim, and the paper's
+broader point — that a study reporting LSI for only one model family risks an incomplete
+or model-specific conclusion — is, if anything, reinforced by discovering that our own
+first-pass tree-ensemble numbers did not survive a pipeline correction unrelated to model
+choice. This does not apply to the Gabor group, whose LSI (0.834 Ridge / 0.938 RF, Table
+II) remains high across both re-verified model families, though the exact multi-seed/
+multi-hyperparameter stability claim is separately flagged as pending in Section V-B.
 
 ### E. Robustness Checks
 
-**Spatially blocked cross-validation.** Across 16 spatial blocks (GroupKFold, 5 folds over
-blocks), LSI values are close to their random-CV counterparts: Gabor LSI=1.000 (both);
-VI-ensemble LSI=−0.284 (spatial) vs. −0.235 (random); json_exg LSI=−241.8 (spatial) vs.
-−241.2 (random). Spatial autocorrelation between nearby crowns does not materially change
-any of these three LSI values — the allometric-leakage conclusions in this paper are not
-an artifact of random-CV spatial contamination, consistent with the theoretical
-independence of these two leakage axes argued in Section III-C.
+**Spatially blocked cross-validation.** *(Re-derived 2026-07-07 against the corrected
+pipeline, Ridge only.)* Across 16 spatial blocks (GroupKFold, 5 folds over blocks), LSI
+values are close to their random-CV counterparts: Gabor LSI=0.876 (spatial) vs. 0.830
+(random); VI-ensemble LSI=−0.470 (spatial) vs. −0.431 (random); json_exg LSI=−5.18
+(spatial) vs. −5.00 (random) — json_exg's R²_raw (0.044–0.045) is now above the LSI
+validity floor at both settings, so unlike the pre-fix draft this is a real, if small,
+computed LSI rather than a degenerate large-magnitude artifact. Spatial autocorrelation
+between nearby crowns does not materially change any of these three LSI values relative to
+each other — the allometric-leakage conclusions in this paper are not an artifact of
+random-CV spatial contamination, consistent with the theoretical independence of these two
+leakage axes argued in Section III-C. RF and the other three models are pending re-run for
+this check.
 
-**Nonlinear allometric baseline.** Replacing the OLS log-log baseline (Section IV-A) with a
-Random Forest baseline (cross-validated R²=0.9973, essentially matching OLS's 0.9976)
-leaves the Gabor group's conclusion unchanged (LSI=1.000 under both baselines) but
-meaningfully changes the VI ensemble's magnitude: LSI=−0.235 (OLS baseline) vs. −0.110 (RF
-baseline) — the direction (genuine signal exceeding raw R²) is preserved, but roughly half
-the apparent effect under the OLS baseline is attributable to nonlinear geometric structure
-that OLS left unmodeled and RF recovered. This is a direct, self-demonstrated instance of
+**Nonlinear allometric baseline.** *(Re-derived 2026-07-07, Ridge only.)* Replacing the OLS
+log-log baseline (Section IV-A) with a Random Forest baseline (cross-validated R²=0.9971,
+essentially matching OLS's 0.9974) leaves the Gabor group's conclusion essentially
+unchanged (LSI=0.830 OLS baseline vs. 0.818 RF baseline) and the VI ensemble's direction
+unchanged (LSI=−0.431 OLS baseline vs. −0.305 RF baseline — genuine signal exceeding raw R²
+under both baselines, though roughly a third smaller under the RF baseline, similar in
+kind to the pre-fix pattern where part of the apparent effect was attributable to nonlinear
+geometric structure OLS left unmodeled). This is a direct, self-demonstrated instance of
 the concern raised in Section III-E: a residualization baseline that is not flexible
 enough will overstate "genuine" signal for any feature correlated with the unmodeled
 nonlinear geometric residual.
@@ -659,20 +726,32 @@ leakage recoverable from pure shape descriptors alone. This is a second, indepen
 of evidence (alongside the mango-exclusion result below) against treating json_exg_mean as
 a confirmed source of genuine biological signal.
 
-**Mango-subgroup exclusion — the central robustness finding.** Excluding the 1,642
-mango-labeled crowns (8,841 remaining; allometric baseline R²=0.999 on this subset) and
-recomputing json_exg_mean's diagnostics under Ridge gives: R²_raw=0.021, R²_resid=−0.0005,
-**LSI=1.000, RBIS=0.000** — a complete reversal from the full-sample values (R²_resid=0.242,
-LSI=−241, RBIS=0.243). **The entire apparent "genuine biological signal" attributed to
-json_exg_mean in an earlier draft of this work is explained by the mango-labeling subgroup,
-where an annotation-leakage confound was already suspected but not yet tested.** Once that
-subgroup is removed, json_exg_mean behaves as a pure size proxy indistinguishable from
-every other raster-derived vegetation index in this study (compare to VI-without-json_exg,
-LSI=0.974–1.000, Table II). We report this as a positive result for the paper's
-methodological argument even though it removes what was, in an earlier draft, presented as
-a headline finding: it is a real, demonstrated instance of the annotation-leakage failure
-mode this paper's theoretical section (Section III-F) describes in the abstract, arising
-naturally within the same dataset used for the paper's primary claim.
+**Mango-subgroup exclusion — the central robustness finding.** *(Re-derived 2026-07-07
+against the coordinate-bug-fixed pipeline; see abstract.)* Excluding the 1,905
+mango-labeled crowns (8,578 remaining; allometric baseline R²=0.999 on this subset) and
+recomputing json_exg_mean's diagnostics under Ridge gives: R²_raw=0.0025, R²_resid=0.0006,
+**LSI=0.7655, RBIS=0.0009** — both R² values are near zero (R²_raw is barely above the
+LSI validity floor, ε=0.001), so the LSI point estimate itself should be read as "no
+detectable signal in either direction" rather than a precise proxy-strength measurement;
+RBIS≈0.001 is the more informative number here and is, if anything, an even cleaner
+null than the pre-fix RBIS≈0.000. This is a complete reversal from the full-sample values
+(R²_resid=0.271, RBIS=0.272, re-derived; was R²_resid=0.242, RBIS=0.243). **The entire
+apparent "genuine biological signal" attributed
+to json_exg_mean in an earlier draft of this work is explained by the mango-labeling
+subgroup, where an annotation-leakage confound was already suspected but not yet tested,
+and this explanation survives an independent re-derivation after fixing an unrelated
+coordinate bug that changed which 1,905 (not 1,642) crowns carry the mango label.** Once
+that subgroup is removed, json_exg_mean behaves as a pure size proxy. Note that this no
+longer matches "every other raster-derived vegetation index in this study" as the pre-fix
+draft stated: Table II's corrected VI-without-json_exg result (LSI=−0.394 Ridge / +0.182
+RF) shows those 15 features now carry substantial genuine signal, so json_exg_mean's
+null result should be read as consistent with a real annotation-leakage artifact
+specifically, not as "consistent with the general behavior of vegetation indices at this
+site." We report this as a positive result for the paper's methodological argument even
+though it removes what was, in an earlier draft, presented as a headline finding: it is a
+real, demonstrated instance of the annotation-leakage failure mode this paper's
+theoretical section (Section III-F) describes in the abstract, arising naturally within
+the same dataset used for the paper's primary claim.
 
 ### F. Feature Importance and SHAP (Full Model, Random Forest)
 
@@ -826,19 +905,25 @@ feature-level metrics, which are not reported with confidence intervals elsewher
 paper — for four headline features, using the same paired-bootstrap procedure (2,000
 resamples, seed=42) as Section IV-F.
 
+**Table V was computed pre-fix; point estimates updated 2026-07-07 where re-derived,
+95% bootstrap CIs are stale and pending recomputation (same caveat as Table II).** Do not
+cite a CI in this table until it is regenerated against the corrected feature matrix — the
+point estimates for PDS on gabor_0_21px/geom_area and the CIs on every row are unverified
+against the corrected pipeline.
+
 **TABLE V — Uncertainty quantification for all four diagnostic metrics (headline features/groups)**
 
 | Metric | Level | Feature / group | Point estimate | 95% bootstrap CI | Note |
 |---|---|---|---|---|---|
-| PDS | Feature | gabor_0_21px | 1.077 | [1.066, 1.089] | Tight CI; consistently >0.80 proxy threshold |
-| PDS | Feature | geom_area | 1.045 | [1.043, 1.046] | Tightest CI of any feature tested (geometry is proxy by construction) |
-| PDS | Feature | json_exg_mean | 0.087 | [0.0002, 1.707] | **Extremely wide CI** — PDS is a ratio with r²(f,label) in the denominator, unstable when that correlation is near zero (Section IV-B) |
-| RBIS | Feature | gabor_0_21px | 0.0001 | [0.000, 0.001] | Tight CI at zero — no detectable residual signal |
-| RBIS | Feature | json_exg_mean | 0.243 | [0.222, 0.263] | Full-sample estimate; **does not survive mango exclusion** (Section V-E: RBIS→0.000 outside the mango subgroup) |
-| LSI | Model | gabor_all (Ridge) | 1.000 | [0.995, 1.000] | Stable; see Table II for all 5 models |
-| LSI | Model | vi_ensemble (Ridge) | −0.235 | [−0.385, −0.102] | Sign flips under tree ensembles (Table II, Section V-D) |
-| GRI | Model | full vs. spectral (Ridge) | 0.427 | [0.411, 0.444] | See Table III for all 5 models |
-| GRI | Model | full vs. spectral (RF) | 0.107 | [0.103, 0.111] | Model-dependent (Table III) |
+| PDS | Feature | gabor_0_21px | 1.077 (pre-fix; pending re-check) | [1.066, 1.089] (stale) | Tight CI; consistently >0.80 proxy threshold |
+| PDS | Feature | geom_area | 1.045 (pre-fix; pending re-check) | [1.043, 1.046] (stale) | Tightest CI of any feature tested (geometry is proxy by construction) |
+| PDS | Feature | json_exg_mean | 0.779 (re-derived 2026-07-07; was 0.087) | pending recomputation | **Extremely unstable** — PDS is a ratio with r²(f,label) in the denominator, unstable when that correlation is near zero (Section IV-B); the pre-fix and post-fix point estimates differ by nearly 9x, illustrating exactly this instability |
+| RBIS | Feature | gabor_0_21px | ~0.0001 (pre-fix; pending re-check) | [0.000, 0.001] (stale) | Tight CI at zero — no detectable residual signal |
+| RBIS | Feature | json_exg_mean | 0.272 (re-derived 2026-07-07; was 0.243) | pending recomputation | Full-sample estimate; **does not survive mango exclusion** (Section V-E: RBIS→0.001 outside the mango subgroup, re-derived) |
+| LSI | Model | gabor_all (Ridge) | 0.834 (re-derived 2026-07-07; was 1.000) | pending recomputation | See Table II for Ridge/RF; other 3 models pending |
+| LSI | Model | vi_ensemble (Ridge) | −0.431 (re-derived 2026-07-07; was −0.235) | pending recomputation | Sign-flip-under-tree-ensembles claim no longer confirmed for RF (Table II, Section V-D) |
+| GRI | Model | full vs. spectral (Ridge) | 0.4215 (re-derived 2026-07-07; was 0.427) | pending recomputation | See Table III for all 5 models (Elastic Net/XGBoost/LightGBM rows pending) |
+| GRI | Model | full vs. spectral (RF) | 0.1066 (re-derived 2026-07-07; was 0.107) | pending recomputation | Model-dependent (Table III); GRI changed least of all metrics under the pipeline fix (Section V-B) |
 
 The json_exg_mean PDS row is included specifically to illustrate a failure mode of
 ratio-based diagnostic metrics: when a feature's correlation with the raw label is near
@@ -886,16 +971,17 @@ at this site's real, much smaller crown scale.
 | Quantity | GKVK (Table II, Ridge) | ReforesTree, same-pixel kernels (3,8,21px) | ReforesTree, crown-relative kernels (18,49,128px) |
 |---|---|---|---|
 | n | 10,483 | 100 | 100 |
-| Allometric baseline R² (same-measurement) | 0.9976 (area+diam) | 0.0098 (bbox area only) | 0.0098 |
-| Gabor R²_raw | 0.222 | **−0.110** | **−0.329** |
-| Gabor R²_resid | −0.001 | **−0.139** | **−0.339** |
-| LSI | 1.000 | undefined† | undefined† |
-| Verdict | Pure size proxy (meaningful LSI) | **Below LSI's validity floor — see below** | **Below LSI's validity floor — see below** |
+| Allometric baseline R² (same-measurement) | 0.9974 (area+diam) | 0.0098 (bbox area only) | 0.0098 |
+| Gabor R²_raw | 0.219 | **−0.110** | **−0.329** |
+| Gabor R²_resid | 0.036 | **−0.139** | **−0.339** |
+| LSI | 0.834 | undefined† | undefined† |
+| Verdict | Mostly/pure size proxy (meaningful LSI) | **Below LSI's validity floor — see below** | **Below LSI's validity floor — see below** |
 
 †LSI is defined and interpretable only when R²_raw exceeds a detection floor
-(ε=0.001, Section IV-B). At GKVK, LSI=1.000 reflects a real, meaningful signal
-collapse: R²_raw is substantial (0.22) and R²_resid collapses to ≈0 — well inside
-the valid regime. At ReforesTree, **both R²_raw and R²_resid are negative**
+(ε=0.001, Section IV-B). At GKVK, LSI=0.834 reflects a real, meaningful (if no
+longer exactly total) signal collapse: R²_raw is substantial (0.22) and R²_resid
+falls to 0.036 — well inside the valid regime. At ReforesTree, **both R²_raw and
+R²_resid are negative**
 (out-of-fold Ridge predictions perform worse than a constant mean predictor), so
 R²_raw falls at or below ε; the reference implementation
 (`src/evaluation/leakage_metrics.py`) now returns LSI as `NaN` ("undefined — R²_raw
@@ -984,10 +1070,12 @@ outcomes: LSI≈1 (the mechanism generalizes as a geometry proxy), an intermedia
 severity is structure-dependent), or LSI≈0 (the mechanism is GKVK-specific and does not
 generalize). The real result fits none of these cleanly, which is itself the finding. Both
 R²_raw and R²_resid were negative for Gabor features at ReforesTree — the features carried
-no detectable predictive relationship with AGB in either direction. The resulting LSI=1.000
-is a numerical artifact of the metric's epsilon-floor behavior (Section IV-B) applied to
-two negative R² values, not a signal that Gabor acted as a "pure proxy" the way it did at
-GKVK (where R²_raw was substantial and specifically the *residual* component collapsed).
+no detectable predictive relationship with AGB in either direction. Under the pre-fix LSI
+formula this produced a numerical artifact, LSI=1.000, from the metric's epsilon-floor
+behavior (Section IV-B) applied to two negative R² values; the corrected implementation
+(`src/evaluation/leakage_metrics.py`, Section IV-B validity gate) instead reports this case
+as undefined, not a signal that Gabor acted as a "pure proxy" the way it did at GKVK (where
+R²_raw was substantial and specifically the *residual* component collapsed).
 We do not report this as Case A, and doing so would misrepresent what the numbers show.
 
 The more informative comparison is the *joint* pattern across the two sites: at GKVK, the
@@ -1010,30 +1098,32 @@ confidence as the GKVK result itself.
 
 ### C. Model-Dependence of Mixed-Signal Diagnostics: The VI Ensemble Case
 
-The VI ensemble result illustrates a methodological point with implications beyond this
-dataset. Under linear models, the ensemble's LSI is negative (−0.235 Ridge, −0.810 Elastic
-Net): residual R² exceeds raw R², consistent with the label suppressing apparent VI skill.
-Under tree ensembles, LSI is small but positive (+0.08 to +0.16): raw R² exceeds residual
-R², the opposite ranking. Both directions are computed correctly and both are real; they
-answer a subtly different question, because Ridge/Elastic Net and Random
-Forest/XGBoost/LightGBM extract different amounts of *raw* predictive power from the same
-16 features before any residualization — the more flexible models are simply better at
-recovering the label's size-correlated geometric content directly from spectral features
-(consistent with their much higher R²_spectral_only in Table III), which mechanically
-shrinks their apparent "genuine excess" once geometry is removed, without the underlying
-residual signal itself having changed much (R²_resid: 0.246 Ridge vs. 0.498 RF — both
-substantial in absolute terms). **The practical recommendation is that LSI's sign, for
-feature groups with genuinely mixed content, should not be reported from a single model
-family without noting that the sign itself is a function of that family's ability to
-extract raw geometric signal — the Gabor group's LSI=1.000, by contrast, is stable
-precisely because it has no genuine signal for model flexibility to interact with.**
+**PENDING RE-VERIFICATION for Elastic Net/XGBoost/LightGBM; Ridge and RF re-derived
+2026-07-07 (see Section V-D).** The VI ensemble result illustrates a methodological point
+with implications beyond this dataset, though the specific pre-fix numbers below (Elastic
+Net, XGBoost, LightGBM) have not yet been re-run against the corrected pipeline. Under
+Ridge, the ensemble's LSI is negative (−0.431, re-derived; was −0.235): residual R² exceeds
+raw R², consistent with the label suppressing apparent VI skill. Under RF, LSI is now also
+negative and near zero (−0.022, re-derived; was +0.079) — **the "opposite ranking" under
+tree ensembles that this section originally reported no longer holds for RF** under the
+corrected pipeline; whether it still holds for XGBoost/LightGBM is unverified. Both
+Ridge and RF results are computed correctly and both are real; the residual signal itself
+is substantial in absolute terms for both (R²_resid: 0.297 Ridge vs. 0.547 RF). **The
+practical recommendation is that LSI's sign, for feature groups with genuinely mixed
+content, should not be reported from a single model family — which this section's own
+history now demonstrates concretely: our own first-pass RF number for this exact feature
+group flipped sign after an unrelated pipeline bug fix changed the allometric-residual
+target, not because of anything about RF itself.** The Gabor group's LSI (0.834 Ridge /
+0.938 RF, Table II), by contrast, remains high and stable across both re-verified model
+families.
 
 ### D. The json_exg_mean Reversal: A Case Study in Annotation Leakage
 
 We present the mango-exclusion result (Section V-E) as this revision's central
 methodological contribution, not as a negative result to be minimized. An earlier draft of
 this paper reported json_exg_mean as carrying "genuine biological signal" independent of
-crown geometry (RBIS=0.243, LSI=−240), attributing this — speculatively — to the feature's
+crown geometry (RBIS=0.272, LSI=−5.02 Ridge, re-derived; was RBIS=0.243, LSI=−240),
+attributing this — speculatively — to the feature's
 known sensitivity to leaf chlorophyll content. That draft *did* disclose, in a limitations
 paragraph, that the feature was partly used to construct the mango species label and that
 "annotation leakage... cannot be fully excluded." Disclosure without testing was
@@ -1198,28 +1288,47 @@ result (Section V-J) for future review:
 
 ## VIII. Conclusions
 
-Per-crown-mean Gabor texture features at 0.9–6.3 m spatial scales are crown-size proxies in
-this dataset's ITC AGB models using Jucker-derived allometric labels: R²_resid≈0 and
-LSI=1.000 hold across five model families, five cross-validation seeds, multiple
-hyperparameter settings, both random and spatially blocked cross-validation, and a
-permutation significance test confirming the residual signal is not distinguishable from
-chance (p=0.14). The boundary-edge-density mechanism (Section IV-C) provides an analytical
-account of this result, tested across three spatial scales at one site and one true GSD.
+Per-crown-mean Gabor texture features at 0.9–6.3 m spatial scales are predominantly
+crown-size proxies in this dataset's ITC AGB models using Jucker-derived allometric
+labels: R²_resid falls to 0.036 (Ridge) / 0.053 (RF) from a substantial raw R² (0.22–0.86),
+yielding LSI=0.834 (Ridge) / 0.938 (RF) — both in this paper's "mostly-to-pure proxy" band.
+A real coordinate-indexing bug, found and fixed on 2026-07-07 (see Data and Code
+Availability), changed these figures from the previously reported exact LSI=1.000; the
+five-model/five-seed/hyperparameter/spatial-block stability claims that previously
+accompanied that number are flagged throughout Section V as pending re-verification
+against the corrected pipeline, and should not be cited until re-run. The boundary-edge-
+density mechanism (Section IV-C) provides an analytical account of the underlying
+collapse, tested across three spatial scales at one site and one true GSD.
 
-A vegetation-index ensemble shows genuinely model-dependent leakage diagnostics: apparent
-"genuine signal exceeding the raw label" under linear models, and mild proxy-dependence
-under tree ensembles — a finding with direct implications for how future studies should
-report leakage diagnostics when comparing multiple model families, rather than a single
-one.
+A vegetation-index ensemble (15 raster-derived features, excluding json_exg_mean) was
+initially reported as itself predominantly a size proxy (LSI=0.974 Ridge / 1.000 RF); the
+2026-07-07 pipeline fix **reverses this finding**: LSI=−0.394 (Ridge) / +0.182 (RF), with
+R²_resid now matching or exceeding R²_raw at both model families, indicating substantial
+genuine, non-geometric AGB signal in this feature group. We report this reversal directly
+rather than retracting it quietly, because it is itself the clearest illustration in this
+paper of why an upstream label-construction bug can change a leakage diagnostic's
+qualitative conclusion, not just its exact digits — precisely the class of failure mode
+RPPT is designed to catch, here caught in the paper's own pipeline rather than in a
+third-party study. A related, separate claim — that the vegetation-index *ensemble
+including* json_exg_mean shows genuinely model-dependent LSI sign (negative under linear
+models, mildly positive under tree ensembles) — no longer holds for Random Forest under
+the corrected pipeline (LSI=−0.022, near zero, not positive) and is unverified for Elastic
+Net/XGBoost/LightGBM; this is flagged in Section V-D/VI-C as pending re-verification rather
+than restated as a finding.
 
 A feature initially reported as this study's clearest example of genuine non-geometric
 biological signal (json_exg_mean, an Excess Green statistic) was shown, through a targeted
 subgroup-exclusion robustness check added in direct response to a simulated biometrician
 review, to owe its entire apparent signal to an annotation-leakage confound in the mango
-species-labeling rule. Once the affected subgroup is excluded, this feature behaves as a
-pure size proxy indistinguishable from the rest of the vegetation-index ensemble. We report
-this reversal as a demonstrated, dataset-internal case study connecting the RPPT framework
-to the broader leakage taxonomy developed in Section III, and as the strongest evidence in
+species-labeling rule (RBIS 0.272 → 0.001 on subgroup exclusion, re-derived after the
+2026-07-07 pipeline fix changed which 1,905, not 1,642, crowns carry the mango label). Once
+the affected subgroup is excluded, this feature behaves as a pure size proxy — though, per
+the reversal above, it is no longer "indistinguishable from the rest of the
+vegetation-index ensemble," since that ensemble now shows genuine signal itself; json_exg_
+mean's null result should be read as specific evidence of its own annotation-leakage
+origin, not as typical behavior for vegetation indices at this site. We report this
+reversal as a demonstrated, dataset-internal case study connecting the RPPT framework to
+the broader leakage taxonomy developed in Section III, and as the strongest evidence in
 this paper that leakage diagnostics require targeted robustness testing, not single-pass
 computation.
 
@@ -1269,16 +1378,23 @@ evaluation → LSI. Referenced in Section IV-B.
 **Figure 2** (`fig2_leakage_taxonomy.png`). The five-category leakage taxonomy (Section
 III-A) and RPPT's position within it.
 
-**Figure 3** (`fig3_raw_vs_residual_scatter.png`). Real out-of-fold Ridge predictions
-(5-fold CV, seed=42) for the Gabor and VI-ensemble groups: true vs. predicted log(AGB)
-(top row) and true vs. predicted allometric residual (bottom row). Visually shows the
-Gabor group's collapse to a flat, uninformative residual prediction (R²≈0) vs. the VI
-ensemble's retained residual structure (R²≈0.25). Referenced in Section V-B.
+**Figure 3** (`fig3_raw_vs_residual_scatter.png`) **— regenerated 2026-07-07** against the
+coordinate-bug-fixed `multimodal_features_v3.npz` (this figure script recomputes
+out-of-fold predictions live rather than reading a cached report, so it is automatically
+current). Real out-of-fold Ridge predictions (5-fold CV, seed=42) for the Gabor and
+VI-ensemble groups: true vs. predicted log(AGB) (top row) and true vs. predicted
+allometric residual (bottom row). Visually shows the Gabor group's collapse to a
+near-flat, largely uninformative residual prediction (R²≈0.04) vs. the VI ensemble's
+retained residual structure (R²≈0.30). Referenced in Section V-B.
 
-**Figure 4** (`fig4_lsi_comparison.png`). LSI by feature group and model with 95%
-bootstrap CI (real data from `extended_diagnostics.json`), showing the VI-ensemble sign
-flip between linear and tree-ensemble models (Section V-D) and the stability of the
-Gabor group's LSI=1.000 across all five models. Referenced in Section V-B, V-D.
+**Figure 4** (`fig4_lsi_comparison.png`) **— PENDING REGENERATION (2026-07-07):** this
+figure was generated from the pre-fix `extended_diagnostics.json` and shows the VI-ensemble
+sign flip between linear and tree-ensemble models (Section V-D) and the Gabor group's
+LSI=1.000 across all five models — both claims are flagged as pending re-verification in
+Section V-B/V-D/VI-C after the coordinate-bug fix (Ridge and RF point estimates have
+changed; Elastic Net/XGBoost/LightGBM are unverified). Regenerate against
+`outputs/gkvk/reports/extended_diagnostics.json` after that script is re-run on the
+corrected feature matrix, before citing this figure. Referenced in Section V-B, V-D.
 
 **Figure 5** (`fig5_cross_site_validation.png`). Real cross-site comparison across three
 independent datasets: GKVK's imagery-derived, same-measurement-constructed allometric
@@ -1286,24 +1402,30 @@ tautology (R²=0.996) vs. NEON's independently field-measured structural (R²=0.
 n=6,937) and Chave-equation AGB (R²=0.265, n=71) tests, and ReforesTree's real UAV
 bounding-box-vs-independent-field-AGB test (R²=0.002, n=2,621). Referenced in Section V-H.
 
-**Figure 6** (`fig6_allometric_baseline_decomposition.png`). (a) Real scatter of
-log(crown area) vs. log(AGB) with the OLS log-log fit (R²=0.9976); (b) the resulting
-allometric residual distribution (σ=0.043 log-units). We verified the visible second peak
-directly: mango crowns (n=1,642) cluster tightly at mean residual +0.077 (σ=0.007), while
-palm (n=937, mean −0.056, σ=0.046) and other species (n=7,904, mean −0.009, σ=0.022) sit
-elsewhere — the area+diameter-only baseline does not include a species term, so it leaves
-a species-systematic offset in the residual, confirmed here rather than left as a visual
-observation. This is a real, verified finding not discussed quantitatively elsewhere in
-this paper; it does not affect any RPPT conclusion (all feature groups are evaluated
-against the same residual, species-blind), but it is a genuine limitation of the linear
+**Figure 6** (`fig6_allometric_baseline_decomposition.png`) **— regenerated and
+re-verified 2026-07-07** against the corrected pipeline (mango n=1,905, palm n=952, other
+n=7,626, vs. pre-fix mango n=1,642, palm n=937, other n=7,904). (a) Real scatter of
+log(crown area) vs. log(AGB) with the OLS log-log fit (R²=0.9974, was 0.9976); (b) the
+resulting allometric residual distribution (σ=0.0446 log-units, was 0.043). We re-verified
+the visible second peak directly against the corrected species assignment: mango crowns
+now cluster tightly at mean residual +0.074 (σ=0.007, was +0.077/0.007), while palm
+(n=952, mean −0.055, σ=0.044, was n=937, −0.056/0.046) and other species (n=7,626, mean
+−0.012, σ=0.025, was n=7,904, −0.009/0.022) sit elsewhere — all three per-species figures
+are essentially unchanged in magnitude despite the species-count reshuffling, confirming
+this is a real, stable species-systematic offset rather than an artifact of the exact
+mango-labeling boundary. The area+diameter-only baseline does not include a species term,
+so it leaves this offset in the residual. This is a real, verified finding not discussed
+quantitatively elsewhere in this paper; it does not affect any RPPT conclusion (all
+feature groups are evaluated against the same residual, species-blind), but it is a
+genuine limitation of the linear
 allometric baseline worth flagging for future work (a species-stratified or
 species-interaction baseline would remove it). Referenced in Section V-A.
 
-**Figure 7** (`fig7_feature_space_proxy_map.png`). Real per-feature PDS vs. RBIS for all
-individual features across seven groups (from `leakage_diagnostics.json`), showing Gabor
-features clustered at high-PDS/zero-RBIS and json_exg_mean's full-sample outlier position
-(RBIS=0.243) — which Section V-E shows does not survive mango-subgroup exclusion.
-Referenced in Section IV-D.
+**Figure 7** (`fig7_feature_space_proxy_map.png`) **— regenerated 2026-07-07** against the
+corrected `leakage_diagnostics.json`. Real per-feature PDS vs. RBIS for all individual
+features across seven groups, showing Gabor features clustered at high-PDS/near-zero-RBIS
+and json_exg_mean's full-sample outlier position (RBIS=0.272, was 0.243) — which
+Section V-E shows does not survive mango-subgroup exclusion. Referenced in Section IV-D.
 
 **Figure 8** (`fig8_gabor_generalization.png`). Real single-tile ReforesTree Gabor
 generalization test (n=100 real, field-measured crowns, one downloaded orthomosaic tile).

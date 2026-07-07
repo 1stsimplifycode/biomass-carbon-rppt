@@ -143,9 +143,16 @@ def density_plausibility_test(n_crowns: int, area_ha: float) -> dict:
     Uses Poisson model: observed count vs. expected from reference density.
     """
     observed_density = n_crowns / area_ha
-    # Reference densities for mixed tropical campus (conservative lower: 50, upper: 800)
-    # Using Singh et al. (2010) Bengaluru urban trees: 120–450 trees/ha in forested patches
-    ref_lo, ref_hi = 50.0, 450.0
+    # CITATION FIX: previously attributed to "Singh et al. (2010) Bengaluru
+    # urban trees," which is actually a study of Jaipur, Rajasthan (see
+    # SCIENTIFIC_RECONCILIATION_REPORT.md). Replaced with a verified,
+    # Bengaluru-specific range from Ramachandra, Aithal, Kulkarni & Vinay
+    # (2017), Indian Forester 143(4):307-320: city-wide average (19.95
+    # trees/ha) to IISc Bengaluru campus, a field-validated (~97% vs. ground
+    # census), same-city, comparable-land-use (large university campus)
+    # analog to GKVK (127.06 trees/ha). See
+    # src/evaluation/crown_accuracy.py:detection_density for full provenance.
+    ref_lo, ref_hi = 19.95, 127.06
     ref_mid = (ref_lo + ref_hi) / 2
     expected_count = ref_mid * area_ha
 

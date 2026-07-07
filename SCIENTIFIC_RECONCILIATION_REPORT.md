@@ -1,5 +1,17 @@
 # Final Scientific Reconciliation Report
 
+> **ADDENDUM (2026-07-07):** the Item B coordinate bug identified below was fixed in
+> `scripts/run_gkvk_isprs.py`, and the full GKVK pipeline, leakage diagnostics, and
+> robustness checks were re-run against real data. This changed which crowns receive the
+> mango pseudo-label (1,642 → 1,905) and materially changed several Table II numbers —
+> most notably **reversing** the "VI-without-json_exg is itself predominantly a size
+> proxy" finding this report treated as settled (Section 5, "Final conclusions"). It also
+> surfaced a separate, unrelated citation misattribution ("Singh et al. 2010" mislabeled
+> as a Bengaluru study when it is actually about Jaipur) in the same code paths this
+> report audited. See `MANUSCRIPT_DRAFT.md`'s abstract "Post-audit update" note and Table
+> II for current numbers; this report's numeric claims below predate that fix and should
+> be read as history, not current fact, wherever they conflict with the manuscript.
+
 **Scope:** Resolve every contradiction, inconsistency, and surprising result surfaced by the five-fork audit of this repository's real (GKVK/NEON/ReforesTree) experimental evidence, the RPPT manuscript, and all supporting documents. Scientific accuracy takes precedence over preserving attractive results. Where a contradiction cannot be resolved from available evidence, it is reported as unresolved rather than explained away.
 
 **Method note:** Items A and B below were re-derived directly from source code and raw JSON in this session (not taken on a fork's word) because they required tracing exact numeric provenance. Item C is a direct reading of `src/evaluation/leakage_metrics.py`. Item D aggregates fork findings, spot-checked against file contents.

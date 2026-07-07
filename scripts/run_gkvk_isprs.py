@@ -700,7 +700,11 @@ def main():
     acc = full_accuracy_report(
         all_crowns, area_ha, sp_counts, c_dens_mean,
         carbon_ref_range=tuple(cfg["carbon"]["reference_range_MgC_ha"]),
-        density_ref_range=(200.0, 800.0),
+        # Ramachandra et al. (2017) Indian Forester 143(4):307-320: Bengaluru
+        # city-wide average (19.95 trees/ha) to IISc Bengaluru campus, the
+        # closest real, field-validated analog to GKVK (127.06 trees/ha).
+        # See src/evaluation/crown_accuracy.py:detection_density docstring.
+        density_ref_range=(19.95, 127.06),
     )
 
     # Build full report

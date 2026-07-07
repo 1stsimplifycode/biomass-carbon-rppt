@@ -1,54 +1,54 @@
 {
   "bootstrap_total_carbon": {
-    "total_carbon_MgC": 3631.3911817579233,
-    "bootstrap_mean_MgC": 3631.7595327021286,
-    "bootstrap_std_MgC": 24.0346495762778,
-    "ci_95_lower_MgC": 3585.28217182657,
-    "ci_95_upper_MgC": 3679.4162370146396,
+    "total_carbon_MgC": 3651.2171210763495,
+    "bootstrap_mean_MgC": 3651.6267431097876,
+    "bootstrap_std_MgC": 24.482442570851553,
+    "ci_95_lower_MgC": 3604.608652912696,
+    "ci_95_upper_MgC": 3700.518783275585,
     "n_crowns": 10483,
     "n_bootstrap": 2000,
-    "bias_MgC": 0.3683509442053037,
-    "cv_pct": 0.6617907755123089
+    "bias_MgC": 0.4096220334381542,
+    "cv_pct": 0.6704530417020345
   },
   "wilcoxon_crown_area_by_species": {
     "mango_vs_other": {
       "test": "Mann-Whitney U",
-      "statistic": 7401525.0,
-      "p_value": 2.7446394333257825e-19,
+      "statistic": 9108817.5,
+      "p_value": 4.0458845811653606e-66,
       "significant_alpha05": true,
-      "mean_a": 109.91800852618758,
-      "mean_b": 99.89336158906882,
-      "median_a": 91.8,
-      "median_b": 79.74,
-      "n_a": 1642,
-      "n_b": 7904,
-      "effect_size_r": 0.5702970512163008
+      "mean_a": 124.43281889763777,
+      "mean_b": 96.09559402045632,
+      "median_a": 102.24,
+      "median_b": 76.5,
+      "n_a": 1905,
+      "n_b": 7626,
+      "effect_size_r": 0.6270038678288739
     },
     "mango_vs_palm": {
       "test": "Mann-Whitney U",
-      "statistic": 1538554.0,
+      "statistic": 1813560.0,
       "p_value": 0.0,
       "significant_alpha05": true,
-      "mean_a": 109.91800852618758,
-      "mean_b": 9.661216648879401,
-      "median_a": 91.8,
+      "mean_a": 124.43281889763777,
+      "mean_b": 9.690693277310926,
+      "median_a": 102.24,
       "median_b": 9.18,
-      "n_a": 1642,
-      "n_b": 937,
+      "n_a": 1905,
+      "n_b": 952,
       "effect_size_r": 1.0
     },
     "other_vs_palm": {
       "test": "Mann-Whitney U",
-      "statistic": 7181838.5,
+      "statistic": 7036887.0,
       "p_value": 0.0,
       "significant_alpha05": true,
-      "mean_a": 99.89336158906882,
-      "mean_b": 9.661216648879401,
-      "median_a": 79.74,
+      "mean_a": 96.09559402045632,
+      "mean_b": 9.690693277310926,
+      "median_a": 76.5,
       "median_b": 9.18,
-      "n_a": 7904,
-      "n_b": 937,
-      "effect_size_r": 0.9697261616451851
+      "n_a": 7626,
+      "n_b": 952,
+      "effect_size_r": 0.9692745902452248
     }
   },
   "species_proportion_chi2": {
@@ -60,21 +60,21 @@
       "other": 0.48
     },
     "observed_counts": {
-      "palm": 937,
-      "mango": 1642,
-      "other": 7904
+      "palm": 952,
+      "mango": 1905,
+      "other": 7626
     },
     "observed_proportions": {
-      "palm": 0.0894,
-      "mango": 0.1566,
-      "other": 0.754
+      "palm": 0.0908,
+      "mango": 0.1817,
+      "other": 0.7275
     },
     "expected_counts": {
       "palm": 1258.0,
       "mango": 4193.2,
       "other": 5031.8
     },
-    "chi2_statistic": 3273.496390982225,
+    "chi2_statistic": 2660.4866768418706,
     "p_value": 0.0,
     "df": 2,
     "reject_null_alpha05": true,
@@ -86,13 +86,13 @@
     "area_ha": 182.41027199999996,
     "observed_density_ha": 57.469351287409964,
     "reference_range_ha": [
-      50.0,
-      450.0
+      19.95,
+      127.06
     ],
-    "reference_mid_ha": 250.0,
-    "expected_count_mid": 45602.56799999999,
-    "poisson_ci_95_lower": 45184.0,
-    "poisson_ci_95_upper": 46022.0,
+    "reference_mid_ha": 73.505,
+    "expected_count_mid": 13408.067043359997,
+    "poisson_ci_95_lower": 13182.0,
+    "poisson_ci_95_upper": 13635.0,
     "within_poisson_ci": false,
     "interpretation": "Crown count outside Poisson CI \u2014 detection may be incomplete"
   },

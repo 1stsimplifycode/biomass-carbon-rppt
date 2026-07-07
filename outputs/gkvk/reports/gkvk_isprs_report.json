@@ -5,43 +5,43 @@
   "epsg": 32643,
   "area_ha": 182.41027199999996,
   "total_trees": 10483,
-  "total_agb_Mg": 6139.003131510836,
-  "total_carbon_MgC": 3631.3911817578846,
-  "total_co2e_Mg": 13315.10099977891,
-  "carbon_density_mean_MgC_ha": 21.98591423034668,
-  "carbon_density_max_MgC_ha": 94.89128112792969,
+  "total_agb_Mg": 6172.612682157108,
+  "total_carbon_MgC": 3651.217121076312,
+  "total_co2e_Mg": 13387.796110613144,
+  "carbon_density_mean_MgC_ha": 22.10628318786621,
+  "carbon_density_max_MgC_ha": 100.79452514648438,
   "by_species": {
     "palm": {
-      "count": 937,
-      "total_carbon_MgC": 45.01705720735246,
-      "ci_lower_MgC": 22.035791624815392,
-      "ci_upper_MgC": 82.18002141913287,
-      "cv_pct": 34.574019892548186
+      "count": 952,
+      "total_carbon_MgC": 46.049917723292076,
+      "ci_lower_MgC": 22.53175259742085,
+      "ci_upper_MgC": 84.1340323388116,
+      "cv_pct": 34.609253207890255
     },
     "mango": {
-      "count": 1642,
-      "total_carbon_MgC": 765.1540797404807,
-      "ci_lower_MgC": 346.0781699918369,
-      "ci_upper_MgC": 1476.1599692279108,
-      "cv_pct": 38.3886200974128
+      "count": 1905,
+      "total_carbon_MgC": 965.6722461203283,
+      "ci_lower_MgC": 431.488327296377,
+      "ci_upper_MgC": 1879.0774360219289,
+      "cv_pct": 38.99527827591077
     },
     "other": {
-      "count": 7904,
-      "total_carbon_MgC": 3115.1764377660134,
-      "ci_lower_MgC": 1369.6033998279863,
-      "ci_upper_MgC": 6137.327920252828,
-      "cv_pct": 39.759761689140745
+      "count": 7626,
+      "total_carbon_MgC": 2944.705528633704,
+      "ci_lower_MgC": 1300.4229046784556,
+      "ci_upper_MgC": 5783.323230611251,
+      "cv_pct": 39.54212850182884
     }
   },
   "species_counts": {
-    "other": 7904,
-    "mango": 1642,
-    "palm": 937
+    "other": 7626,
+    "mango": 1905,
+    "palm": 952
   },
   "species_agb_kg": {
-    "other": 4840683.6,
-    "mango": 1219268.4,
-    "palm": 79051.2
+    "other": 4530421.8,
+    "mango": 1561652.4,
+    "palm": 80538.5
   },
   "accuracy": {
     "crown_size_distribution": {
@@ -57,7 +57,7 @@
         "skewness": 1.556967507520579
       },
       "diameter_m": {
-        "mean": 9.959287323659996,
+        "mean": 9.959287323659995,
         "std": 4.441968899099125,
         "p5": 2.8922627489407007,
         "p95": 17.79661791069947
@@ -70,17 +70,23 @@
     "detection_density": {
       "density_trees_ha": 57.46935097235451,
       "reference_range": [
-        200.0,
-        800.0
+        19.95,
+        127.06
       ],
-      "in_reference_range": false,
-      "deviation_pct": 71.26532451382275,
-      "note": "under-detection: 71% below reference lower bound"
+      "in_reference_range": true,
+      "deviation_pct": 0.0,
+      "detection_completeness_lower": 0.452,
+      "detection_completeness_upper": 2.881,
+      "estimated_true_trees_lo": 3639,
+      "estimated_true_trees_hi": 23177,
+      "note": "within expected range",
+      "completeness_note": "Detection completeness estimated at 45\u2013288% of reference tree population. True carbon stock is approximately 0.3\u20132.2\u00d7 the detected-only estimate.",
+      "reference_source": "Ramachandra, Aithal, Kulkarni & Vinay (2017), 'Green Spaces in Bengaluru: Quantification through Geospatial Techniques,' Indian Forester, 143(4):307-320. Lower bound = Bengaluru city-wide average (1,478,412 trees / 741 km^2); upper bound = IISc Bengaluru campus (178 ha, 22,616 remote-sensing-detected trees, field-validated against a 22,201-tree ground census, ~97% agreement) -- the closest available real analog to GKVK's own campus, though not GKVK-specific."
     },
     "species_plausibility": {
       "palm": {
-        "count": 937,
-        "proportion": 0.08938281025571088,
+        "count": 952,
+        "proportion": 0.09081369836012461,
         "reference_range": [
           0.05,
           0.2
@@ -88,8 +94,8 @@
         "plausible": true
       },
       "mango": {
-        "count": 1642,
-        "proportion": 0.1566345511631561,
+        "count": 1905,
+        "proportion": 0.18172278926054347,
         "reference_range": [
           0.2,
           0.6
@@ -97,24 +103,24 @@
         "plausible": false
       },
       "other": {
-        "count": 7904,
-        "proportion": 0.7539826384857404,
+        "count": 7626,
+        "proportion": 0.7274635122839394,
         "reference_range": [
           0.2,
           0.75
         ],
-        "plausible": false
+        "plausible": true
       }
     },
     "carbon_plausibility": {
-      "carbon_density_mean_MgC_ha": 21.98591423034668,
+      "carbon_density_mean_MgC_ha": 22.10628318786621,
       "reference_range_MgC_ha": [
         20,
         80
       ],
       "within_reference": true,
       "ipcc_reference": "IPCC 2006 GL Table 4.7 Tropical dry / sub-tropical",
-      "local_reference": "Singh et al. (2010) Bengaluru urban forest"
+      "local_reference": "UNVERIFIED -- see docstring citation flag; do not cite as Bengaluru-specific evidence without independent verification"
     }
   },
   "allometry_reference": "Jucker et al. (2017) Global Change Biology 23(4):1427-1438",
