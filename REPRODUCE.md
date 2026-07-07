@@ -83,10 +83,10 @@ python scripts/extract_multimodal_features.py
 Rebuilds `outputs/gkvk/reports/multimodal_features.npz` (58 features
 including topography) and `multimodal_features_v3.npz` (the 51-feature set
 actually used by the manuscript — 8 topographic columns dropped per the
-standalone check reported in Section II, plus `json_exg_mean` appended).
+standalone check reported in Materials and Methods, plus `json_exg_mean` appended).
 ~45-75s.
 
-## 4. RPPT leakage diagnostics — Table II
+## 4. RPPT leakage diagnostics — Table 2
 
 ```bash
 python scripts/run_leakage_diagnostics.py --model ridge
@@ -101,11 +101,11 @@ produced byte-identical JSON output (`KFold(shuffle=True, random_state=42)`
 is deterministic on a fixed environment).
 
 ```bash
-python scripts/run_feature_level_uncertainty.py   # Table V PDS/RBIS bootstrap CIs
-python scripts/run_residual_mitigation.py          # Table VII mitigation demonstration
+python scripts/run_feature_level_uncertainty.py   # PDS/RBIS bootstrap CIs, cited in Results and Discussion
+python scripts/run_residual_mitigation.py          # Table 6 mitigation demonstration
 ```
 
-## 5. Robustness checks — Section V-E, mango-exclusion finding
+## 5. Robustness checks — Results and Discussion, mango-exclusion finding
 
 ```bash
 python scripts/run_robustness_checks.py
@@ -151,7 +151,7 @@ python scripts/gkvk_full_pipeline.py --area demo --source esri --skip_acquire
 
 or, on Windows, `gkvk_pipeline.bat demo esri`.
 
-## External validation datasets (Table IV) — independently downloadable
+## External validation datasets (Table 4) — independently downloadable
 
 ```bash
 python scripts/run_neon_external_validation.py       # ~2 MB download
@@ -162,7 +162,7 @@ Both re-download their own real source data from public archives (NEON
 DP1.10098.001; ReforesTree, Reiersen et al. 2022, Zenodo 6813783, CC BY 4.0)
 and require no manual staging.
 
-## Second-site Gabor replication (Table VI) — independently downloadable
+## Second-site Gabor replication (Table 5) — independently downloadable
 
 ```bash
 python scripts/run_reforestree_gabor_validation.py         # Site 1: Carlos Vera Guevara, n=100
