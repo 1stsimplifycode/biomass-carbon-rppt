@@ -47,9 +47,11 @@ if errorlevel 1 (
 echo.
 echo ================================================================
 echo  All done!  Open these outputs:
-echo    outputs\gkvk\figures\gkvk_results.png
-echo    outputs\gkvk\figures\gkvk_preprocessing_qa.png
-echo    outputs\gkvk\reports\gkvk_carbon_report.json
+echo    outputs\gkvk\reports\gkvk_isprs_report.json      (crown/AGB/carbon summary)
+echo    outputs\gkvk\reports\leakage_diagnostics_rf.json (manuscript Table II, RF)
+echo    outputs\gkvk\reports\leakage_diagnostics_ridge.json (manuscript Table II, Ridge)
+echo    outputs\paper_figures\                            (manuscript figures)
+echo    See REPRODUCE.md for what each output corresponds to in the manuscript.
 echo ================================================================
 pause
 endlocal

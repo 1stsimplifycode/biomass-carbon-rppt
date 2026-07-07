@@ -1,0 +1,35 @@
+{
+  "allometric_baseline_r2": 0.9974,
+  "models": {
+    "ridge": {
+      "naive_direct_prediction": {
+        "description": "Model trained directly on raw log(AGB) using non-geometry features only",
+        "r2_log_agb": 0.5719,
+        "rmse_kg": 321.54,
+        "lsi_vs_residual_target": 0.4522
+      },
+      "mitigation_residual_plus_baseline": {
+        "description": "Explicit allometric baseline + model trained on residuals using the same non-geometry features",
+        "r2_log_agb": 0.9982,
+        "rmse_kg": 23.37,
+        "r2_residual_component_alone": 0.3133,
+        "accuracy_cost_vs_naive_r2": -0.4263
+      }
+    },
+    "rf": {
+      "naive_direct_prediction": {
+        "description": "Model trained directly on raw log(AGB) using non-geometry features only",
+        "r2_log_agb": 0.8934,
+        "rmse_kg": 192.99,
+        "lsi_vs_residual_target": 0.2836
+      },
+      "mitigation_residual_plus_baseline": {
+        "description": "Explicit allometric baseline + model trained on residuals using the same non-geometry features",
+        "r2_log_agb": 0.9991,
+        "rmse_kg": 6.42,
+        "r2_residual_component_alone": 0.64,
+        "accuracy_cost_vs_naive_r2": -0.1057
+      }
+    }
+  }
+}

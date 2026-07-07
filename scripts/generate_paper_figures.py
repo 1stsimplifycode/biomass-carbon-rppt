@@ -324,7 +324,7 @@ def fig6_baseline_decomposition():
 
 # ── Figure 7: feature-space proxy map (REAL per-feature PDS/RBIS) ──────────
 def fig7_proxy_map():
-    with open("outputs/gkvk/reports/leakage_diagnostics.json") as f:
+    with open("outputs/gkvk/reports/leakage_diagnostics_rf.json") as f:
         diag = json.load(f)
 
     group_feature_idx = {

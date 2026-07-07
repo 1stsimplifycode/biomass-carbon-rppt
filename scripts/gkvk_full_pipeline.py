@@ -85,31 +85,63 @@ def main():
         sys.exit(rc)
 
     # Stage 3 – Inference
-    rc = run(["scripts/run_gkvk_inference.py", "--config", args.config], "Stage 3 — Inference")
+    # NOTE (fixed 2026-07-07): this stage previously called run_gkvk_inference.py,
+    # which uses pre-recalibration allometric coefficients and produces
+    # gkvk_carbon_report.json / gkvk_crowns.json -- both files are quarantined
+    # (see outputs/gkvk/reports/README_SUPERSEDED_NOT_USED.md) because they are
+    # not reproducible from the current codebase and are ~43x off on total
+    # carbon. run_gkvk_isprs.py is the current, correct, manuscript-consistent
+    # pipeline; this was the single most severe reproducibility defect found in
+    # an external audit of this repository and is fixed here, not worked around.
+    rc = run(["scripts/run_gkvk_isprs.py", "--config", args.config], "Stage 3 — ISPRS inference")
     if rc != 0:
         sys.exit(rc)
 
-    # Stage 4 – Final summary
+    # Stage 4 – Manuscript reproduction (feature extraction, diagnostics, figures)
+    rc = run(["scripts/extract_multimodal_features.py"], "Stage 4a — Feature extraction")
+    if rc != 0:
+        sys.exit(rc)
+    rc = run(["scripts/run_leakage_diagnostics.py", "--model", "ridge"], "Stage 4b — Leakage diagnostics (Ridge)")
+    if rc != 0:
+        sys.exit(rc)
+    rc = run(["scripts/run_leakage_diagnostics.py", "--model", "rf"], "Stage 4c — Leakage diagnostics (RF)")
+    if rc != 0:
+        sys.exit(rc)
+    rc = run(["scripts/run_robustness_checks.py"], "Stage 4d — Robustness checks (mango exclusion, spatial CV)")
+    if rc != 0:
+        sys.exit(rc)
+    rc = run(["scripts/run_statistical_validation.py"], "Stage 4e — Statistical validation")
+    if rc != 0:
+        sys.exit(rc)
+    rc = run(["scripts/generate_paper_figures.py"], "Stage 4f — Manuscript figures")
+    if rc != 0:
+        sys.exit(rc)
+
+    # Stage 5 – Final summary
     elapsed = time.time() - t_start
-    rep_path = ROOT / "outputs" / "gkvk" / "reports" / "gkvk_carbon_report.json"
+    rep_path = ROOT / "outputs" / "gkvk" / "reports" / "gkvk_isprs_report.json"
     if rep_path.exists():
         rep = load_json(rep_path)
         print(f"""
 ╔══════════════════════════════════════════════════════════════╗
 ║   GKVK BENGALURU — FINAL RESULTS                            ║
 ╠══════════════════════════════════════════════════════════════╣
-║  Trees detected   : {rep.get('total_trees', 0):>8,}                              ║
+║  Crowns detected  : {rep.get('total_trees', 0):>8,}                              ║
 ║  Total AGB        : {rep.get('total_agb_Mg', 0):>8.1f}  Mg dry weight              ║
-║  Total carbon     : {rep.get('total_carbon_MgC', 0):>8.2f}  MgC                        ║
-║  CO2 equivalent   : {rep.get('total_co2e_Mg', 0):>8.2f}  Mg CO2e                    ║
-║  Carbon density   : {rep.get('carbon_density_mean_MgC_ha', 0):>8.1f}  MgC/ha (mean)              ║
+║  Allometric R²    : see leakage_diagnostics_ridge.json                     ║
 ╠══════════════════════════════════════════════════════════════╣
-║  Outputs:                                                    ║
-║   outputs/gkvk/reports/gkvk_carbon_report.json              ║
-║   outputs/gkvk/reports/gkvk_crowns.json                     ║
-║   outputs/gkvk/maps/carbon_density_gkvk.npy                 ║
-║   outputs/gkvk/figures/gkvk_results.png                     ║
-║   outputs/gkvk/figures/gkvk_preprocessing_qa.png            ║
+║  Manuscript evidence outputs:                                ║
+║   outputs/gkvk/reports/gkvk_isprs_report.json                ║
+║   outputs/gkvk/reports/gkvk_crowns_isprs.geojson             ║
+║   outputs/gkvk/reports/multimodal_features_v3.npz            ║
+║   outputs/gkvk/reports/leakage_diagnostics_{{ridge,rf}}.json    ║
+║   outputs/gkvk/reports/robustness_checks.json                ║
+║   outputs/gkvk/reports/statistical_validation.json           ║
+║   outputs/paper_figures/fig{{1..8}}_*.png                      ║
+║                                                               ║
+║  Related, not a manuscript claim (see MANUSCRIPT_DRAFT.md's  ║
+║  Data and Code Availability section):                        ║
+║   Total carbon (IPCC 2006): {rep.get('total_carbon_MgC', 0):>8.2f}  MgC                  ║
 ╠══════════════════════════════════════════════════════════════╣
 ║  Total time       : {int(elapsed):>8}  seconds                          ║
 ╚══════════════════════════════════════════════════════════════╝

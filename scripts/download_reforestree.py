@@ -419,7 +419,7 @@ def main():
 
     # ── Build cross-site table ─────────────────────────────────────────────
     # GKVK results (from run_leakage_diagnostics.py output)
-    gkvk_diagnostic_path = Path('outputs/gkvk/reports/leakage_diagnostics.json')
+    gkvk_diagnostic_path = Path('outputs/gkvk/reports/leakage_diagnostics_rf.json')
     gkvk_result = {}
     if gkvk_diagnostic_path.exists():
         with open(gkvk_diagnostic_path) as f:

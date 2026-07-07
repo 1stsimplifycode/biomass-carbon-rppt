@@ -14,7 +14,23 @@ This project implements an 8-month research roadmap that integrates:
 - Carbon stock estimation with Monte Carlo uncertainty (IPCC 2006)
 - Interactive visualization dashboard (Streamlit)
 
-## Quick Start
+## Manuscript reproduction (start here if you want the paper's real results)
+
+`MANUSCRIPT_DRAFT.md` ("A Diagnostic Framework for Allometric Leakage...", target:
+iForest — Biogeosciences and Forestry) is evaluated entirely on the **real** GKVK
+Bengaluru dataset described below, not the synthetic smoke test in "Quick Start."
+**See [`REPRODUCE.md`](REPRODUCE.md) for the exact, tested command sequence** that
+regenerates every table and figure in the manuscript — it is the authoritative
+reproduction path for this repository. `LICENSE` (MIT) and `requirements-lock.txt`
+(exact pinned versions) are also at the repository root.
+
+## Quick Start (synthetic-data pipeline smoke test — NOT the manuscript's evidence)
+
+The rest of this README documents a broader, generic 8-phase pipeline skeleton
+(segmentation → detection → species classification → biomass → carbon, trained on
+synthetic data by default) that predates and is unrelated to the RPPT manuscript
+above. It is useful as an orchestration/capability smoke test but does not produce
+any number cited in `MANUSCRIPT_DRAFT.md`.
 
 ### 1. Setup
 ```bat

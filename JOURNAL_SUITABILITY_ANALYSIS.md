@@ -1,5 +1,15 @@
 # Journal Suitability Analysis
 
+> **UPDATE (2026-07-07):** this analysis's shortlist (Ecological Indicators,
+> Ecological Informatics, Environmental Modelling & Software, Remote Sensing MDPI,
+> ISPRS) is all APC-based. A hard requirement for genuine Diamond OA (no fee to
+> authors or readers) narrowed the actual target to **iForest — Biogeosciences and
+> Forestry** (SISEF; verified via DOAJ), which was not evaluated here because this
+> analysis did not have that constraint in view at the time. `MANUSCRIPT_DRAFT.md`'s
+> header is the current source of truth for the target venue. The scope-fit and
+> acceptance-risk reasoning below remains a useful reference for the APC venues it
+> does cover, in case the Diamond OA requirement changes.
+
 **Scope of this document:** evaluates fit between the revised manuscript (a
 single-site GKVK core dataset plus a real, narrower NEON field-data external check,
 RGB-only imagery, diagnostic-methodology paper introducing RPPT and four leakage

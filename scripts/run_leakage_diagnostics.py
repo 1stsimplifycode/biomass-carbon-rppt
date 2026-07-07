@@ -137,11 +137,15 @@ def main():
         help="Number of cross-validation folds (default: 5)",
     )
     parser.add_argument(
-        "--output", type=str,
-        default="outputs/gkvk/reports/leakage_diagnostics.json",
-        help="Output JSON path",
+        "--output", type=str, default=None,
+        help="Output JSON path (default: outputs/gkvk/reports/leakage_diagnostics_<model>.json "
+             "-- per-model filename by default, since Ridge and RF results cannot coexist "
+             "in the same file if it is overwritten each run; pass --output explicitly to "
+             "override, e.g. for a throwaway smoke test).",
     )
     args = parser.parse_args()
+    if args.output is None:
+        args.output = f"outputs/gkvk/reports/leakage_diagnostics_{args.model}.json"
 
     # ── Load features ─────────────────────────────────────────────────────
     version = args.features

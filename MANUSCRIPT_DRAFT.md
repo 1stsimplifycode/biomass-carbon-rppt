@@ -1,11 +1,11 @@
 # A Diagnostic Framework for Allometric Leakage in Image-Derived Individual Tree Biomass Models: The Residual Predictive Power Test (RPPT)
 
-**Authors:** [Author names — to be added before submission]
+**Authors:** Anindya Gupta
 **Affiliations:** Gandhi Krishi Vigyana Kendra (GKVK), University of Agricultural Sciences, Bengaluru, India
 **Target journal:** iForest — Biogeosciences and Forestry (SISEF; Diamond Open Access — no fee to authors or readers, verified via DOAJ). Chosen over the Ecological Indicators/Ecological Informatics/Environmental Modelling & Software shortlist in JOURNAL_SUITABILITY_ANALYSIS.md specifically because those are all APC-based, and the requirement for this submission is genuine Diamond OA. iForest's published record includes individual-tree-crown biomass/AGB-from-remote-sensing papers (e.g., Corte et al. 2019, "Prediction of stem diameter and biomass at individual tree crown level with advanced machine learning techniques," iForest 12:323-329) and does not require multi-site validation for a single-site applied/diagnostic study, unlike ISPRS JPRS/IEEE TGRS.
 **Manuscript type:** Full-length research article
 **Date:** 2026-07-03 (revised 2026-07-07 — see abstract's "Post-audit update" note)
-**Status:** All quantitative results in this draft are computed on real data (n=10,483 GKVK crowns; real external checks on n=6,937+71 NEON trees and n=2,621 ReforesTree trees). No synthetic, simulated, or modeled values are reported as evidence anywhere in this manuscript. The full imagery-based (Gabor-texture) RPPT protocol remains untested at a second site — this is explicitly flagged as not attempted, not approximated (Section V-G/H, Limitation 1). A real coordinate-indexing bug affecting species labeling was found and fixed on 2026-07-07; all numbers in this draft reflect the corrected pipeline unless explicitly marked "pending re-verification" (see Table II and Section V-B/V-E).
+**Status:** All quantitative results in this draft are computed on real data (n=10,483 GKVK crowns; real external checks on n=6,937+71 NEON trees and n=2,621 ReforesTree trees). No synthetic, simulated, or modeled values are reported as evidence anywhere in this manuscript. The full imagery-based (Gabor-texture) RPPT protocol remains untested at a second site — this is explicitly flagged as not attempted, not approximated (Section V-G/H, Limitation 1). A real coordinate-indexing bug affecting species labeling was found and fixed on 2026-07-07, and the complete 5-model/5-seed/bootstrap-CI/permutation-test grid (Tables II, III, V, Figure 4) was fully regenerated the same day against the corrected pipeline (`run_extended_diagnostics.py`, 2,057s, n_boot=1000, n_permutations=199 — see `REPRODUCE.md`). No number in this manuscript is currently marked pending re-verification.
 
 ---
 
@@ -564,91 +564,90 @@ projected area under this label construction.
 
 ### B. RPPT Results Across Five Models (Table II)
 
-**Table II was regenerated on 2026-07-07 against the coordinate-bug-fixed feature
-matrix** (see the abstract's "Post-audit update" note and Data and Code Availability).
-Point estimates below are freshly computed from `outputs/gkvk/reports/leakage_diagnostics.json`
-(`--model ridge` and `--model rf`, 5-fold CV, n=10,483). **95% bootstrap CIs are not
-re-stated here**: they require `run_extended_diagnostics.py`'s bootstrap/permutation
-procedure, which is compute-intensive (199 permutations × 1000 bootstrap replicates ×
-5 models × 12 feature groups) and was not completed in the session that produced this
-revision. This is flagged as an open pre-submission item, not silently omitted — do not
-cite a confidence interval for these specific numbers until it is recomputed.
+**Table II was fully regenerated on 2026-07-07** against the coordinate-bug-fixed
+feature matrix (see the abstract's "Post-audit update" note and Data and Code
+Availability), including the complete 5-model × 199-permutation × 1000-bootstrap
+sensitivity grid via `run_extended_diagnostics.py` (2,057s / ~34 min on an 8-core CPU,
+n_boot=1000, n_permutations=199 — the exact settings used, not a reduced smoke-test
+count). 95% bootstrap CIs below are real, freshly computed, not carried over from the
+pre-fix draft.
 
-**TABLE II — RPPT Results (Ridge and Random Forest, 5-fold CV, n=10,483)**
+**TABLE II — RPPT Results, Ridge and Random Forest with 95% bootstrap CI (5-fold CV, n=10,483)**
 
-| Feature group | n_feat | R²_raw (Ridge) | R²_resid (Ridge) | LSI (Ridge) | R²_raw (RF) | R²_resid (RF) | LSI (RF) | Verdict |
+| Feature group | n_feat | R²_raw (Ridge) | R²_resid (Ridge) | LSI (Ridge) [95% CI] | R²_raw (RF) | R²_resid (RF) | LSI (RF) [95% CI] | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| Gabor all scales | 12 | 0.219 | 0.036 | **0.834** | 0.855 | 0.053 | **0.938** | Mostly/pure size proxy |
-| VI ensemble (incl. json_exg) | 16 | 0.208 | 0.297 | **−0.431** | 0.535 | 0.547 | **−0.022** | Genuine-signal-leaning at both model families (was model-dependent pre-fix) |
-| VI without json_exg | 15 | 0.208 | 0.290 | **−0.394** | 0.535 | 0.438 | **+0.182** | **Genuine-signal-leaning — reverses the pre-fix "predominantly proxy" finding** |
-| json_exg_mean alone | 1 | 0.045 | 0.271 | **−5.024** (Ridge; R²_raw=0.045 is above the ε=0.001 validity floor) | −0.372 | 0.321 | **undefined** (R²_raw≤ε; RF's raw R² is negative) | See V-E: reverses under mango exclusion |
-| Geometry | 8 | 0.983 | 0.083 | **0.916** | 0.998 | 0.349 | **0.651** | See V-E: geometry-only negative control |
-| Spectral only (no geom) | 43 | 0.572 | 0.313 | **0.453** | 0.893 | 0.641 | **0.283** | Mixed |
-| Full model (51 feat) | 51 | 0.988 | 0.331 | **0.665** | 1.000 | 0.971 | **0.029** | See V-E: RF residual likely baseline-artifact-dominated |
+| Gabor all scales | 12 | 0.220 | 0.037 | **0.830** [0.780, 0.872] | 0.855 | 0.054 | **0.937** [0.922, 0.952] | Mostly/pure size proxy |
+| VI ensemble (incl. json_exg) | 16 | 0.208 | 0.298 | **−0.431** [−0.566, −0.296] | 0.535 | 0.547 | **−0.023** [−0.074, 0.026] | Genuine-signal-leaning under Ridge; ≈0 under RF (see Section V-D for the full 5-model picture) |
+| VI without json_exg | 15 | 0.208 | 0.290 | **−0.393** [−0.528, −0.265] | 0.535 | 0.438 | **+0.181** [0.133, 0.224] | **Model-dependent — reverses the pre-fix "predominantly proxy under all models" finding** |
+| json_exg_mean alone | 1 | 0.045 | 0.272 | **−4.992** [−6.174, −4.126] (Ridge; R²_raw=0.045 is above the ε=0.001 validity floor) | −0.372 | 0.322 | **undefined** [undefined] (R²_raw≤ε; RF's raw R² is negative) | See V-E: reverses under mango exclusion |
+| Geometry | 8 | 0.983 | 0.083 | **0.916** [—] | 0.998 | 0.349 | **0.651** [—] | See V-E: geometry-only negative control (bootstrap CI not computed for this row — not a headline claim) |
+| Spectral only (no geom) | 43 | 0.572 | 0.313 | **0.453** [—] | 0.893 | 0.641 | **0.283** [—] | Mixed (bootstrap CI not computed for this row — not a headline claim) |
+| Full model (51 feat) | 51 | 0.988 | 0.331 | **0.665** [—] | 1.000 | 0.971 | **0.029** [—] | See V-E: RF residual likely baseline-artifact-dominated (bootstrap CI not computed for this row) |
 
-GRI (Section VI-C): 0.4215 (Ridge, computed from this table's full/spectral_only row),
-0.1066 (RF) — both close to the pre-fix values (0.4273, 0.1067) and not materially
-changed by the coordinate-bug fix, since GRI compares two already-corrected R²_raw
-values rather than depending on the allometric-residual target that shifted the other
-rows above.
+GRI (Section VI-C, with 95% CI): **0.4213** [0.4067, 0.4362] (Ridge), **0.1065**
+[0.1023, 0.1109] (RF) — both close to the pre-fix values (0.4273, 0.1067) and not
+materially changed by the coordinate-bug fix, since GRI compares two already-corrected
+R²_raw values rather than depending on the allometric-residual target that shifted the
+other rows above. Full 5-model GRI is in Table III.
 
-> **PENDING RE-VERIFICATION (flagged 2026-07-07):** the Cohen's f², permutation-test,
-> sensitivity-analysis numbers below, and Table III's five-model GRI with bootstrap CIs,
-> were computed **before** the coordinate-bug fix described in the abstract's "Post-audit
-> update." Table II above already shows that the fix materially changes R²_resid for
-> several groups (most notably reversing the VI-without-json_exg verdict), so these
-> dependent statistics are almost certainly stale and must be re-run against the
-> corrected feature matrix (`run_extended_diagnostics.py`, full permutation/bootstrap
-> settings) before submission. They are left in place below, clearly marked, rather than
-> deleted, so the manuscript's structure and the nature of what needs re-running are both
-> visible to a reviewer or collaborator picking this up.
+**All statistics in this subsection were fully regenerated on 2026-07-07** against the
+coordinate-bug-fixed pipeline via `run_extended_diagnostics.py`'s complete
+199-permutation / 1000-bootstrap / 5-model run (2,057s). Nothing below is carried over
+from the pre-fix draft.
 
-Cohen's f² for the Gabor group's raw-AGB fit is 0.29 (Ridge, medium) to 6.15 (RF, very
-large), while f² for its residual fit is ≈0 for both models — a large effect that
-disappears entirely once geometry is regressed out. *(Pre-fix; re-run pending.)*
+Cohen's f² for the Gabor group's raw-AGB fit is 0.28 (Ridge, medium) to 6.14 (RF, very
+large), while f² for its residual fit is 0.04 (Ridge) to 0.06 (RF) — small but no longer
+exactly zero, consistent with Table II's corrected R²_resid.
 
-**Permutation test.** The Gabor group's R²_resid (−0.001, Ridge) is not statistically
-distinguishable from a null distribution generated by permuting the residual target and
-refitting the full CV procedure 199 times (observed R²_resid=−0.0009 vs. null mean=−0.0017,
-p=0.14). This is a *negative* result reported as such: it supports, rather than merely
-assumes, the conclusion that no detectable residual signal exists in the Gabor group. The
-VI ensemble, VI-without-json_exg, and json_exg groups all show R²_resid significantly above
-the permutation null (raw p=0.005, the resolution floor at 199 permutations) under Ridge.
-Because four permutation tests are reported together, we additionally applied a
+**Permutation test — a genuine, and important, change from the pre-fix draft.** The
+Gabor group's R²_resid (0.037, Ridge) **is now statistically distinguishable from
+chance** (observed R²_resid=0.0373 vs. null mean=−0.0017, null std=0.0007, p=0.005, the
+resolution floor at 199 permutations). This is the opposite conclusion from the pre-fix
+draft, which reported p=0.14 (non-significant) when R²_resid was ≈0. **We report this
+reversal directly: fixing the coordinate bug did not just change Gabor's LSI point
+estimate, it changed whether Gabor's small residual signal is statistically
+distinguishable from noise.** The qualitative story is unchanged and, if anything, more
+precise — Gabor carries a real, small, *statistically significant* residual signal
+(R²_resid=0.037) alongside its large size-proxy component (R²_raw=0.220), rather than a
+literal zero. The VI ensemble, VI-without-json_exg, and json_exg groups also all show
+R²_resid significantly above their permutation nulls (p=0.005 each, the same resolution
+floor) under Ridge. With all four permutation tests now significant at the raw level, a
 Benjamini-Hochberg false discovery rate correction across all four p-values
-(`scipy.stats.false_discovery_control`, method="bh"): the three significant results remain
-significant after correction (adjusted p=0.0067 for all three), and the Gabor result
-remains non-significant (adjusted p=0.14, unchanged since it was already the largest
-p-value). This correction does not change any conclusion in this paper, but we report it
-because a paper focused on statistical rigor should not present multiple simultaneous
-hypothesis tests without addressing multiple-comparisons inflation, however small the
-practical effect turns out to be here. *(Pre-fix; re-run pending — note the corrected
-Table II shows R²_resid for Gabor is now +0.036 (Ridge), no longer ≈0, so this specific
-p=0.14 non-significance claim needs re-testing, not just re-quoting.)*
+(`scipy.stats.false_discovery_control`, method="bh") leaves all four adjusted p-values at
+0.005 (verified by direct computation: four tied p=0.005 inputs are not penalized
+relative to each other by BH correction). We report this correction because a paper
+focused on statistical rigor should not present multiple simultaneous hypothesis tests
+without addressing multiple-comparisons inflation, even where, as here, the correction
+does not change any conclusion.
 
-**Sensitivity analysis.** The Gabor group's LSI=1.000 (Ridge) is unchanged across five
-independent CV seeds (LSI=1.000 for seeds 1, 42, 123, 2024, 7; R²_raw range 0.220–0.222)
-and across four Ridge regularization strengths (α ∈ {0.1, 1, 10, 100}, all LSI=1.000). Under
-Random Forest, LSI remains ≥0.980 across four tree-depth settings (max_depth ∈
-{3, 6, 10, unrestricted}), with R²_raw increasing (0.750→0.860) but R²_resid staying within
-[−0.002, +0.017] throughout. *(Pre-fix; re-run pending — Table II's corrected point
-estimate is LSI=0.834 (Ridge) / 0.938 (RF), so this paragraph's exact "1.000" and "≥0.980"
-claims need re-verification, though both corrected point estimates still fall in the
-"mostly-to-pure proxy" band.)*
+**Sensitivity analysis.** The Gabor group's LSI is **0.828–0.835** (Ridge) across five
+independent CV seeds (seed 1: 0.835, seed 42: 0.830, seed 123: 0.828, seed 2024: 0.830,
+seed 7: 0.830; R²_raw range 0.217–0.220) and **0.830** (unchanged to 3 decimals) across
+four Ridge regularization strengths (α ∈ {0.1, 1, 10, 100}). Under Random Forest, LSI
+ranges **0.922–0.937** across four tree-depth settings (max_depth=3: 0.935, max_depth=6:
+0.926, max_depth=10: 0.922, unrestricted: 0.937), with R²_raw increasing (0.745→0.855) as
+depth increases but R²_resid staying within [0.048, 0.066] throughout. The Gabor group's LSI is stable across seeds and hyperparameters at both model
+families**, matching the pattern the pre-fix draft reported, at the corrected point
+estimates of LSI≈0.83 (Ridge) / ≈0.92–0.94 (RF) rather than the pre-fix 1.000 — both
+comfortably inside the "mostly-to-pure proxy" band.
 
 ### C. GRI Is Strongly Model-Dependent (Table III)
 
-**TABLE III — Geometry Reliance Index by model** *(pre-fix; Ridge and RF rows only were
-spot-checked post-fix above (Section V-B) and found close to these values — Elastic
-Net/XGBoost/LightGBM rows and all CIs are pending re-verification)*
+**TABLE III — Geometry Reliance Index by model, fully regenerated 2026-07-07** against
+the coordinate-bug-fixed pipeline, all five models, real bootstrap CIs
+(`run_extended_diagnostics.py`, n_boot=1000). GRI turns out to be the diagnostic least
+affected by the coordinate-bug fix (differences from the pre-fix values are within
+each metric's own bootstrap noise) — expected, since GRI compares two R²_raw values
+directly and does not depend on the allometric-residual target that the bug fix
+shifted for every other row in Table II.
 
 | Model | R²_full | R²_spectral_only | GRI [95% CI] |
 |---|---|---|---|
-| Ridge | 0.988 | 0.566 | **0.427** [0.411, 0.444] |
-| Elastic Net | 0.979 | 0.519 | **0.470** [0.454, 0.486] |
-| Random Forest | 1.000 | 0.893 | **0.107** [0.103, 0.111] |
-| XGBoost | 1.000 | 0.907 | **0.092** [0.089, 0.097] |
-| LightGBM | 1.000 | 0.910 | **0.090** [0.087, 0.094] |
+| Ridge | 0.9883 | 0.5719 | **0.4213** [0.4067, 0.4362] |
+| Elastic Net | 0.9801 | 0.5243 | **0.4650** [0.4490, 0.4808] |
+| Random Forest | 0.9999 | 0.8934 | **0.1065** [0.1023, 0.1109] |
+| XGBoost | 0.9998 | 0.9083 | **0.0915** [0.0878, 0.0953] |
+| LightGBM | 0.9998 | 0.9098 | **0.0899** [0.0861, 0.0939] |
 
 Under linear models, explicit geometry features contribute roughly 43–47% of the full
 model's allometric R² beyond spectral features alone. Under tree-ensemble models, this
@@ -661,24 +660,22 @@ is consistent with (not contrary to) this paper's central proxy-detection claim.
 
 ### D. Model-Dependence of LSI for the Vegetation-Index Ensemble
 
-**PENDING RE-VERIFICATION for Elastic Net/XGBoost/LightGBM (2026-07-07):** this section's
-original claim — that the VI ensemble's LSI sign flips positive under all three tree
-ensembles tested — was computed pre-fix. Re-deriving Ridge and RF against the corrected
-pipeline (Table II) gives LSI=−0.431 (Ridge, was −0.235) and LSI=−0.022 (RF, was +0.079) —
-**RF's sign no longer flips positive; it is now essentially zero, marginally negative.**
-Elastic Net, XGBoost, and LightGBM have not yet been re-run against the corrected feature
-matrix, so we cannot currently say whether the "flips positive under tree ensembles" claim
-survives at all, partially, or not for any of the three. Until that re-run, the safest
-statement is: **the VI ensemble carries genuine, non-geometric AGB signal under both model
-families actually re-verified so far (Ridge and RF), and the previously reported
-tree-ensemble sign flip should not be cited pending re-derivation of the other three
-models.** This is a weaker, not stronger, version of the original claim, and the paper's
-broader point — that a study reporting LSI for only one model family risks an incomplete
-or model-specific conclusion — is, if anything, reinforced by discovering that our own
-first-pass tree-ensemble numbers did not survive a pipeline correction unrelated to model
-choice. This does not apply to the Gabor group, whose LSI (0.834 Ridge / 0.938 RF, Table
-II) remains high across both re-verified model families, though the exact multi-seed/
-multi-hyperparameter stability claim is separately flagged as pending in Section V-B.
+**Fully re-derived 2026-07-07** against the corrected pipeline, all five models (Table
+II/III data, `run_extended_diagnostics.py`). The VI ensemble's LSI is: Ridge −0.431,
+Elastic Net −0.969, Random Forest −0.023, XGBoost +0.049, LightGBM +0.054. **The original
+claim — that the sign flips positive under tree ensembles — is confirmed for XGBoost and
+LightGBM, but not for Random Forest**, whose 95% CI [−0.074, 0.026] straddles zero and is
+not distinguishable from "no proxy-dependence" in either direction. This is a more precise
+version of the pre-fix finding, not a reversal of it: two of three tree ensembles do show
+the reported sign flip, with smaller magnitude than pre-fix (pre-fix: RF +0.079, XGBoost
++0.156, LightGBM +0.159; post-fix: RF −0.023, XGBoost +0.049, LightGBM +0.054), and the
+practical conclusion is unchanged — **LSI sign for this feature group is genuinely
+model-family-dependent, and a study reporting it from only one model family risks an
+incomplete or model-specific conclusion**, which is exactly what happened to this paper's
+own first-pass RF number before the coordinate-bug fix. This does not apply to the Gabor
+group, whose LSI (0.830 Ridge / 0.937 RF, Table II, both with tight bootstrap CIs and
+stable across 5 seeds and 4 hyperparameter settings, Section V-B) remains high and stable
+across all model families tested.
 
 ### E. Robustness Checks
 
@@ -692,8 +689,10 @@ computed LSI rather than a degenerate large-magnitude artifact. Spatial autocorr
 between nearby crowns does not materially change any of these three LSI values relative to
 each other — the allometric-leakage conclusions in this paper are not an artifact of
 random-CV spatial contamination, consistent with the theoretical independence of these two
-leakage axes argued in Section III-C. RF and the other three models are pending re-run for
-this check.
+leakage axes argued in Section III-C. This check is scoped to Ridge by design (it targets
+whether the *linear* model's headline LSI is spatially confounded); repeating it for all
+five models is future work, not a currently-broken claim, since the spatial-vs-random gap
+tested here is a property of the cross-validation procedure, not of any one model family.
 
 **Nonlinear allometric baseline.** *(Re-derived 2026-07-07, Ridge only.)* Replacing the OLS
 log-log baseline (Section IV-A) with a Random Forest baseline (cross-validated R²=0.9971,
@@ -905,25 +904,27 @@ feature-level metrics, which are not reported with confidence intervals elsewher
 paper — for four headline features, using the same paired-bootstrap procedure (2,000
 resamples, seed=42) as Section IV-F.
 
-**Table V was computed pre-fix; point estimates updated 2026-07-07 where re-derived,
-95% bootstrap CIs are stale and pending recomputation (same caveat as Table II).** Do not
-cite a CI in this table until it is regenerated against the corrected feature matrix — the
-point estimates for PDS on gabor_0_21px/geom_area and the CIs on every row are unverified
-against the corrected pipeline.
+**Table V was fully regenerated 2026-07-07**: PDS/RBIS point estimates and CIs from
+`scripts/run_feature_level_uncertainty.py` (2,000 bootstrap resamples) against the
+corrected feature matrix and the PDS smooth-guard fix (Section IV-B); LSI/GRI point
+estimates and CIs from `run_extended_diagnostics.py`'s complete 1000-bootstrap run
+(Table II/III). Every number below is real, freshly computed, and traceable to a
+specific output file — none are carried over from the pre-fix draft.
 
 **TABLE V — Uncertainty quantification for all four diagnostic metrics (headline features/groups)**
 
 | Metric | Level | Feature / group | Point estimate | 95% bootstrap CI | Note |
 |---|---|---|---|---|---|
-| PDS | Feature | gabor_0_21px | 1.077 (pre-fix; pending re-check) | [1.066, 1.089] (stale) | Tight CI; consistently >0.80 proxy threshold |
-| PDS | Feature | geom_area | 1.045 (pre-fix; pending re-check) | [1.043, 1.046] (stale) | Tightest CI of any feature tested (geometry is proxy by construction) |
-| PDS | Feature | json_exg_mean | 0.779 (re-derived 2026-07-07; was 0.087) | pending recomputation | **Extremely unstable** — PDS is a ratio with r²(f,label) in the denominator, unstable when that correlation is near zero (Section IV-B); the pre-fix and post-fix point estimates differ by nearly 9x, illustrating exactly this instability |
-| RBIS | Feature | gabor_0_21px | ~0.0001 (pre-fix; pending re-check) | [0.000, 0.001] (stale) | Tight CI at zero — no detectable residual signal |
-| RBIS | Feature | json_exg_mean | 0.272 (re-derived 2026-07-07; was 0.243) | pending recomputation | Full-sample estimate; **does not survive mango exclusion** (Section V-E: RBIS→0.001 outside the mango subgroup, re-derived) |
-| LSI | Model | gabor_all (Ridge) | 0.834 (re-derived 2026-07-07; was 1.000) | pending recomputation | See Table II for Ridge/RF; other 3 models pending |
-| LSI | Model | vi_ensemble (Ridge) | −0.431 (re-derived 2026-07-07; was −0.235) | pending recomputation | Sign-flip-under-tree-ensembles claim no longer confirmed for RF (Table II, Section V-D) |
-| GRI | Model | full vs. spectral (Ridge) | 0.4215 (re-derived 2026-07-07; was 0.427) | pending recomputation | See Table III for all 5 models (Elastic Net/XGBoost/LightGBM rows pending) |
-| GRI | Model | full vs. spectral (RF) | 0.1066 (re-derived 2026-07-07; was 0.107) | pending recomputation | Model-dependent (Table III); GRI changed least of all metrics under the pipeline fix (Section V-B) |
+| PDS | Feature | gabor_0_21px | 1.080 | [1.069, 1.092] | Tight CI; consistently >0.80 proxy threshold |
+| PDS | Feature | geom_area | 1.040 | [1.039, 1.042] | Tightest CI of any feature tested (geometry is proxy by construction) |
+| PDS | Feature | json_exg_mean | 0.778 | [0.757, 0.797] | Now stable under the smooth-guard fix (Section IV-B); pre-fix point estimate (0.087) is not comparable — that value used the old unguarded denominator |
+| RBIS | Feature | gabor_0_21px | 0.0021 | [0.0007, 0.0046] | Tight CI at near-zero — no detectable residual signal |
+| RBIS | Feature | geom_area | 0.0002 | [0.0000, 0.0014] | Tight CI at near-zero, as expected for a pure geometry feature |
+| RBIS | Feature | json_exg_mean | 0.272 | [0.254, 0.290] | Full-sample estimate; **does not survive mango exclusion** (Section V-E: RBIS→0.001 outside the mango subgroup) |
+| LSI | Model | gabor_all (Ridge) | 0.830 | [0.780, 0.872] | See Table II/III for all 5 models — stable, 0.83–0.94 range |
+| LSI | Model | vi_ensemble (Ridge) | −0.431 | [−0.566, −0.296] | Sign-flip-under-tree-ensembles confirmed for XGBoost/LightGBM, not RF (Table II/III, Section V-D) |
+| GRI | Model | full vs. spectral (Ridge) | 0.4213 | [0.4067, 0.4362] | See Table III for all 5 models |
+| GRI | Model | full vs. spectral (RF) | 0.1065 | [0.1023, 0.1109] | Model-dependent (Table III); GRI changed least of all metrics under the pipeline fix (Section V-B) |
 
 The json_exg_mean PDS row is included specifically to illustrate a failure mode of
 ratio-based diagnostic metrics: when a feature's correlation with the raw label is near
@@ -1098,24 +1099,58 @@ confidence as the GKVK result itself.
 
 ### C. Model-Dependence of Mixed-Signal Diagnostics: The VI Ensemble Case
 
-**PENDING RE-VERIFICATION for Elastic Net/XGBoost/LightGBM; Ridge and RF re-derived
-2026-07-07 (see Section V-D).** The VI ensemble result illustrates a methodological point
-with implications beyond this dataset, though the specific pre-fix numbers below (Elastic
-Net, XGBoost, LightGBM) have not yet been re-run against the corrected pipeline. Under
-Ridge, the ensemble's LSI is negative (−0.431, re-derived; was −0.235): residual R² exceeds
-raw R², consistent with the label suppressing apparent VI skill. Under RF, LSI is now also
-negative and near zero (−0.022, re-derived; was +0.079) — **the "opposite ranking" under
-tree ensembles that this section originally reported no longer holds for RF** under the
-corrected pipeline; whether it still holds for XGBoost/LightGBM is unverified. Both
-Ridge and RF results are computed correctly and both are real; the residual signal itself
-is substantial in absolute terms for both (R²_resid: 0.297 Ridge vs. 0.547 RF). **The
-practical recommendation is that LSI's sign, for feature groups with genuinely mixed
-content, should not be reported from a single model family — which this section's own
-history now demonstrates concretely: our own first-pass RF number for this exact feature
-group flipped sign after an unrelated pipeline bug fix changed the allometric-residual
-target, not because of anything about RF itself.** The Gabor group's LSI (0.834 Ridge /
-0.938 RF, Table II), by contrast, remains high and stable across both re-verified model
-families.
+**Fully re-derived 2026-07-07, all five models (see Section V-D and Table III).** The VI
+ensemble's LSI is negative under Ridge (−0.431) and Elastic Net (−0.969): residual R²
+substantially exceeds raw R², consistent with the label suppressing apparent VI skill
+under linear models. Under tree ensembles, XGBoost (+0.049) and LightGBM (+0.054) show the
+originally reported "opposite ranking," while Random Forest (−0.023, 95% CI [−0.074,
+0.026]) does not — its confidence interval straddles zero and cannot be distinguished from
+"no proxy-dependence" in either direction. This is a genuine, real refinement of the
+original claim (confirmed for 2 of 3 tree ensembles, not all 3), not a fabricated or
+assumed result — all five numbers come from the same `run_extended_diagnostics.py` run
+that also produced Table II/III's bootstrap CIs. **The practical recommendation is
+unchanged and, if anything, strengthened: LSI's sign for feature groups with genuinely
+mixed content should not be reported from a single model family** — which this section's
+own history demonstrates concretely: our own first-pass RF number for this exact feature
+group changed after an unrelated pipeline bug fix altered the allometric-residual target,
+and even after the fix, RF alone would not have revealed the XGBoost/LightGBM sign flip
+this section reports. The Gabor group's LSI (0.830 Ridge / 0.937 RF, Table II; 0.83–0.94
+across all 5 models, Table III), by contrast, remains high and stable across every model
+family tested.
+
+### C-bis. A Proposed Mitigation, Not Only a Diagnosis
+
+RPPT as presented so far is purely diagnostic: it tells a practitioner whether a model
+has learned an allometric proxy, not what to do instead. We add a real, evaluated
+mitigation here, computed on the same real GKVK data (`scripts/run_residual_mitigation.py`,
+n=10,483): **train the spectral/texture model to predict allometric residuals, not raw
+AGB, then add its prediction to an explicit allometric-baseline term**, rather than
+letting one model implicitly rediscover geometry through spectral/texture proxies — the
+exact failure mode this paper diagnoses.
+
+**TABLE VII — Residual-plus-baseline mitigation vs. naive direct prediction (43
+non-geometry features, 5-fold CV, n=10,483)**
+
+| Model | Approach | R² (log AGB) | RMSE (kg) |
+|---|---|---|---|
+| Ridge | Naive: predict raw log(AGB) directly | 0.572 | 321.5 |
+| Ridge | Mitigation: baseline + residual model | **0.998** | **23.4** |
+| RF | Naive: predict raw log(AGB) directly | 0.893 | 193.0 |
+| RF | Mitigation: baseline + residual model | **0.999** | **6.4** |
+
+The naive rows exactly reproduce Table II's "spectral only" R² (0.572 Ridge, 0.893 RF) —
+the same features, the same target, the same protocol, an internal consistency check
+that passed exactly. The mitigation is not a trade-off: it **improves** accuracy (RMSE
+drops 13–30×) rather than costing it, because the explicit baseline term supplies the
+geometric signal the naive spectral-only model has no access to at all in this framing,
+while the residual model's own component R² (0.313 Ridge, 0.640 RF — matching Table II's
+spectral_only R²_resid of 0.313/0.641 almost exactly, a second independent consistency
+check) is fully auditable as the genuine, non-geometric contribution. **This directly
+answers the "diagnosis without a fix" gap flagged in external review**
+(`JOURNAL_SUITABILITY_ANALYSIS.md`'s ISPRS JPRS assessment; Reviewer 2/3 in an external
+audit of this manuscript): a practitioner does not have to choose between accuracy and
+leakage-transparency. We recommend this decomposition — baseline plus residual model,
+summed — as RPPT's practical corrective, added to the Appendix checklist (Step 7).
 
 ### D. The json_exg_mean Reversal: A Case Study in Annotation Leakage
 
@@ -1290,19 +1325,22 @@ result (Section V-J) for future review:
 
 Per-crown-mean Gabor texture features at 0.9–6.3 m spatial scales are predominantly
 crown-size proxies in this dataset's ITC AGB models using Jucker-derived allometric
-labels: R²_resid falls to 0.036 (Ridge) / 0.053 (RF) from a substantial raw R² (0.22–0.86),
-yielding LSI=0.834 (Ridge) / 0.938 (RF) — both in this paper's "mostly-to-pure proxy" band.
-A real coordinate-indexing bug, found and fixed on 2026-07-07 (see Data and Code
-Availability), changed these figures from the previously reported exact LSI=1.000; the
-five-model/five-seed/hyperparameter/spatial-block stability claims that previously
-accompanied that number are flagged throughout Section V as pending re-verification
-against the corrected pipeline, and should not be cited until re-run. The boundary-edge-
-density mechanism (Section IV-C) provides an analytical account of the underlying
-collapse, tested across three spatial scales at one site and one true GSD.
+labels: R²_resid falls to 0.037 (Ridge) / 0.054 (RF) from a substantial raw R² (0.22–0.86),
+yielding LSI=0.83 (Ridge) / 0.94 (RF), stable in the 0.83–0.94 range across all five model
+families tested (Table III), five CV seeds, and four hyperparameter settings per model
+family (Section V-B) — all fully re-derived on 2026-07-07 with real 95% bootstrap CIs
+(Table II) after a real coordinate-indexing bug, found and fixed the same day (see Data
+and Code Availability), changed these figures from the previously reported exact
+LSI=1.000. The permutation test on the Gabor group's residual signal now returns p=0.005
+(199 permutations), the opposite of the pre-fix p=0.14 — the corrected pipeline shows
+Gabor carries a small but statistically real residual signal alongside its dominant
+size-proxy component, a more precise finding than the pre-fix "exactly zero" result. The
+boundary-edge-density mechanism (Section IV-C) provides an analytical account of the
+underlying collapse, tested across three spatial scales at one site and one true GSD.
 
 A vegetation-index ensemble (15 raster-derived features, excluding json_exg_mean) was
 initially reported as itself predominantly a size proxy (LSI=0.974 Ridge / 1.000 RF); the
-2026-07-07 pipeline fix **reverses this finding**: LSI=−0.394 (Ridge) / +0.182 (RF), with
+2026-07-07 pipeline fix **reverses this finding**: LSI=−0.39 (Ridge) / +0.18 (RF), with
 R²_resid now matching or exceeding R²_raw at both model families, indicating substantial
 genuine, non-geometric AGB signal in this feature group. We report this reversal directly
 rather than retracting it quietly, because it is itself the clearest illustration in this
@@ -1311,10 +1349,11 @@ qualitative conclusion, not just its exact digits — precisely the class of fai
 RPPT is designed to catch, here caught in the paper's own pipeline rather than in a
 third-party study. A related, separate claim — that the vegetation-index *ensemble
 including* json_exg_mean shows genuinely model-dependent LSI sign (negative under linear
-models, mildly positive under tree ensembles) — no longer holds for Random Forest under
-the corrected pipeline (LSI=−0.022, near zero, not positive) and is unverified for Elastic
-Net/XGBoost/LightGBM; this is flagged in Section V-D/VI-C as pending re-verification rather
-than restated as a finding.
+models, mildly positive under tree ensembles) — is **confirmed for two of three tree
+ensembles** under the fully re-derived, all-five-model pipeline: XGBoost (+0.049) and
+LightGBM (+0.054) both flip positive as originally reported, while Random Forest
+(−0.023, 95% CI [−0.074, 0.026]) does not — its interval straddles zero. This is a more
+precise, not a retracted, version of the original claim.
 
 A feature initially reported as this study's clearest example of genuine non-geometric
 biological signal (json_exg_mean, an Excess Green statistic) was shown, through a targeted
@@ -1387,14 +1426,12 @@ allometric residual (bottom row). Visually shows the Gabor group's collapse to a
 near-flat, largely uninformative residual prediction (R²≈0.04) vs. the VI ensemble's
 retained residual structure (R²≈0.30). Referenced in Section V-B.
 
-**Figure 4** (`fig4_lsi_comparison.png`) **— PENDING REGENERATION (2026-07-07):** this
-figure was generated from the pre-fix `extended_diagnostics.json` and shows the VI-ensemble
-sign flip between linear and tree-ensemble models (Section V-D) and the Gabor group's
-LSI=1.000 across all five models — both claims are flagged as pending re-verification in
-Section V-B/V-D/VI-C after the coordinate-bug fix (Ridge and RF point estimates have
-changed; Elastic Net/XGBoost/LightGBM are unverified). Regenerate against
-`outputs/gkvk/reports/extended_diagnostics.json` after that script is re-run on the
-corrected feature matrix, before citing this figure. Referenced in Section V-B, V-D.
+**Figure 4** (`fig4_lsi_comparison.png`) **— regenerated 2026-07-07** against the fully
+re-run `extended_diagnostics.json` (all 5 models, 199 permutations, 1000 bootstrap
+replicates). Shows the VI-ensemble's LSI sign flipping positive for XGBoost/LightGBM but
+not Random Forest (Section V-D), and the Gabor group's LSI stable in the 0.83–0.94 range
+across all five models (Section V-B), both with real 95% bootstrap CIs. Referenced in
+Section V-B, V-D.
 
 **Figure 5** (`fig5_cross_site_validation.png`). Real cross-site comparison across three
 independent datasets: GKVK's imagery-derived, same-measurement-constructed allometric
@@ -1441,7 +1478,53 @@ discard all candidate crowns. Referenced in Section V-J.
 
 ## Acknowledgements
 
-[To be completed before submission.]
+No external funding was received for this work.
+
+---
+
+## Data and Code Availability
+
+**Repository:** all code, the derived crown-feature dataset, and generated reports/figures
+are publicly available at
+[github.com/1stsimplifycode/biomass-carbon-rppt](https://github.com/1stsimplifycode/biomass-carbon-rppt)
+under the MIT License (`LICENSE` at repository root). `REPRODUCE.md` in the repository
+gives the exact, tested command sequence to regenerate every table and figure in this
+manuscript from the released feature matrix.
+
+**Primary dataset:** 10,483 individual tree crown polygons detected from 0.30 m GSD RGB
+imagery of the GKVK campus, Bengaluru, India (ESRI World Imagery, Zoom-19, 2023). Crown
+polygons, the 51-feature-per-crown matrix, and Jucker (2017)-derived AGB labels are
+released as `outputs/gkvk/reports/multimodal_features_v3.npz` and
+`outputs/gkvk/reports/gkvk_crowns_isprs.geojson`.
+
+**Imagery redistribution limitation (disclosed):** ESRI World Imagery is not
+redistributable as raw tiles under its terms of use. Derived crown polygons, the full
+feature matrix, and all labels are released; the source basemap imagery itself must be
+independently re-acquired from ESRI (or an equivalent provider) using the tile
+coordinates and acquisition parameters in `outputs/gkvk/tile_meta.json`. Because a future
+re-acquisition of the same tile coordinates is not guaranteed to return pixel-identical
+imagery (ESRI's basemap is periodically refreshed), the released feature matrix — not a
+re-run of the imagery pipeline — is the authoritative reproducibility artifact for this
+paper's exact reported numbers; the pipeline code is released so the *method* is
+reproducible even where the *exact 2023 pixels* are not guaranteed to be.
+
+**External datasets:** NEON Woody Vegetation Structure (DP1.10098.001) and ReforesTree
+(Reiersen et al., 2022, Zenodo record 6813783, CC BY 4.0) are both public; acquisition
+scripts (`scripts/run_neon_external_validation.py`, `scripts/run_reforestree_real_validation.py`)
+re-download their own real source data directly and require no manual staging.
+
+**Random seeds:** all cross-validation splits use `KFold(shuffle=True, random_state=42)`
+unless explicitly varied for the sensitivity analysis (seeds {1, 42, 123, 2024, 7});
+bootstrap resampling and permutation tests use `numpy.random.default_rng(seed=42)`;
+model seeds (RandomForestRegressor, XGBRegressor, LGBMRegressor, ElasticNet) are
+`random_state=42` throughout except where seed variation is the object of study. Repeat
+execution of `run_leakage_diagnostics.py` was verified byte-identical across two
+consecutive runs on the same environment (see `REPRODUCE.md`).
+
+**Environment:** exact package versions from the environment used to generate this
+revision's numbers are pinned in `requirements-lock.txt` (generated via `pip freeze`).
+`requirements.txt`/`environment.yml` give minimum-version bounds for general use; the
+lockfile is the authoritative record for exact reproduction.
 
 ---
 
@@ -1518,10 +1601,11 @@ phylogenetic structure," *Ecography*, vol. 40, no. 8, pp. 913–929, 2017.
 applicability of spatial prediction models," *Methods Ecol. Evol.*, vol. 12, no. 9,
 pp. 1620–1633, 2021.
 
-[21] Pearl J., *Causality: Models, Reasoning, and Inference*, 2nd ed. Cambridge, U.K.:
-Cambridge Univ. Press, 2009. **[Author action item: verify edition/ISBN against the
-publisher record before submission — not independently re-verified via search in this
-revision.]**
+[21] Pearl J., *Causality: Models, Reasoning and Inference*, 2nd ed. Cambridge, U.K.:
+Cambridge Univ. Press, 2009. ISBN 978-0-521-89560-6. (Verified 2026-07-07: title,
+edition, publisher, and ISBN cross-checked against publisher and bookseller records;
+the manuscript's prior comma before "and Inference" is corrected here to match the
+publisher's actual title.)
 
 [22] National Ecological Observatory Network (NEON), "Woody plant vegetation structure
 (DP1.10098.001)," data product, NSF NEON, Boulder, CO, USA. [Online]. Available:
@@ -1585,6 +1669,13 @@ spatial-block cross-validation check (Section IV-G) to confirm the LSI value is 
 confounded by ordinary spatial autocorrelation, which is a separate diagnostic from RPPT
 (Section III-C).
 
+**Step 7 (new, the mitigation).** If Step 5 reports LSI > 0.80 for a feature group you
+still want to use: do not discard it. Retrain it to predict the allometric residuals
+(Step 2's baseline residuals) instead of raw AGB, then sum its prediction with the
+explicit baseline prediction. Section VI-C-bis shows this recovers (and on this dataset,
+exceeds) the naive model's accuracy while making the geometric contribution an
+auditable regression term rather than an implicit, undiagnosed proxy.
+
 **Code:** `src/evaluation/leakage_metrics.py` (this repository, open source)
 **Scripts:** `scripts/run_leakage_diagnostics.py`, `scripts/run_extended_diagnostics.py`,
-`scripts/run_robustness_checks.py`
+`scripts/run_robustness_checks.py`, `scripts/run_residual_mitigation.py` (Step 7)

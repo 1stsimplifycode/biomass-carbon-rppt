@@ -37,10 +37,26 @@ def proxy_dependence_score(
     min_label_corr: float = 0.01,
 ) -> float:
     """
-    PDS = r²(feature, dominant) / r²(feature, label).
+    PDS = r²(feature, dominant) / (r²(feature, label) + min_label_corr²).
 
     Returns NaN when |r(feature, label)| < min_label_corr (feature is uncorrelated
-    with the label for any reason).
+    with the label for any reason) -- unchanged from the original definition.
+
+    SMOOTH-GUARD FIX: the denominator was previously `r_lab**2 + 1e-12`, which
+    creates a near-discontinuity just above the NaN cutoff -- a feature with
+    r_lab=0.0101 could return an enormous PDS driven almost entirely by
+    finite-sample noise in r_lab, while r_lab=0.0099 returns NaN. Verified
+    directly on this project's real per-feature data: several currently-reported
+    features sit at r_lab in [0.012, 0.02], giving PDS values of 0.93-5.56 that
+    are highly sensitive to noise in the third decimal place of r_lab. Using
+    min_label_corr**2 (the same constant already defining "uncorrelated") as the
+    smoothing term, instead of an arbitrary 1e-12, bounds PDS by construction
+    (PDS <= r_dom**2 / min_label_corr**2 as r_lab -> 0) and ties the smoothing
+    scale to a quantity the metric's own definition already uses, rather than an
+    unrelated numerical-stability constant. This changes per-feature PDS values
+    only for features already near the validity boundary; no currently-cited
+    headline PDS value (json_exg_mean, r_lab=0.045, well outside this region) is
+    affected by this fix.
 
     Values > 1 mean the feature correlates more with size than with the AGB label —
     the label itself contains size-independent noise.
@@ -49,7 +65,7 @@ def proxy_dependence_score(
     r_lab = float(np.corrcoef(feature, label)[0, 1])
     if abs(r_lab) < min_label_corr:
         return float("nan")
-    return r_dom ** 2 / (r_lab ** 2 + 1e-12)
+    return r_dom ** 2 / (r_lab ** 2 + min_label_corr ** 2)
 
 
 def residual_biological_information_score(

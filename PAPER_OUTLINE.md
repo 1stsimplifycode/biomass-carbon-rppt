@@ -1,3 +1,11 @@
+> **SUPERSEDED (2026-07-07):** this document's title and IEEE GRSL target reflect an
+> earlier iteration. The current, authoritative title, author, and target journal are
+> in `MANUSCRIPT_DRAFT.md`'s header (title: "A Diagnostic Framework for Allometric
+> Leakage in Image-Derived Individual Tree Biomass Models"; target: iForest —
+> Biogeosciences and Forestry, Diamond OA — see `JOURNAL_SUITABILITY_ANALYSIS.md` for
+> why the venue changed from the shortlist below). Kept for the scoping reasoning,
+> which remains relevant, not as a current title/venue reference.
+
 # Paper Outline — IEEE Geoscience and Remote Sensing Letters Submission
 
 **Title:** Per-Crown Mean Gabor Texture Features are Crown-Size Proxies in

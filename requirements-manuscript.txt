@@ -1,0 +1,29 @@
+# Minimal dependency set to reproduce MANUSCRIPT_DRAFT.md's tables and figures.
+#
+# Verified by direct import-tracing of every script in REPRODUCE.md's pipeline
+# (scripts/run_gkvk_isprs.py, extract_multimodal_features.py,
+# run_leakage_diagnostics.py, run_extended_diagnostics.py, run_robustness_checks.py,
+# run_statistical_validation.py, generate_paper_figures.py) plus the dashboard --
+# this is not a guess or a trim of requirements.txt, it is the exact set those
+# scripts import, cross-checked against what is actually installed and working in
+# the environment that generated this revision's numbers (requirements-lock.txt).
+#
+# requirements.txt / environment.yml remain the full dependency list for the
+# broader 8-month pipeline project (segmentation, detection, species
+# classification) that this manuscript does not use as evidence.
+numpy==2.2.1
+scipy==1.17.1
+pandas==2.3.3
+matplotlib==3.10.8
+rasterio==1.4.4
+requests==2.32.3
+PyYAML==6.0.3
+scikit-learn==1.6.1
+opencv-python-headless==4.10.0.84
+scikit-image==0.26.0
+xgboost==3.2.0
+lightgbm==4.6.0
+shap==0.51.0
+streamlit==1.56.0
+plotly==6.7.0
+pytest==9.0.3
