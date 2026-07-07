@@ -5,7 +5,7 @@
 **Target journal:** iForest — Biogeosciences and Forestry (SISEF; Diamond Open Access — no fee to authors or readers, verified via DOAJ). Chosen over the Ecological Indicators/Ecological Informatics/Environmental Modelling & Software shortlist in JOURNAL_SUITABILITY_ANALYSIS.md specifically because those are all APC-based, and the requirement for this submission is genuine Diamond OA. iForest's published record includes individual-tree-crown biomass/AGB-from-remote-sensing papers (e.g., Corte et al. 2019, "Prediction of stem diameter and biomass at individual tree crown level with advanced machine learning techniques," iForest 12:323-329) and does not require multi-site validation for a single-site applied/diagnostic study, unlike ISPRS JPRS/IEEE TGRS.
 **Manuscript type:** Full-length research article
 **Date:** 2026-07-03 (revised 2026-07-07 — see abstract's "Post-audit update" note)
-**Status:** All quantitative results in this draft are computed on real data (n=10,483 GKVK crowns; real external checks on n=6,937+71 NEON trees and n=2,621 ReforesTree trees). No synthetic, simulated, or modeled values are reported as evidence anywhere in this manuscript. The full imagery-based (Gabor-texture) RPPT protocol remains untested at a second site — this is explicitly flagged as not attempted, not approximated (Section V-G/H, Limitation 1). A real coordinate-indexing bug affecting species labeling was found and fixed on 2026-07-07, and the complete 5-model/5-seed/bootstrap-CI/permutation-test grid (Tables II, III, V, Figure 4) was fully regenerated the same day against the corrected pipeline (`run_extended_diagnostics.py`, 2,057s, n_boot=1000, n_permutations=199 — see `REPRODUCE.md`). No number in this manuscript is currently marked pending re-verification.
+**Status:** All quantitative results in this draft are computed on real data (n=10,483 GKVK crowns; real external checks on n=6,937+71 NEON trees, n=2,621 ReforesTree trees, and n=182 real ReforesTree crowns at two independent farms for the imagery-based Gabor-texture test). No synthetic, simulated, or modeled values are reported as evidence anywhere in this manuscript. The full imagery-based RPPT protocol has now been tested at two independent second sites (Table VI) — still low-powered relative to GKVK's n=10,483 and explicitly flagged as such (Section V-J, Limitation 1), but no longer "not attempted." A real coordinate-indexing bug affecting species labeling was found and fixed on 2026-07-07, and the complete 5-model/5-seed/bootstrap-CI/permutation-test grid (Tables II, III, V, Figure 4) was fully regenerated the same day against the corrected pipeline (`run_extended_diagnostics.py`, 2,057s, n_boot=1000, n_permutations=199 — see `REPRODUCE.md`). No number in this manuscript is currently marked pending re-verification.
 
 ---
 
@@ -96,21 +96,23 @@ this three-way gradient (0.996 at GKVK, 0.27–0.33 at NEON, 0.002 at ReforesTre
 contradicting GKVK's finding but as supporting this paper's central theoretical claim: R²
 collapses specifically because, at NEON and ReforesTree, the tested geometric measurement
 is not the one used to construct the label, unlike at GKVK. We further closed the
-remaining imagery-feature gap directly: using exactly one real ReforesTree orthomosaic
-tile (30.4 MB, not the full 555 MB site image or 7.5 GB archive) and the same Gabor
-feature extraction code used for GKVK, we tested the Gabor-proxy mechanism on n=100 real,
-field-measured crowns at a second, independent site. The result was neither a clean
-confirmation nor a clean refutation: both R²_raw and R²_resid were negative (no detectable
-Gabor signal in either direction), in a setting where the underlying allometric tautology
-is itself weak (R²=0.0098). We report this honestly as an inconclusive-but-informative
-real result, consistent with a hypothesis (not established) that Gabor's apparent skill at
-GKVK depends on the strength of the label's own geometric construction rather than being
-an architecture- or site-independent property. All reported values, code, and experiment
-configurations (including random seeds and package versions) are available for independent
+remaining imagery-feature gap directly: using three real ReforesTree orthomosaic tiles
+(30.4–30.5 MB each, not the full ~555 MB per-site images or 7.5 GB archive) across **two
+independent farms**, and the same Gabor feature extraction code used for GKVK, we tested
+the Gabor-proxy mechanism on n=182 real, field-measured crowns (100 at Site 1, 82 at
+Site 2). Both sites gave the same result: neither a clean confirmation nor a clean
+refutation — both R²_raw and R²_resid were negative at both sites (no detectable Gabor
+signal in either direction), in a setting where the underlying allometric tautology is
+itself weak (R²=0.0098 at Site 1, R²=0.0000 at Site 2). We report this honestly as an
+inconclusive-but-informative, now twice-independently-observed real result, consistent
+with a hypothesis (not established) that Gabor's apparent skill at GKVK depends on the
+strength of the label's own geometric construction rather than being an architecture- or
+site-independent property. All reported values, code, and experiment configurations
+(including random seeds and package versions) are available for independent
 verification; no high-powered cross-site replication of the full RPPT protocol is claimed
-— the ReforesTree Gabor test is real but small (n=100, one tile), and this is stated
-plainly as a limitation, not implied
-through removed or approximated data.
+— the ReforesTree Gabor test is real but still small relative to GKVK (n=182 total across
+two sites, four of ReforesTree's six sites untested at the imagery level), and this is
+stated plainly as a limitation, not implied through removed or approximated data.
 
 **Index Terms:** individual tree crown, above-ground biomass, allometric equation, data
 leakage, label leakage, Gabor texture, proxy detection, remote sensing methodology,
@@ -939,18 +941,28 @@ correct here.
 Full computation: `scripts/run_feature_level_uncertainty.py`, output
 `outputs/gkvk/reports/feature_level_uncertainty.json`.
 
-### J. External Gabor-Proxy Replication at ReforesTree (Table VI)
+### J. External Gabor-Proxy Replication at ReforesTree, Two Independent Sites (Table VI)
 
 Sections V-G and V-H's real external checks validate the allometric-tautology *premise*
 (Table I) but not the Gabor-texture proxy finding itself (Table II), since neither NEON
 nor ReforesTree's tabular data include imagery texture features. We closed this gap
-directly: we downloaded exactly one ReforesTree orthomosaic tile (Carlos Vera Guevara RGB,
-tile index 1, 30.4 MB — not the full 555 MB site orthomosaic or the 7.5 GB archive) and
-computed real Gabor texture features, using the *exact same function*
-(`src.features.spectral_bank.SpectralBank.compute_gabor_bank`) used for GKVK's Table II,
-on the 101 real, non-imputed (diameter>0), field-measured crowns whose bounding boxes fall
-within this tile (100 after dropping one crown too small for the largest kernel — reported,
-not backfilled).
+directly, at **two independent ReforesTree farms**, not one: we downloaded three real
+orthomosaic tiles total (not the full 555 MB per-site orthomosaics or the 7.5 GB archive)
+via partial remote ZIP access (`remotezip`, HTTP range requests against the Zenodo
+6813783 archive's central directory) and computed real Gabor texture features, using the
+*exact same function* (`src.features.spectral_bank.SpectralBank.compute_gabor_bank`) used
+for GKVK's Table II, on real, non-imputed (diameter>0), field-measured crowns:
+
+- **Site 1: Carlos Vera Guevara RGB**, tile index 1 (30.4 MB), 101 candidate crowns, 100
+  usable after dropping one crown too small for the largest kernel.
+- **Site 2: Flora Pluas RGB** (`scripts/run_reforestree_gabor_validation_site2.py`), a
+  genuinely different farm, not another tile of Site 1 — tile indices 6 and 12 (the two
+  tiles at this site with the most real field-measured crowns), 87 candidate crowns, 82
+  usable after dropping 5 too small for the largest kernel. GSD (0.972 cm/px) computed
+  from this site's own real `.tfw` world file, independently downloaded, not assumed or
+  copied from Site 1. Crown-relative kernel sizes (29, 77, 201 px) were independently
+  recalibrated to this site's own median crown diameter (3.10 m — larger than Site 1's
+  2.4 m, a real, measured difference, not an assumption), not reused from Site 1.
 
 **A real, unplanned finding determined the kernel-size design.** We first attempted to
 match GKVK's Gabor kernels by absolute physical size (0.9 m, 2.4 m, 6.3 m, converted to
@@ -967,77 +979,86 @@ footprints, 3.6–25 cm, at this finer GSD) and (b) crown-relative-matched wavel
 49, 128 px), preserving GKVK's own kernel-to-median-crown-diameter ratio (0.09, 0.24, 0.63)
 at this site's real, much smaller crown scale.
 
-**TABLE VI — External Gabor-proxy replication: GKVK vs. ReforesTree (single tile, real data)**
+**TABLE VI — External Gabor-proxy replication: GKVK vs. two independent ReforesTree sites (real data)**
 
-| Quantity | GKVK (Table II, Ridge) | ReforesTree, same-pixel kernels (3,8,21px) | ReforesTree, crown-relative kernels (18,49,128px) |
-|---|---|---|---|
-| n | 10,483 | 100 | 100 |
-| Allometric baseline R² (same-measurement) | 0.9974 (area+diam) | 0.0098 (bbox area only) | 0.0098 |
-| Gabor R²_raw | 0.219 | **−0.110** | **−0.329** |
-| Gabor R²_resid | 0.036 | **−0.139** | **−0.339** |
-| LSI | 0.834 | undefined† | undefined† |
-| Verdict | Mostly/pure size proxy (meaningful LSI) | **Below LSI's validity floor — see below** | **Below LSI's validity floor — see below** |
+| Quantity | GKVK (Table II, Ridge) | Site 1 (Carlos Vera Guevara), same-px kernels | Site 1, crown-relative kernels | Site 2 (Flora Pluas), same-px kernels | Site 2, crown-relative kernels |
+|---|---|---|---|---|---|
+| n | 10,483 | 100 | 100 | 82 | 82 |
+| Allometric baseline R² (same-measurement) | 0.9974 (area+diam) | 0.0098 (bbox area) | 0.0098 | **0.0000** (bbox area) | 0.0000 |
+| Gabor R²_raw | 0.219 | −0.110 | −0.329 | **−0.334** | **−0.067** |
+| Gabor R²_resid | 0.036 | −0.139 | −0.339 | **−0.335** | **−0.066** |
+| LSI | 0.834 | undefined† | undefined† | undefined† | undefined† |
+| Verdict | Mostly/pure size proxy (meaningful LSI) | Below LSI's validity floor | Below LSI's validity floor | **Below LSI's validity floor** | **Below LSI's validity floor** |
 
 †LSI is defined and interpretable only when R²_raw exceeds a detection floor
 (ε=0.001, Section IV-B). At GKVK, LSI=0.834 reflects a real, meaningful (if no
 longer exactly total) signal collapse: R²_raw is substantial (0.22) and R²_resid
-falls to 0.036 — well inside the valid regime. At ReforesTree, **both R²_raw and
-R²_resid are negative**
-(out-of-fold Ridge predictions perform worse than a constant mean predictor), so
-R²_raw falls at or below ε; the reference implementation
-(`src/evaluation/leakage_metrics.py`) now returns LSI as `NaN` ("undefined — R²_raw
-below detection floor") in this regime rather than computing a numeric 1.000, since
-that value would otherwise be forced by the formula's ε-floor rather than by a
-genuine proxy-detection signal. We report it as undefined rather than as
-"LSI=1.000, confirmed generalization" — doing so would be exactly the kind of
-overclaim this paper's own language-calibration effort (Task 7, first revision) was
-meant to eliminate.
+falls to 0.036 — well inside the valid regime. At **both** ReforesTree sites, R²_raw
+and R²_resid are both negative (out-of-fold Ridge predictions perform worse than a
+constant mean predictor) at both kernel configurations, so R²_raw falls at or below
+ε at every one of the four ReforesTree cells in this table; the reference
+implementation (`src/evaluation/leakage_metrics.py`) returns LSI as `NaN`
+("undefined — R²_raw below detection floor") in this regime rather than computing a
+numeric 1.000, since that value would otherwise be forced by the formula's ε-floor
+rather than by a genuine proxy-detection signal. **Site 2's allometric baseline R²
+is exactly 0.0000** — an even weaker same-measurement tautology than Site 1's
+already-weak 0.0098 — consistent with, not contradicting, Site 1's result: two
+independent farms, two independent weak-tautology labels, two independent
+"no Gabor signal in either direction" outcomes.
 
 **What this result actually shows.** Gabor texture features have no detectable predictive
-relationship with AGB at this site — not in the direction of a geometric-proxy signal
-(which would require R²_raw > 0 that collapses under residualization), and not in the
-direction of genuine biological signal (which would require R²_resid > 0). This does not
-confirm Case A (LSI≈1 as a meaningful proxy signal), Case B (intermediate, structure-
-dependent leakage), or Case C (LSI≈0, genuine signal) as originally framed — it is a
-fourth, real outcome: **no detectable signal in either direction, in a setting where the
-underlying allometric tautology itself is also near-absent** (bbox-area-vs-AGB
-R²=0.0098, consistent with the independent-label Table IV result at this same site,
-R²=0.0024, on the full 2,621-tree sample). We interpret this as weak evidence *against* a
-universal, architecture-independent Gabor-proxy mechanism, and *for* the hypothesis that
-Gabor's apparent skill at GKVK is specifically mediated through the strength of the
-underlying allometric tautology: where the label is only weakly geometric to begin with
-(ReforesTree), there is no strong geometric signal for Gabor texture to proxy, and
-Gabor shows no signal at all, positive or negative — rather than, for instance, discovering
-independent biological information.
+relationship with AGB at either ReforesTree site — not in the direction of a
+geometric-proxy signal (which would require R²_raw > 0 that collapses under
+residualization), and not in the direction of genuine biological signal (which would
+require R²_resid > 0). This does not confirm Case A (LSI≈1 as a meaningful proxy signal),
+Case B (intermediate, structure-dependent leakage), or Case C (LSI≈0, genuine signal) as
+originally framed — it is a fourth, real outcome, now observed independently twice: **no
+detectable signal in either direction, in a setting where the underlying allometric
+tautology itself is also near-absent** (same-measurement bbox-area-vs-AGB R²=0.0098 at
+Site 1, R²=0.0000 at Site 2, consistent with the independent-label Table IV result across
+the full 2,621-tree ReforesTree sample, R²=0.0024). Two independent farms giving the same
+qualitative answer is meaningfully stronger evidence than one: we interpret this as real,
+if not high-powered, evidence *against* a universal, architecture-independent Gabor-proxy
+mechanism, and *for* the hypothesis that Gabor's apparent skill at GKVK is specifically
+mediated through the strength of the underlying allometric tautology: where the label is
+only weakly geometric to begin with (ReforesTree, at both sites tested), there is no
+strong geometric signal for Gabor texture to proxy, and Gabor shows no signal at all,
+positive or negative — rather than, for instance, discovering independent biological
+information.
 
 **Additional real comparisons (crown structure and detection), motivated by this
-question.** Crown density in this ReforesTree tile is real and substantially higher than
-GKVK's (439.9 trees/ha vs. 57.5 trees/ha) — consistent with intensive agroforestry
-planting density rather than GKVK's sparser mixed campus horticulture. Real bounding-box
-overlap in this tile is low (0.91% of all possible crown pairs overlap at all; mean
-IoU=0.335 among the pairs that do) — this is a real measurement that **corrects a
-speculative claim** made earlier in this manuscript (Section V-H originally speculated that
+question.** Crown density in the Site 1 tile is real and substantially higher than GKVK's
+(439.9 trees/ha vs. 57.5 trees/ha) — consistent with intensive agroforestry planting
+density rather than GKVK's sparser mixed campus horticulture. Real bounding-box overlap
+in that tile is low (0.91% of all possible crown pairs overlap at all; mean IoU=0.335
+among the pairs that do) — this is a real measurement that **corrects a speculative
+claim** made earlier in this manuscript (Section V-H originally speculated that
 ReforesTree's weak allometric tautology "R²=0.002" might be explained by "dense,
 multi-species agroforestry canopy... frequently overlapping in the imagery"; the real
-overlap rate measured here, under 1% of pairs, does not support "frequently overlapping" as
-the dominant explanation, at least in this tile, and Section VI-B revises that claim
-accordingly). We could not compute a detection-completeness percentage analogous to GKVK's
-14–29% estimate (Section II), because no independent botanical survey density reference is
-available for this ReforesTree site; we report raw crown density instead of estimating
-completeness without a reference.
+overlap rate measured here, under 1% of pairs, does not support "frequently overlapping"
+as the dominant explanation, at least in this tile, and Section VI-B revises that claim
+accordingly). We could not compute a detection-completeness percentage analogous to
+GKVK's density-plausibility check (Section II), because no independent botanical survey
+density reference is available for either ReforesTree site; we report raw crown density
+instead of estimating completeness without a reference.
 
-**Sample-size caveat, stated plainly.** n=100 from a single tile at a single site is a
-small sample for a 12-feature Ridge model under 5-fold CV; negative out-of-fold R² values
-of this magnitude are plausible outcomes of a genuinely weak or absent signal but are also
-more sensitive to CV-fold variance at this sample size than GKVK's n=10,483 result. We do
-not claim this single-tile result settles the generalization question — it is one real,
-honestly reported data point, not a high-powered replication, and a natural next step
-(not attempted here) would be extending this analysis across ReforesTree's remaining tiles
-and sites to build a larger, still-real sample.
+**Sample-size caveat, stated plainly, and now partially addressed.** A prior draft of
+this section reported n=100 from a single tile at a single site as a real, but low-powered,
+data point, and named "extending this analysis across ReforesTree's remaining tiles and
+sites" as a natural next step not yet attempted. We have since done exactly that: Site 2
+(82 crowns, a genuinely different farm, independently downloaded and independently
+calibrated) gives the same qualitative result as Site 1. This is still not a
+fully-powered, many-site replication — total real ReforesTree imagery-based n across both
+sites is 182, an order of magnitude below GKVK's 10,483, and 4 of ReforesTree's 6 sites
+remain untested at the imagery level — but two independent, consistent real outcomes is
+substantively stronger evidence than one, and we no longer report this as entirely
+untried future work.
 
-Full computation, real crown-level feature values, and exact GSD provenance are in
-`outputs/gkvk/reports/reforestree_gabor_validation.json` and
-`scripts/run_reforestree_gabor_validation.py`.
+Full computation, real crown-level feature values, and exact GSD provenance for both
+sites are in `outputs/gkvk/reports/reforestree_gabor_validation.json`,
+`outputs/gkvk/reports/reforestree_gabor_validation_site2.json`,
+`scripts/run_reforestree_gabor_validation.py`, and
+`scripts/run_reforestree_gabor_validation_site2.py`.
 
 ---
 
@@ -1093,9 +1114,9 @@ would mean the Gabor-proxy mechanism is not simply "architecture-independent" or
 "GSD-independent" in the way Section IV-C's analytical derivation might suggest in the
 abstract — its *practical severity* is conditional on how strongly the label itself encodes
 geometry, which is a property of the label-construction choice (Section III-B) as much as
-of the feature. We state this as a hypothesis generated by one real, small (n=100),
-single-site, single-tile test, not as a finding this paper has established with the same
-confidence as the GKVK result itself.
+of the feature. We state this as a hypothesis generated by two real, small (n=100, n=82),
+independent-site tests giving a consistent answer, not as a finding this paper has
+established with the same confidence as the GKVK result itself.
 
 ### C. Model-Dependence of Mixed-Signal Diagnostics: The VI Ensemble Case
 
@@ -1203,14 +1224,16 @@ architecture.
    external evidence from two datasets (NEON: n=6,937 structural test across 30 sites,
    n=71 Chave-equation AGB test at one tropical site; ReforesTree: n=2,621
    UAV-bounding-box-vs-field-AGB test) for the narrower allometric-tautology premise
-   underlying Table I. Section V-J additionally closes the imagery-feature gap with a real,
-   but small and single-tile (n=100), Gabor-texture test at ReforesTree, which found no
-   detectable signal in either direction rather than confirming or cleanly refuting the
-   GKVK mechanism (Section VI-B) — an informative but low-powered result, not a
-   high-confidence second-site replication of Table II's n=10,483 findings. A larger
-   ReforesTree sample (additional tiles/sites) or a genuinely independent large second
-   dataset with both imagery and field AGB remains the priority for a fully powered
-   cross-site RPPT replication.
+   underlying Table I. Section V-J additionally closes the imagery-feature gap with a real
+   Gabor-texture test at **two independent ReforesTree farms** (n=100 and n=82, 182 total),
+   which found no detectable signal in either direction at either site rather than
+   confirming or cleanly refuting the GKVK mechanism (Section VI-B) — two consistent,
+   informative but still low-powered results relative to Table II's n=10,483, not a
+   high-confidence second-site replication of the full protocol. Four of ReforesTree's six
+   sites remain untested at the imagery level; a larger ReforesTree sample (the remaining
+   sites, technically accessible via the same partial-download method used for the first
+   two) or a genuinely independent large second dataset with both imagery and field AGB
+   remains the priority for a fully powered cross-site RPPT replication.
 2. **Jucker allometry only, applied outside its calibration domain:** all GKVK labels use
    the Jucker (2017) crown-area equation, calibrated on natural/semi-natural tropical
    forest. Its application to coconut palm (a monocot, structurally unlike the calibration
@@ -1251,14 +1274,18 @@ architecture.
 6. **Radiometric preprocessing validity:** DOS-1 was applied to a commercial basemap
    product without confirmed at-sensor radiance documentation (Section II); we treat this
    step as a heuristic normalization, not a validated physical correction.
-7. **GSD generalization tested once, at small scale, inconclusively:** the boundary-edge-
+7. **GSD generalization tested twice, at small scale, inconclusively:** the boundary-edge-
    density mechanism (Section IV-C) was tested across three Gabor kernel sizes at GKVK's
-   0.30 m GSD, and, in Section V-J, at a real, much finer ReforesTree GSD (~1.2 cm) on
-   n=100 crowns from one tile. That test found no positive Gabor R² in either direction —
-   not a replication of the GKVK mechanism, but also not a clean refutation, since the
-   underlying allometric tautology at that site is itself weak (Section VI-B). Whether the
-   mechanism's *magnitude* (as opposed to its mere presence) transfers across GSDs remains
-   genuinely untested at adequate statistical power.
+   0.30 m GSD, and, in Section V-J, at real, much finer ReforesTree GSDs (~1.19 cm at Site
+   1, ~0.97 cm at Site 2, each independently measured from that site's own `.tfw` file) on
+   182 crowns total across two independent farms. Both tests found no positive Gabor R² in
+   either direction — not a replication of the GKVK mechanism, but also not a clean
+   refutation, since the underlying allometric tautology at both sites is itself weak
+   (Section VI-B). The consistency between two independent sites strengthens confidence
+   that this is a real property of ReforesTree-type data rather than a one-off sampling
+   artifact, but whether the mechanism's *magnitude* (as opposed to its mere presence)
+   transfers across GSDs remains genuinely untested at adequate statistical power — 182
+   crowns is still an order of magnitude below GKVK's 10,483.
 8. **Incomplete nonlinear-baseline sensitivity coverage:** the nonlinear-baseline
    robustness check (Section V-E) was run for three of seven feature groups (Gabor, VI
    ensemble, json_exg); the "full", "geometry", and "spectral_only" groups' RF-based LSI
@@ -1326,14 +1353,16 @@ result (Section V-J) for future review:
   literature (Section VI-A) should reject any reading of Table VI as "LSI confirms
   generalization" and should expect the numerator/denominator caveat to be stated
   explicitly, as it is here.
-- **A biometrician or ecological-statistics reviewer will likely ask why n=100 from one
-  tile is sufficient to draw any conclusion at all.** Our answer, stated in Section V-J
-  and repeated here: it is not sufficient for a confident conclusion, and we do not claim
-  one — it is sufficient to report a real, honest data point and generate a hypothesis
-  (Section VI-B), which is what we do. A reviewer requiring a fully powered second-site
-  replication before publication would be asking for real future work (Missing
-  Experiments Checklist item 2, revised), not for this paper to overstate what n=100
-  supports.
+- **A biometrician or ecological-statistics reviewer will likely ask why n=100–182 from
+  one or two tiles is sufficient to draw any conclusion at all.** Our answer, stated in
+  Section V-J and repeated here: it is not sufficient for a confident, fully-powered
+  conclusion, and we do not claim one — it is sufficient to report two real, honest,
+  mutually consistent data points and generate a hypothesis (Section VI-B), which is what
+  we do. A reviewer requiring a fully powered, many-site replication before publication
+  would be asking for real future work (Missing Experiments Checklist item 2, revised —
+  four of ReforesTree's six sites remain untested at the imagery level, technically
+  accessible via the same method used for the first two), not for this paper to overstate
+  what n=182 supports.
 - **A reviewer familiar with the ReforesTree dataset may ask why banana/cacao
   agroforestry crowns are an appropriate generalization test for a paper about tree
   crown AGB.** We do not claim they are ecologically equivalent to GKVK's mango/palm/
@@ -1409,11 +1438,12 @@ independently field-measured AGB, compared to GKVK's >99.6%, because GKVK's labe
 constructed directly from crown area while neither NEON's nor ReforesTree's is. This is
 genuine external evidence, from two independent real sources, for this paper's
 label-construction framing of allometric leakage (Section III-B). We additionally tested
-the Gabor-texture mechanism itself at a real second site (Section V-J): using one real
-ReforesTree orthomosaic tile and n=100 real, field-measured crowns, Gabor features showed
-no detectable predictive relationship with AGB in either direction — an outcome distinct
-from all three originally anticipated cases (pure proxy, intermediate, or genuine signal),
-and one we interpret as weak, non-definitive evidence that Gabor's apparent skill at GKVK
+the Gabor-texture mechanism itself at **two** real, independent ReforesTree farms
+(Section V-J): using three real orthomosaic tiles and 182 real, field-measured crowns
+total (n=100 at Site 1, n=82 at Site 2), Gabor features showed no detectable predictive
+relationship with AGB in either direction, at either site — an outcome distinct from all
+three originally anticipated cases (pure proxy, intermediate, or genuine signal), and one
+we interpret as real, if not fully powered, evidence that Gabor's apparent skill at GKVK
 is conditional on the strength of that site's own label-construction tautology rather than
 a universal property of the feature. A larger-sample, multi-tile or multi-site Gabor
 replication — now confirmed technically feasible via single-tile downloads, unlike the
@@ -1428,8 +1458,8 @@ All figures are generated by `scripts/generate_paper_figures.py` and saved to
 `outputs/paper_figures/`. Figures 1 and 2 are schematic diagrams illustrating the
 protocol and taxonomy defined in Sections III–IV; they contain no plotted numeric data.
 Figures 3–8 plot real computed values only (n=10,483 GKVK crowns unless noted; Figure 8
-uses n=100 real ReforesTree crowns from one downloaded tile); no panel in Figures 3–8
-contains synthetic, simulated, or illustrative data.
+uses 182 real ReforesTree crowns from two independent sites, n=100 and n=82); no panel in
+Figures 3–8 contains synthetic, simulated, or illustrative data.
 
 **Figure 1** (`fig1_rppt_workflow.png`). RPPT workflow schematic: crown geometry →
 allometric equation → AGB label → OLS residualization → parallel raw/residual model
@@ -1485,15 +1515,18 @@ features across seven groups, showing Gabor features clustered at high-PDS/near-
 and json_exg_mean's full-sample outlier position (RBIS=0.272, was 0.243) — which
 Section V-E shows does not survive mango-subgroup exclusion. Referenced in Section IV-D.
 
-**Figure 8** (`fig8_gabor_generalization.png`). Real single-tile ReforesTree Gabor
-generalization test (n=100 real, field-measured crowns, one downloaded orthomosaic tile).
-(a) GKVK's Gabor R²_raw/R²_resid (Ridge) vs. both ReforesTree kernel configurations —
-both ReforesTree R² values are negative, a qualitatively different, degenerate pattern
-from GKVK's meaningful proxy collapse, not a replication of it. (b) Real crown-density and
-crown-size differences between the two sites (density: 57.5 vs. 439.9 trees/ha; median
-crown diameter: ~10 m vs. ~2.4 m), which motivated the crown-relative kernel-size design
-after an absolute physical match (matching GKVK's kernel sizes in meters) was found to
-discard all candidate crowns. Referenced in Section V-J.
+**Figure 8** (`fig8_gabor_generalization.png`) **— regenerated 2026-07-07** to include a
+second real site. Real ReforesTree Gabor generalization test at two independent farms
+(182 real, field-measured crowns total: n=100 at Site 1 from one tile, n=82 at Site 2
+from two tiles). (a) GKVK's Gabor R²_raw/R²_resid (Ridge) vs. all four ReforesTree
+site×kernel-configuration combinations — all four ReforesTree R² pairs are negative, the
+same qualitatively different, undefined-LSI pattern at both independent sites, not a
+replication of GKVK's meaningful proxy collapse. (b) Real crown-size differences between
+GKVK and both ReforesTree sites (median crown diameter: ~10 m GKVK vs. ~2.4 m Site 1 vs.
+~3.1 m Site 2), which motivated the crown-relative kernel-size design — independently
+recalibrated per site, not reused — after an absolute physical match (matching GKVK's
+kernel sizes in meters) was found to discard all candidate crowns at Site 1. Referenced
+in Section V-J.
 
 ---
 

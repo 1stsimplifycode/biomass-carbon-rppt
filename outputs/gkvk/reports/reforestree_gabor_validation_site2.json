@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "site": "Flora Pluas RGB (ReforesTree, Ecuador) -- SECOND real site, distinct farm from the Carlos Vera Guevara result in run_reforestree_gabor_validation.py",
+    "tiles": [
+      "outputs/reforestree_real/tiles/Flora Pluas RGB/Flora Pluas RGB_12_7600_7600_11600_11600.png",
+      "outputs/reforestree_real/tiles/Flora Pluas RGB/Flora Pluas RGB_6_3800_3800_7800_7800.png"
+    ],
+    "gsd_m_per_px": 0.00972,
+    "gsd_source": "Flora Pluas RGB.tfw (real TIFF world file, downloaded via remotezip from Zenodo 6813783), degrees converted to meters using the true longitude scale factor at this site's latitude (-2.229 deg), not estimated from degree-span metadata.",
+    "note": "Real imagery, real field-measured crowns only (diameter>0 filter). No simulated or imputed data.",
+    "median_crown_diameter_px": 319.0,
+    "median_crown_diameter_m": 3.1,
+    "crown_relative_kernels_px": [
+      29,
+      77,
+      201
+    ],
+    "n_candidate": 87,
+    "n_dropped_too_small_for_kernel": 5,
+    "n_final": 82
+  },
+  "allometric_baseline": {
+    "r2_bbox_area_vs_AGB": 0.0,
+    "residual_std": 0.4785,
+    "note": "Same-measurement baseline (bbox area used both as feature and to define the residual target) -- matches the first-site script's protocol."
+  },
+  "gabor_rppt": {
+    "same_pixel_kernels_3_8_21px": {
+      "n_features": 12,
+      "r2_raw": -0.3341,
+      "r2_resid": -0.3346,
+      "lsi": null,
+      "lsi_note": "undefined (R2_raw below LSI validity floor)",
+      "per_feature": {
+        "same_Gabor_0_3": {
+          "pds": 1.468,
+          "rbis": 0.0135
+        },
+        "same_Gabor_45_3": {
+          "pds": 0.0826,
+          "rbis": 0.0026
+        },
+        "same_Gabor_90_3": {
+          "pds": 1.4566,
+          "rbis": 0.0383
+        },
+        "same_Gabor_135_3": {
+          "pds": 1.8406,
+          "rbis": 0.0215
+        },
+        "same_Gabor_0_8": {
+          "pds": 9.0444,
+          "rbis": 0.0119
+        },
+        "same_Gabor_45_8": {
+          "pds": 9.8164,
+          "rbis": 0.0057
+        },
+        "same_Gabor_90_8": {
+          "pds": 6.1266,
+          "rbis": 0.0267
+        },
+        "same_Gabor_135_8": {
+          "pds": 8.2672,
+          "rbis": 0.0105
+        },
+        "same_Gabor_0_21": {
+          "pds": 134.7222,
+          "rbis": 0.0006
+        },
+        "same_Gabor_45_21": {
+          "pds": 69.9419,
+          "rbis": 0.0025
+        },
+        "same_Gabor_90_21": {
+          "pds": 436.975,
+          "rbis": 0.0002
+        },
+        "same_Gabor_135_21": {
+          "pds": 3.4524,
+          "rbis": 0.0421
+        }
+      }
+    },
+    "crown_relative_matched_kernels_29_77_201px": {
+      "n_features": 12,
+      "r2_raw": -0.0665,
+      "r2_resid": -0.0656,
+      "lsi": null,
+      "lsi_note": "undefined (R2_raw below LSI validity floor)",
+      "per_feature": {
+        "phys_Gabor_0_29": {
+          "pds": 9.0972,
+          "rbis": 0.0227
+        },
+        "phys_Gabor_45_29": {
+          "pds": 47.1318,
+          "rbis": 0.004
+        },
+        "phys_Gabor_90_29": {
+          "pds": 21.8139,
+          "rbis": 0.0063
+        },
+        "phys_Gabor_135_29": {
+          "pds": 5.8432,
+          "rbis": 0.0276
+        },
+        "phys_Gabor_0_77": {
+          "pds": null,
+          "rbis": 0.0
+        },
+        "phys_Gabor_45_77": {
+          "pds": 7.0519,
+          "rbis": 0.0268
+        },
+        "phys_Gabor_90_77": {
+          "pds": 53.9078,
+          "rbis": 0.0013
+        },
+        "phys_Gabor_135_77": {
+          "pds": 10.3901,
+          "rbis": 0.0066
+        },
+        "phys_Gabor_0_201": {
+          "pds": 15.1646,
+          "rbis": 0.0162
+        },
+        "phys_Gabor_45_201": {
+          "pds": 48.1475,
+          "rbis": 0.0023
+        },
+        "phys_Gabor_90_201": {
+          "pds": 56.6416,
+          "rbis": 0.0027
+        },
+        "phys_Gabor_135_201": {
+          "pds": 0.9033,
+          "rbis": 0.0914
+        }
+      }
+    }
+  }
+}

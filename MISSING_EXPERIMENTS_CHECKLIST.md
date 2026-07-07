@@ -18,19 +18,21 @@ placeholder or synthetic numbers; these are honestly reported absences.
 
 ## Partially resolved this session (real, small-sample; larger replication still open)
 
-2. **Full imagery-based RPPT replication at ReforesTree — PARTIALLY RESOLVED
-   2026-07-03.** A real, single-tile (one ~30 MB tile, not a full orthomosaic or the
-   archive) Gabor-texture test was completed: n=100 real, field-measured crowns, same
-   Gabor extraction code as GKVK, reported in manuscript Table VI / Section V-J. Result:
+2. **Full imagery-based RPPT replication at ReforesTree — FURTHER RESOLVED
+   2026-07-07 (originally partially resolved 2026-07-03).** A real, two-site
+   Gabor-texture test is now complete: Site 1 (Carlos Vera Guevara, one ~30 MB tile,
+   n=100) and Site 2 (Flora Pluas, two ~30 MB tiles, n=82, `scripts/
+   run_reforestree_gabor_validation_site2.py`), same Gabor extraction code as GKVK,
+   reported in manuscript Table VI / Section V-J. Result at **both independent sites**:
    no detectable Gabor signal in either direction (both R²_raw and R²_resid negative),
-   an inconclusive-but-real outcome, not a confirmed replication of GKVK's LSI=1.000
-   pattern. **What remains open:** this is n=100 from one tile at one site — a
-   fully-powered second-site replication would extend this to ReforesTree's other 15
-   tiles at this site (each individually downloadable, ~12-37 MB per tile) and/or its
-   other 5 sites, and ideally a second dataset entirely independent of ReforesTree. This
-   is still the single highest-value remaining experiment for strengthening the
-   generalization claim, now with a demonstrated, low-cost method (single-tile download)
-   for pursuing it further.
+   an inconclusive-but-real outcome at each site, not a confirmed replication of GKVK's
+   LSI≈0.83-0.94 pattern — but now two independent, mutually consistent data points
+   instead of one. **What remains open:** total real imagery-based n is 182, still an
+   order of magnitude below GKVK's 10,483, and 4 of ReforesTree's 6 sites remain
+   untested at the imagery level (each individually downloadable via the same
+   `remotezip` method now demonstrated twice) — extending to those sites, and/or a
+   second dataset entirely independent of ReforesTree, remains the highest-value
+   remaining experiment for a fully-powered generalization claim.
 
 3. **Field-measured DBH/AGB at GKVK.** Zero field measurements exist in this dataset. This
    is the single largest validity gap in the paper and cannot be closed with existing data

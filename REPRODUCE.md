@@ -162,6 +162,20 @@ Both re-download their own real source data from public archives (NEON
 DP1.10098.001; ReforesTree, Reiersen et al. 2022, Zenodo 6813783, CC BY 4.0)
 and require no manual staging.
 
+## Second-site Gabor replication (Table VI) — independently downloadable
+
+```bash
+python scripts/run_reforestree_gabor_validation.py         # Site 1: Carlos Vera Guevara, n=100
+python scripts/run_reforestree_gabor_validation_site2.py   # Site 2: Flora Pluas, n=82
+```
+
+Both download their own real orthomosaic tiles (3 tiles total, ~30 MB each) and
+`.tfw` world files directly from the Zenodo 6813783 archive via `remotezip`
+(HTTP range requests against the ZIP central directory — no full-archive
+download). Real GSD is computed from each site's own `.tfw` file independently;
+Site 2's crown-relative kernel sizes are independently recalibrated to that
+site's own median crown diameter, not reused from Site 1.
+
 ## What this does NOT cover
 
 - The broader 8-month pipeline (`run_full_pipeline.py`, segmentation/

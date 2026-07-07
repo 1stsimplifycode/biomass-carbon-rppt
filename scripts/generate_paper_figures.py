@@ -376,59 +376,77 @@ def fig7_proxy_map():
     plt.close(fig)
 
 
-# ── Figure 8: GKVK vs ReforesTree Gabor generalization test (REAL) ─────────
+# ── Figure 8: GKVK vs ReforesTree Gabor generalization test (REAL, 2 sites) ─
 def load_reforestree_gabor():
     with open("outputs/gkvk/reports/reforestree_gabor_validation.json") as f:
         return json.load(f)
 
 
-def fig8_gabor_generalization():
-    rt = load_reforestree_gabor()
-    same = rt["gabor_rppt"]["same_pixel_kernels_3_8_21px"]
-    crm = rt["gabor_rppt"]["crown_relative_matched_kernels_18_49_128px"]
+def load_reforestree_gabor_site2():
+    with open("outputs/gkvk/reports/reforestree_gabor_validation_site2.json") as f:
+        return json.load(f)
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5))
+
+def fig8_gabor_generalization():
+    rt1 = load_reforestree_gabor()
+    rt2 = load_reforestree_gabor_site2()
+    same1 = rt1["gabor_rppt"]["same_pixel_kernels_3_8_21px"]
+    crm1 = rt1["gabor_rppt"]["crown_relative_matched_kernels_18_49_128px"]
+    same2 = rt2["gabor_rppt"]["same_pixel_kernels_3_8_21px"]
+    crm2_key = [k for k in rt2["gabor_rppt"] if k.startswith("crown_relative")][0]
+    crm2 = rt2["gabor_rppt"][crm2_key]
+
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5))
 
     ax = axes[0]
-    labels = ["GKVK\n(Ridge, n=10,483)", "ReforesTree\nsame-px kernels\n(n=100)",
-              "ReforesTree\ncrown-relative\nkernels (n=100)"]
-    r2_raw = [0.2221, same["r2_raw"], crm["r2_raw"]]
-    r2_resid = [-0.0009, same["r2_resid"], crm["r2_resid"]]
-    x = np.arange(3)
+    labels = ["GKVK\n(Ridge, n=10,483)",
+              "Site 1\nsame-px (n=100)", "Site 1\ncrown-rel (n=100)",
+              "Site 2\nsame-px (n=82)", "Site 2\ncrown-rel (n=82)"]
+    r2_raw = [0.2221, same1["r2_raw"], crm1["r2_raw"], same2["r2_raw"], crm2["r2_raw"]]
+    r2_resid = [-0.0009, same1["r2_resid"], crm1["r2_resid"], same2["r2_resid"], crm2["r2_resid"]]
+    x = np.arange(5)
     width = 0.35
     b1 = ax.bar(x - width / 2, r2_raw, width, label="R²_raw", color="#2c3e50")
     b2 = ax.bar(x + width / 2, r2_resid, width, label="R²_resid", color="#8a4b08")
     for b in list(b1) + list(b2):
         v = b.get_height()
         ax.text(b.get_x() + b.get_width() / 2, v + (0.01 if v >= 0 else -0.03),
-                f"{v:.3f}", ha="center", fontsize=8)
+                f"{v:.3f}", ha="center", fontsize=7)
     ax.axhline(0, color="black", lw=0.8)
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=8)
+    ax.set_xticklabels(labels, fontsize=7)
     ax.set_ylabel("R²")
-    ax.set_title("(a) Gabor R²: GKVK vs. real ReforesTree replication\n"
-                  "(both ReforesTree R² are negative — no detectable\n"
-                  "signal, not a proxy pattern; LSI=1.0 there is degenerate)")
+    ax.set_title("(a) Gabor R²: GKVK vs. two independent real ReforesTree sites\n"
+                  "(all four ReforesTree R² are negative — no detectable\n"
+                  "signal at either site; LSI is undefined there, not 1.0)")
     ax.legend(fontsize=8)
 
     ax = axes[1]
     cats = ["Crown density\n(trees/ha)", "Median crown\ndiameter (m)"]
     gkvk_vals = [57.5, 10.0]
-    rt_vals = [rt["additional_analyses"]["crown_density_per_ha"], 2.4]
+    rt1_vals = [rt1["additional_analyses"]["crown_density_per_ha"], 2.4]
+    rt2_vals = [None, rt2["meta"]["median_crown_diameter_m"]]
     x2 = np.arange(2)
-    ax.bar(x2 - width / 2, gkvk_vals, width, label="GKVK", color="#2c3e50")
-    ax.bar(x2 + width / 2, rt_vals, width, label="ReforesTree (this tile)", color="#0e6b1f")
-    for i, (g, r) in enumerate(zip(gkvk_vals, rt_vals)):
-        ax.text(i - width / 2, g + max(gkvk_vals + rt_vals) * 0.02, f"{g:.1f}", ha="center", fontsize=8)
-        ax.text(i + width / 2, r + max(gkvk_vals + rt_vals) * 0.02, f"{r:.1f}", ha="center", fontsize=8)
+    w3 = 0.25
+    ax.bar(x2 - w3, gkvk_vals, w3, label="GKVK", color="#2c3e50")
+    ax.bar(x2, rt1_vals, w3, label="ReforesTree Site 1", color="#0e6b1f")
+    ax.bar(x2 + w3, [0 if v is None else v for v in rt2_vals], w3,
+           label="ReforesTree Site 2", color="#5a9e6f")
+    for i, g in enumerate(gkvk_vals):
+        ax.text(i - w3, g + 8, f"{g:.1f}", ha="center", fontsize=7)
+    for i, r in enumerate(rt1_vals):
+        ax.text(i, r + 8, f"{r:.1f}", ha="center", fontsize=7)
+    for i, r in enumerate(rt2_vals):
+        if r is not None:
+            ax.text(i + w3, r + 8, f"{r:.1f}", ha="center", fontsize=7)
     ax.set_xticks(x2)
     ax.set_xticklabels(cats, fontsize=9)
     ax.set_title("(b) Real crown-structure differences between sites\n"
-                  "(ReforesTree crowns are smaller and denser —\n"
-                  "young agroforestry crops, not mature campus trees)")
-    ax.legend(fontsize=8)
+                  "(ReforesTree crowns are smaller — young agroforestry\n"
+                  "crops, not mature campus trees; density not computed for Site 2)")
+    ax.legend(fontsize=7)
 
-    fig.suptitle("Figure 8. Real single-tile Gabor-proxy generalization test at ReforesTree", y=1.03)
+    fig.suptitle("Figure 8. Real Gabor-proxy generalization test at two independent ReforesTree sites", y=1.03)
     fig.tight_layout()
     fig.savefig(OUT / "fig8_gabor_generalization.png")
     plt.close(fig)
