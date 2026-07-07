@@ -1,5 +1,12 @@
 # Four-Reviewer Attack Simulation
 
+> **HISTORICAL RECORD (marked 2026-07-07):** this document simulates review against
+> earlier manuscript states, before both the coordinate-bug fix/re-verification pass and
+> the subsequent iForest-format rewrite (section numbering, table numbers, and even the
+> target journal referenced below are all superseded — see MANUSCRIPT_DRAFT.md's current
+> header). No longer linked from the manuscript itself. Kept as a genuine record of the
+> review process that shaped it, not as a description of its current state.
+
 Reviewers 1-3 were simulated against the manuscript state at the start of the first
 revision pass (real multi-model benchmark, bootstrap CIs, permutation tests, theory
 section added in response). Reviewer D was added in a second revision pass (Q1 upgrade:

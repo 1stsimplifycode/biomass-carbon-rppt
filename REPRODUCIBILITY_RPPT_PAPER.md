@@ -1,10 +1,19 @@
 # Reproducibility Package — RPPT / Allometric Leakage Paper
 
+> **UPDATE (2026-07-07):** `REPRODUCE.md` at the repository root is now the primary,
+> tested reproduction path (verified end-to-end in a genuinely fresh virtual
+> environment) and should be used for actually regenerating the manuscript's tables and
+> figures. This document is kept for supplementary detail (exact data-availability
+> provenance, random-seed documentation) not fully duplicated there, updated to reflect
+> the current manuscript state rather than the 2026-07-03 snapshot it originally
+> described.
+
 This document covers reproducibility **for the manuscript under revision**
-(MANUSCRIPT_DRAFT.md, the RPPT/allometric-leakage paper). It supersedes, for this
-paper's claims specifically, the broader REPRODUCIBILITY_CHECKLIST.md, which mixes in
-unrelated components of the 8-month pipeline project (segmentation, species
-classification, carbon mapping) that are not part of this manuscript's evidence base.
+(MANUSCRIPT_DRAFT.md, the RPPT/allometric-leakage paper, target: iForest — Biogeosciences
+and Forestry). It supersedes, for this paper's claims specifically, the broader
+REPRODUCIBILITY_CHECKLIST.md, which mixes in unrelated components of the 8-month pipeline
+project (segmentation, species classification, carbon mapping) that are not part of this
+manuscript's evidence base.
 
 ## Data Availability Statement
 
@@ -15,24 +24,25 @@ classification, carbon mapping) that are not part of this manuscript's evidence 
   `outputs/gkvk/reports/multimodal_features_v3.npz` and
   `outputs/gkvk/reports/gkvk_crowns_isprs.geojson`.
 - **Imagery redistribution:** ESRI World Imagery is not redistributable under an open
-  license as raw tiles. The manuscript will state that derived crown polygons,
-  features, and labels are released, but the source basemap imagery must be
-  re-acquired by any replicator directly from ESRI (or an equivalent provider) using
-  the tile coordinates and acquisition parameters in `outputs/gkvk/tile_meta.json`.
-  **This is a genuine reproducibility limitation and must be disclosed in the paper**,
-  not just in this checklist.
-- **ReforesTree (real tabular data used; full imagery archive not downloaded):**
+  license as raw tiles. Derived crown polygons, features, and labels are released, but
+  the source basemap imagery must be re-acquired by any replicator directly from ESRI
+  (or an equivalent provider) using the tile coordinates and acquisition parameters in
+  `outputs/gkvk/tile_meta.json`. This is a genuine, permanent reproducibility limitation
+  and is disclosed directly in the manuscript's "Code and data availability"
+  (Materials and Methods), not only here.
+- **ReforesTree (real tabular data, and real imagery at two independent sites):**
   publicly available, CC BY 4.0, Zenodo record 6813783 (Reiersen et al., 2022). The full
   7.5 GB archive (orthomosaic TIFFs + trained model checkpoint) was never downloaded.
-  Instead, `scripts/run_reforestree_real_validation.py` uses the `remotezip` package to
-  read the ZIP central directory over HTTP range requests and extract only the small
-  tabular files (~22 MB: `mapping/final_dataset.csv`, `field_data.csv`,
-  `annotations/*.csv`, `wwf_ecuador/Final_Trees/*.shp`) into
-  `outputs/reforestree_real/`, without fetching the full archive. This real data is used
-  for Table IV's ReforesTree row (n=2,621 real, non-imputed field measurements). The
-  Gabor-texture/imagery-feature portion of RPPT remains untested at this site, since the
-  orthomosaic imagery itself was not downloaded — see manuscript Section V-H and
-  Limitation 1 for the exact scope of what this does and does not validate.
+  `scripts/run_reforestree_real_validation.py` uses the `remotezip` package to read the
+  ZIP central directory over HTTP range requests and extract only the small tabular
+  files (~22 MB) into `outputs/reforestree_real/`, used for manuscript Table 4's
+  ReforesTree row (n=2,621 real, non-imputed field measurements). The same method was
+  used to download three real orthomosaic tiles (~30 MB each) at two independent farms
+  — `scripts/run_reforestree_gabor_validation.py` (Site 1: Carlos Vera Guevara, n=100)
+  and `scripts/run_reforestree_gabor_validation_site2.py` (Site 2: Flora Pluas, n=82) —
+  for the Gabor-texture replication reported in manuscript Table 5. Four of
+  ReforesTree's six sites remain untested at the imagery level; this is a disclosed
+  limitation, not an implementation gap (see manuscript Limitations).
 - **NEON external validation (completed, real data):** `outputs/external_neon/field.rda`
   (37,776-row NEON Woody Vegetation Structure snapshot, DP1.10098.001, redistributed by
   Weinstein et al.'s NeonTreeEvaluation_package under a permissive license — see that
@@ -45,59 +55,35 @@ classification, carbon mapping) that are not part of this manuscript's evidence 
 ## Code Availability Statement
 
 - All diagnostic metric implementations: `src/evaluation/leakage_metrics.py`
-  (PDS, RBIS, LSI, GRI, allometric baseline fitting).
-- Main experiment driver: `scripts/run_leakage_diagnostics.py` (original RF/Ridge
-  table), `scripts/run_extended_diagnostics.py` (this revision: multi-model
-  benchmark, bootstrap CIs, permutation tests, sensitivity analysis, feature
-  importance/SHAP; output: `outputs/gkvk/reports/extended_diagnostics.json`), and
+  (PDS, RBIS, LSI, GRI, allometric baseline fitting), with a dedicated unit test suite,
+  `tests/test_leakage_metrics.py` (20 tests).
+- Main experiment drivers: `scripts/run_leakage_diagnostics.py` (per-model diagnostics,
+  writes `leakage_diagnostics_<model>.json`), `scripts/run_extended_diagnostics.py`
+  (multi-model benchmark, bootstrap CIs, permutation tests, sensitivity analysis, feature
+  importance/SHAP; output: `outputs/gkvk/reports/extended_diagnostics.json`),
   `scripts/run_robustness_checks.py` (spatially blocked CV, nonlinear allometric
-  baseline, mango-subgroup exclusion; output:
-  `outputs/gkvk/reports/robustness_checks.json` — this is the source of the
-  json_exg_mean reversal reported in Section V-E/VI-C of the manuscript), and
-  `scripts/run_feature_level_uncertainty.py` (bootstrap CIs for PDS/RBIS on headline
-  features; output: `outputs/gkvk/reports/feature_level_uncertainty.json`).
-- Repository will be released at a public URL before submission (placeholder in
-  manuscript References must be filled in — currently "[repository URL]").
-- License: not yet declared in this repository. **Action item:** add a LICENSE file
-  (MIT is stated in README.md but no LICENSE file currently exists at repository
-  root) before claiming open-source availability in the manuscript.
+  baseline, mango-subgroup exclusion; output: `outputs/gkvk/reports/robustness_checks.json`
+  — source of the json_exg_mean annotation-leakage finding reported in manuscript
+  Results and Discussion), `scripts/run_feature_level_uncertainty.py` (bootstrap CIs for
+  PDS/RBIS), and `scripts/run_residual_mitigation.py` (Table 6 mitigation demonstration).
+- Repository: publicly released at github.com/1stsimplifycode/biomass-carbon-rppt.
+- License: MIT (`LICENSE` at repository root, matching README.md's claim).
 
-## Computational Environment (verified this session, 2026-07-03)
+## Computational Environment
 
-| Component | Version |
-|---|---|
-| OS | Windows 10.0.26200 (Windows 11) |
-| Python | 3.11.9 |
-| numpy | 2.4.4 |
-| scipy | 1.17.1 |
-| pandas | 2.3.3 |
-| scikit-learn | 1.8.0 |
-| xgboost | 3.2.0 |
-| lightgbm | 4.6.0 |
-| shap | 0.51.0 |
-| opencv-python | 4.13.0.92 (opencv-python-headless 4.10.0.84 also present — **action item: resolve duplicate cv2 install before release, this is a reproducibility hazard**) |
-| scikit-image | 0.26.0 |
-| rasterio | 1.4.4 |
-| shapely | 2.1.2 |
-| matplotlib | 3.10.8 |
-| Pillow | 11.3.0 |
-| pyreadr | 0.5.6 (reads NEON's `field.rda`) |
-| remotezip | 0.12.3 (partial remote ZIP access for ReforesTree, avoids the 7.5 GB full download) |
-
-**Action item:** `requirements.txt` currently specifies minimum versions only (per
-existing REPRODUCIBILITY_CHECKLIST.md item). A `requirements.lock` with the exact
-pinned versions above should be generated (`pip freeze > requirements.lock`) and
-committed before submission, since numpy 2.x / scikit-learn 1.8 are recent major
-versions and results are not guaranteed to reproduce exactly under numpy 1.x or
-older scikit-learn (in particular, `RandomForestRegressor` and `KFold(shuffle=True)`
-RNG behavior are stable across recent sklearn versions but should not be assumed
-stable across major version boundaries without verification).
+Exact package versions from the environment that produced this revision's numbers are
+pinned in `requirements-lock.txt` (full `pip freeze`) and `requirements-manuscript.txt`
+(a minimal, verified-sufficient subset for reproducing the manuscript specifically,
+confirmed by installing it into a genuinely fresh virtual environment and running the
+full pipeline from it). Both opencv variants (`opencv-python` and
+`opencv-python-headless`) were previously present simultaneously, which was found to
+corrupt the shared `cv2` native module; this is resolved — the environment now uses
+`opencv-python-headless` only, pinned in `requirements.txt`.
 
 ## Random Seeds
 
 - All cross-validation splits: `KFold(shuffle=True, random_state=42)` unless
-  explicitly varied for the sensitivity analysis (Section III sensitivity results:
-  seeds {1, 42, 123, 2024, 7}).
+  explicitly varied for the sensitivity analysis (seeds {1, 42, 123, 2024, 7}).
 - Bootstrap resampling: `numpy.random.default_rng(seed=42)`.
 - Permutation tests: base seed 42, incremented per permutation
   (`seed + permutation_index + 1`) to ensure a distinct but reproducible CV split for
@@ -105,36 +91,34 @@ stable across major version boundaries without verification).
 - Model seeds (RandomForestRegressor, XGBRegressor, LGBMRegressor, ElasticNet):
   `random_state=42` throughout, except sensitivity analysis.
 
-## What Is and Is Not Reproducible Right Now
+## What Is and Is Not Reproducible
 
-**Reproducible by a third party today, given the released NPZ file:**
-- All Table II RPPT numbers (RF and Ridge).
-- All Task 3/5 extended diagnostics (bootstrap CIs, permutation tests, multi-model
-  benchmark, feature importance, SHAP) via `scripts/run_extended_diagnostics.py`.
-- The allometric baseline (R²=0.9976).
-- All Table IV external-validation numbers: NEON (`scripts/run_neon_external_validation.py`,
-  downloads ~2 MB) and ReforesTree (`scripts/run_reforestree_real_validation.py`,
-  downloads ~22 MB via `remotezip` from the public Zenodo record) both re-download their
-  own real source data directly from public archives and require no manual data staging.
+**Reproducible by a third party today, given the released NPZ file and `REPRODUCE.md`:**
+- All manuscript Table 2 RPPT numbers (Ridge and Random Forest), confirmed
+  deterministic — repeat execution produced byte-identical JSON output.
+- The full multi-model sensitivity grid (Table 3, Table 5 in the manuscript's numbering)
+  via `scripts/run_extended_diagnostics.py`.
+- The allometric baseline (R²=0.997).
+- All Table 4 external-validation numbers: NEON and ReforesTree tabular data, both
+  re-downloaded directly from public archives with no manual staging.
+- The two-site ReforesTree Gabor replication (manuscript Table 5), by re-downloading the
+  three real orthomosaic tiles used.
+- Crown detection determinism: `run_gkvk_isprs.py` run twice on the same input imagery
+  produced n=10,483 crowns identically both times.
 
-**NOT currently reproducible by a third party:**
-- Crown detection and feature extraction from raw imagery (requires ESRI World
-  Imagery re-acquisition, which is not a deterministic process — tile content can
-  change between the original 2023 acquisition and any future access — and the
-  detection pipeline itself has stochastic elements, e.g., watershed seeding, that
-  are seeded but not yet verified bit-identical across environments).
-- The Gabor-texture/imagery-feature portion of RPPT at ReforesTree or NEON — neither
-  archive's imagery was downloaded (by design, to avoid the disk-space cost); only their
-  small tabular/field-measurement files were used, which support the narrower
-  allometric-tautology check in Table IV but not a full RPPT replication.
+**NOT reproducible by a third party without re-acquiring source imagery:**
+- Crown detection and feature extraction from raw GKVK imagery (requires ESRI World
+  Imagery re-acquisition, which is not guaranteed to return pixel-identical tiles to the
+  original 2023 acquisition — a genuine, permanent, disclosed limitation, not a gap in
+  this repository's engineering).
+- The Gabor-texture/imagery-feature portion of RPPT at the four untested ReforesTree
+  sites, or at NEON (neither archive's imagery was downloaded for NEON, by design).
 
-## Outstanding Reproducibility Action Items Before Submission
+## Outstanding Reproducibility Action Items
 
-1. Add LICENSE file (MIT, per README.md claim).
-2. Generate and commit `requirements.lock`.
-3. Resolve duplicate opencv install (`opencv-python` vs `opencv-python-headless`).
-4. Fill in real repository URL in manuscript References (currently a placeholder).
-5. Disclose the ESRI World Imagery non-redistributability limitation explicitly in
-   the manuscript's Data Availability section, not only in this internal document.
-6. Verify crown-detection pipeline determinism (same input tile → same 10,483
-   crowns) with an explicit re-run test; currently unverified in this session.
+All items originally listed here (LICENSE file, `requirements.lock`, duplicate opencv
+resolution, real repository URL, ESRI non-redistributability disclosure in the
+manuscript, crown-detection determinism verification) are resolved — see the sections
+above and `PRE_SUBMISSION_CHANGES.md` for the full before/after list. Remaining open
+items are genuine, disclosed limitations (single-primary-site scope, no field-measured
+AGB, four untested ReforesTree sites), not reproducibility engineering gaps.

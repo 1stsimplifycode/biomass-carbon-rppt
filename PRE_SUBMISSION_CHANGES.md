@@ -1,96 +1,101 @@
 # Exact Changes Required Before Submission
 
-Concrete, actionable items — not general advice. Ordered by blocking severity.
+Concrete, actionable items — not general advice. Updated 2026-07-07 to reflect the
+current manuscript state; most items from the original list are now resolved.
 
-## Blocking (manuscript cannot be submitted without these)
+## Blocking — RESOLVED
 
-1. **Author names and affiliations.** Currently `[Author names — to be added before
-   submission]` in MANUSCRIPT_DRAFT.md header.
-2. **Repository URL.** Referenced as `[repository URL]` — currently no public repository
-   exists for this code. Must be created and made public (or archived, e.g., Zenodo DOI)
-   before the manuscript's data/code availability claims are true.
-3. **LICENSE file.** README.md claims MIT license; no LICENSE file exists at repository
-   root (verified this session). Add one before claiming "open source" in the manuscript.
-4. **Acknowledgements section.** Currently `[To be completed before submission.]`.
-5. **Verify reference [21] (Pearl, Causality, 2nd ed., 2009).** This citation was not
-   independently re-verified via search in this revision (unlike references [16]–[20],
-   which were). Confirm edition, publisher, and year against the actual publication before
-   submission — flagged inline in the manuscript's reference list itself as an author
-   action item.
-6. **[RESOLVED 2026-07-03] ReforesTree tabular validation.** Previously blocked on disk
-   space; resolved by downloading only the real tabular data (~22 MB via `remotezip`,
-   see MISSING_EXPERIMENTS_CHECKLIST.md item 1) rather than the full 7.5 GB archive.
-   Table IV now reports a real ReforesTree row. **Remaining decision:** the
-   imagery/Gabor-texture portion of RPPT is still untested at ReforesTree (Missing
-   Experiments Checklist item 2) — decide whether to attempt a single-site orthomosaic
-   download (~850 MB per site, feasible individually even though the full archive is
-   not) before submission, or submit with this explicitly scoped as future work, per
-   Section V-H's careful wording.
+1. **Author names and affiliations — RESOLVED.** MANUSCRIPT_DRAFT.md header now reads
+   "Anindya Gupta, Gandhi Krishi Vigyana Kendra (GKVK), University of Agricultural
+   Sciences, Bengaluru, India."
+2. **Repository URL — RESOLVED.** Public repository created and pushed:
+   github.com/1stsimplifycode/biomass-carbon-rppt. Referenced in the manuscript's
+   "Code and data availability" (Materials and Methods) and Acknowledgements.
+3. **LICENSE file — RESOLVED.** MIT `LICENSE` added at repository root, matching
+   README.md's existing claim.
+4. **Acknowledgements section — RESOLVED.** States "No external funding was received
+   for this work," plus a pointer to the repository and license.
+5. **Verify reference (Pearl, Causality, 2nd edn, 2009) — RESOLVED.** Title, edition,
+   publisher, and ISBN (978-0-521-89560-6) cross-checked against publisher/bookseller
+   records; a pre-existing comma error in the title was corrected to match the
+   publisher's actual title.
+6. **ReforesTree tabular validation — RESOLVED 2026-07-03.** Real tabular data (~22 MB
+   via `remotezip`) downloaded rather than the full 7.5 GB archive; manuscript Table 4
+   reports the real ReforesTree row. **Further resolved 2026-07-07:** the
+   imagery/Gabor-texture portion (then an open decision) was also completed — two
+   independent ReforesTree sites (n=100, n=82) were downloaded and tested, reported in
+   manuscript Table 5 ("The Gabor mechanism does not generalize to sites with weak
+   allometric tautology," Results and Discussion). Four of ReforesTree's six sites
+   remain untested at the imagery level; this is now a disclosed limitation, not an
+   undecided blocking item.
 
 ## Required for the specific target journal chosen
 
-7. **If submitting to Ecological Indicators or Ecological Informatics** (recommended
-   primary/backup targets per JOURNAL_SUITABILITY_ANALYSIS.md): no additional blocking
-   experiments required beyond items 1–6; consider closing Missing Experiments Checklist
-   item 4 (palm allometry literature citation) since biometrician-literate reviewers at
-   these venues are likely to flag it (Reviewer 2 simulation, Major 2).
-8. **If submitting to ISPRS Open Journal, ISPRS JPRS, or IEEE TGRS:** a full
-   imagery-based second-site RPPT replication (Missing Experiments Checklist item 2) is
-   not optional for these venues per the journal suitability analysis — the real
-   ReforesTree *tabular* validation now in Table IV narrows but does not close this gap,
-   since it does not include Gabor-texture or diagnostic-metric replication. Do not
-   submit to these venues implying a full second-site replication has been completed.
-9. **If submitting to Remote Sensing (MDPI):** no additional blocking items; this is
-   currently the venue with the lowest additional-experiment burden.
+7. **Target venue changed to iForest — Biogeosciences and Forestry (Diamond Open
+   Access, no fee to authors or readers), not the Ecological Indicators/Informatics
+   shortlist this section originally discussed.** See
+   JOURNAL_SUITABILITY_ANALYSIS.md's own update note for why (that shortlist is
+   entirely APC-based, which conflicts with the actual Diamond OA requirement). No
+   additional blocking experiments are required for iForest specifically: it does not
+   require multi-site validation for a single-primary-site applied/diagnostic study,
+   unlike ISPRS JPRS/IEEE TGRS (item 8 below, now moot unless the target changes again).
+   The manuscript itself has also been rewritten to comply with iForest's actual author
+   guidelines (abstract ≤350 words, author-year citations, standard section structure) —
+   this was a real, separate compliance gap, now closed.
+8. **If a future submission instead targets ISPRS Open Journal, ISPRS JPRS, or IEEE
+   TGRS:** a full imagery-based multi-site (not just two-site) RPPT replication would
+   likely still be expected per the original journal suitability analysis — the current
+   two-site, n=182 real Gabor test narrows but does not close this gap for those
+   specific venues. Not applicable to the current iForest target.
 
-## Packaging / reproducibility (not manuscript text, but claims depend on them)
+## Packaging / reproducibility — RESOLVED
 
-10. **requirements.lock.** Generate via `pip freeze > requirements.lock` and commit — the
-    exact versions used to produce every number in this revision are recorded in
-    REPRODUCIBILITY_RPPT_PAPER.md, but the repository itself does not yet pin them.
-11. **Resolve duplicate OpenCV install** (`opencv-python` and `opencv-python-headless` both
-    present) before claiming a clean, reproducible environment.
-12. **Confirm crown-detection determinism** (Missing Experiments Checklist item 7) — a
-    basic "does re-running the pipeline reproduce the same 10,483 crowns" check that has
-    not been performed.
+9. **`requirements-lock.txt` — RESOLVED.** Generated via `pip freeze` and committed;
+   `requirements-manuscript.txt` (a minimal, verified-sufficient subset) was also added
+   and confirmed to work in a genuinely fresh virtual environment.
+10. **Duplicate OpenCV install — RESOLVED.** Root-caused (having both `opencv-python`
+    and `opencv-python-headless` installed together corrupts the shared `cv2` native
+    module — verified directly, not assumed); standardized on `opencv-python-headless`
+    (no script in this repository uses a GUI window) and pinned in `requirements.txt`.
+11. **Crown-detection determinism — RESOLVED.** `run_gkvk_isprs.py` run twice on the
+    same input imagery produced n=10,483 crowns identically both times. Reported in the
+    manuscript's "Code and data availability."
 
-## Content cleanup
+## Content cleanup — RESOLVED
 
-13. **Remove or clearly quarantine `outputs/reforestree/*.json` (synthetic).** Already
-    marked with `outputs/reforestree/README_SYNTHETIC_NOT_USED.md` this session; confirm
-    these files are excluded from any code/data release accompanying the paper (e.g., via
-    `.gitignore` or explicit exclusion from the release archive).
-14. **Audit the ~60 other markdown files in this repository** (BREAKTHROUGH_DISCOVERY.md,
-    ELITE_Q1_MASTER_ASSESSMENT.md, NEXT_GENERATION_PAPER.md, and similar) before any of
-    them are shared alongside the manuscript. These were not reviewed for accuracy in this
-    revision and were not used as a source for any claim in MANUSCRIPT_DRAFT.md — several
-    file names suggest self-assessment documents from earlier iterations that may contain
-    unverified or inflated claims. Do not attach them to a submission package without
-    independent review; they were out of scope for this revision, which touched only the
-    files listed in the Data/Code Availability section of REPRODUCIBILITY_RPPT_PAPER.md.
-15. **Update `REPRODUCIBILITY_CHECKLIST.md`** (the pre-existing, broader-project checklist)
-    to either point to `REPRODUCIBILITY_RPPT_PAPER.md` for this paper's specific claims, or
-    remove overlapping/conflicting items — currently the two documents coexist and only
-    the RPPT-paper-specific one was authored/verified this revision.
+12. **Quarantine `outputs/reforestree/*.json` (synthetic) — RESOLVED**, already marked
+    with `outputs/reforestree/README_SYNTHETIC_NOT_USED.md`; confirmed excluded from
+    the manuscript's evidence base.
+13. **Audit the ~60 other markdown files in this repository — RESOLVED.** 59 files
+    (BREAKTHROUGH_DISCOVERY.md, ELITE_Q1_MASTER_ASSESSMENT.md, and similar
+    earlier-iteration self-assessment documents, per an independent audit's
+    classification of what is and is not current evidence) were moved to
+    `archive/superseded_self_assessment/` with a README explaining why, rather than
+    left at the repository root where they could be mistaken for current claims.
+14. **`REPRODUCIBILITY_CHECKLIST.md` vs. `REPRODUCIBILITY_RPPT_PAPER.md` overlap —
+    still open.** These two documents coexist; `REPRODUCIBILITY_RPPT_PAPER.md` and the
+    newer `REPRODUCE.md` (the actual tested, current reproduction path) are
+    authoritative for this paper's claims. `REPRODUCIBILITY_CHECKLIST.md` was not
+    updated in this revision and may still reference the broader, unrelated 8-month
+    pipeline project. Low priority: it is not linked from the manuscript.
 
-## Added in the Q1-upgrade (Phase 2) revision
+## Q1-upgrade items — status update
 
-16. **Embed the 7 figures for actual submission.** `outputs/paper_figures/*.png` are
-    referenced by filename in the manuscript's "List of Figures" section but not
-    embedded as inline image tags — fine for a Markdown working draft, but the actual
-    submission (Word/LaTeX/PDF per journal template) must embed each PNG at the
-    referenced location with its exact caption text.
-17. **Verify NEON/Zanne data redistribution licensing before final release.**
-    `outputs/external_neon/field.rda` is redistributed by a third party
-    (weecology/NeonTreeEvaluation_package) under whatever license that repository
-    states — check it explicitly before bundling this file in a code/data release
-    (REPRODUCIBILITY_RPPT_PAPER.md flags this as unverified in detail).
-18. **Decide whether to close Missing Experiments Checklist items 13-15** (clustered-
-    variance/pseudoreplication correction, species-level wood density, residual
-    normality test) before submission or carry them as disclosed limitations —
-    Reviewer D's simulation (REVIEWER_SIMULATION_2026.md) treats item 13
-    (pseudoreplication) as a plausible required-before-acceptance item at a
-    statistics-literate venue, not merely a minor note.
-19. **Update journal target in manuscript header if a different venue is chosen.**
-    Currently set to Ecological Indicators (primary) / Ecological Informatics (backup)
-    per JOURNAL_SUITABILITY_ANALYSIS.md's Q1-upgrade recommendation.
+15. **Embed figures for actual submission — not yet done, applies at final formatting
+    stage.** `outputs/paper_figures/*.png` are referenced by filename in the
+    manuscript's "Figure captions" section but not embedded inline — standard for a
+    Markdown working manuscript; the actual submission (per iForest's specific
+    template/format for the chosen submission route) will need each PNG embedded or
+    attached per their file-submission instructions (text and each figure as separate
+    files, per iForest's author guidelines).
+16. **Verify NEON/Zanne data redistribution licensing before final release — still
+    open.** `outputs/external_neon/field.rda` is redistributed by a third party
+    (weecology/NeonTreeEvaluation_package); its license was not independently
+    re-verified this revision.
+17. **Clustered-variance/pseudoreplication correction, species-level wood density,
+    residual normality test — still open, now carried as disclosed limitations rather
+    than an undecided item.** The manuscript's Limitations section (Results and
+    Discussion) states reported confidence intervals and p-values should be read as a
+    lower bound on true uncertainty, addressing this directly rather than leaving it
+    implicit.
+18. **Journal target in manuscript header — RESOLVED, updated to iForest.** See item 7.

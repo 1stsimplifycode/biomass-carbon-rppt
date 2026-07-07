@@ -1,5 +1,10 @@
 # Reviewer-Response Document
 
+> **HISTORICAL RECORD (marked 2026-07-07):** written against an earlier manuscript
+> state; section/table numbering below is superseded by the current
+> MANUSCRIPT_DRAFT.md (rewritten for iForest submission format). No longer linked from
+> the manuscript itself. Kept as a genuine record of the review process.
+
 Point-by-point response to REVIEWER_SIMULATION_2026.md, mapping each simulated concern to
 what changed in this revision of MANUSCRIPT_DRAFT.md. Concerns are quoted/paraphrased;
 "Status" indicates whether the concern is resolved, partially resolved, or remains open
