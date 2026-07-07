@@ -1,0 +1,58 @@
+[
+  {
+    "strategy": "Baseline RF (all 58)",
+    "bal_acc": 0.6615085784155635,
+    "bal_acc_std": 0.0029434370905154403,
+    "f1_macro": 0.630031282314362,
+    "f1_mango": 0.0
+  },
+  {
+    "strategy": "Balanced-weight RF (all 58)",
+    "bal_acc": 0.6573812849366611,
+    "bal_acc_std": 0.004002171370931827,
+    "f1_macro": 0.628362286394178,
+    "f1_mango": 0.0012084592145015106
+  },
+  {
+    "strategy": "Geom-only balanced",
+    "bal_acc": 0.6652816968630034,
+    "bal_acc_std": 0.0025307831608488932,
+    "f1_macro": 0.639576094567498,
+    "f1_mango": 0.022973016481983254
+  },
+  {
+    "strategy": "Non-geometry balanced",
+    "bal_acc": 0.4917745349977146,
+    "bal_acc_std": 0.011095019466213055,
+    "f1_macro": 0.48663606837808304,
+    "f1_mango": 0.0
+  },
+  {
+    "strategy": "Spectral-only balanced",
+    "bal_acc": 0.4927884883016425,
+    "bal_acc_std": 0.0080810837754948,
+    "f1_macro": 0.4883498001155539,
+    "f1_mango": 0.0
+  },
+  {
+    "strategy": "Mango-oversampled balanced",
+    "bal_acc": 0.6573812849366611,
+    "bal_acc_std": 0.004002171370931827,
+    "f1_macro": 0.628362286394178,
+    "f1_mango": 0.0012084592145015106
+  },
+  {
+    "strategy": "Two-stage (palm | mango/other)",
+    "bal_acc": 0.6558445724725849,
+    "bal_acc_std": 0.0037264089518245285,
+    "f1_macro": 0.6271862207008544,
+    "f1_mango": 0.0
+  },
+  {
+    "strategy": "Threshold-opt mango balanced",
+    "bal_acc": 0.7324736080789945,
+    "bal_acc_std": 0.0,
+    "f1_macro": 0.3496655918520501,
+    "f1_mango": 0.3496655918520501
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "species_analysis": {
+    "other": {
+      "n": 7904,
+      "agb_per_area_mean": 6.983268004942748
+    },
+    "mango": {
+      "n": 1642,
+      "agb_per_area_mean": 7.208724916189788
+    },
+    "palm": {
+      "n": 937,
+      "agb_per_area_mean": 9.647695391386492
+    },
+    "mango_vs_other_ratio": 1.0322853012497102
+  },
+  "gri_full_model": 0.10668135830912545,
+  "json_exg_r_resid": 0.4929885952163567,
+  "json_exg_r_resid_after_species": 0.1144,
+  "vi_exg_r_resid": 0.006778718358172973,
+  "json_vi_exg_correlation": -0.05265089204469887
+}

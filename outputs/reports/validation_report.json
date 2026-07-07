@@ -1,0 +1,86 @@
+{
+  "kfold_cv": {
+    "random_forest": {
+      "mean": 0.7856639514291904,
+      "std": 0.01230281755380549,
+      "min": 0.7688277475948391,
+      "max": 0.7978827980075431,
+      "scores": [
+        0.7978827980075431,
+        0.7688277475948391,
+        0.7902813086851892
+      ]
+    },
+    "xgboost": {
+      "mean": 0.7709940274556478,
+      "std": 0.01728462368705141,
+      "min": 0.7482833862304688,
+      "max": 0.7901792526245117,
+      "scores": [
+        0.7901792526245117,
+        0.7482833862304688,
+        0.7745194435119629
+      ]
+    },
+    "lightgbm": {
+      "mean": 0.7597662033216849,
+      "std": 0.00949359334290501,
+      "min": 0.7475962486428883,
+      "max": 0.7707615395255353,
+      "scores": [
+        0.7609408217966313,
+        0.7475962486428883,
+        0.7707615395255353
+      ]
+    }
+  },
+  "ablation_study": {
+    "full_model": 0.7875387450387495,
+    "no_species": 0.7434763072465067,
+    "no_spectral": 0.7871238639931184,
+    "geometry_only": 0.7293810350076825
+  },
+  "statistical_tests": [
+    {
+      "test": "paired_t_test",
+      "model_a": "random_forest",
+      "model_b": "xgboost",
+      "mean_a": 0.7856639514291904,
+      "mean_b": 0.7709940274556478,
+      "t_statistic": 3.9153040785680515,
+      "p_value": 0.0594732500706597,
+      "significant": false,
+      "alpha": 0.05,
+      "winner": "random_forest"
+    },
+    {
+      "test": "paired_t_test",
+      "model_a": "random_forest",
+      "model_b": "lightgbm",
+      "mean_a": 0.7856639514291904,
+      "mean_b": 0.7597662033216849,
+      "t_statistic": 4.671160847307493,
+      "p_value": 0.04290228285308983,
+      "significant": true,
+      "alpha": 0.05,
+      "winner": "random_forest"
+    },
+    {
+      "test": "paired_t_test",
+      "model_a": "xgboost",
+      "model_b": "lightgbm",
+      "mean_a": 0.7709940274556478,
+      "mean_b": 0.7597662033216849,
+      "t_statistic": 1.2408042328338673,
+      "p_value": 0.3404822764965208,
+      "significant": false,
+      "alpha": 0.05,
+      "winner": "xgboost"
+    }
+  ],
+  "bootstrap_r2": {
+    "point": 0.771312289214149,
+    "lower_95": 0.693549511843044,
+    "upper_95": 0.8264817945683725
+  }
+}

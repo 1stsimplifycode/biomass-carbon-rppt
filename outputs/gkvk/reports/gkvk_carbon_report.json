@@ -1,0 +1,47 @@
+{
+  "site": "GKVK Bengaluru",
+  "gsd_m": 0.5,
+  "total_trees": 16732,
+  "total_agb_Mg": 143.28819398003512,
+  "total_carbon_MgC": 84.8552684749768,
+  "total_co2e_Mg": 311.13598440824825,
+  "by_species": {
+    "palm": {
+      "count": 1325,
+      "total_carbon_MgC": 2.001834441253931,
+      "ci_lower_MgC": 0.9346000106054457,
+      "ci_upper_MgC": 3.784877365711316,
+      "cv_pct": 37.04101528612551
+    },
+    "mango": {
+      "count": 2576,
+      "total_carbon_MgC": 11.10175952048944,
+      "ci_lower_MgC": 5.494352189290391,
+      "ci_upper_MgC": 20.141374310703323,
+      "cv_pct": 34.26341694736833
+    },
+    "other": {
+      "count": 12831,
+      "total_carbon_MgC": 79.02693078100248,
+      "ci_lower_MgC": 36.97083573463544,
+      "ci_upper_MgC": 150.46031347655781,
+      "cv_pct": 37.27078887756126
+    }
+  },
+  "species_counts": {
+    "other": 12831,
+    "mango": 2576,
+    "palm": 1325
+  },
+  "species_agb_Mg": {
+    "other": 121.957,
+    "mango": 17.649,
+    "palm": 3.682
+  },
+  "carbon_map_shape": [
+    53,
+    54
+  ],
+  "carbon_density_mean_MgC_ha": 0.4877896010875702,
+  "carbon_density_max_MgC_ha": 3.2004659175872803
+}

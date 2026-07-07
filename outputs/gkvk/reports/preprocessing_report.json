@@ -1,0 +1,19 @@
+{
+  "source_tif": "C:\\Users\\abcom\\biomass_carbon_estimation\\outputs\\gkvk\\imagery\\gkvk_demo_esri_z19.tif",
+  "image_shape": [
+    3,
+    4488,
+    4516
+  ],
+  "gsd_m": 0.3,
+  "epsg": 32643,
+  "veg_coverage_pct": 45.879633357489865,
+  "n_inference_tiles": 256,
+  "indices_computed": [
+    "ExG",
+    "VARI",
+    "GLI",
+    "NGRDI",
+    "VEG_SCORE"
+  ]
+}

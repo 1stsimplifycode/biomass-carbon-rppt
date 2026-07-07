@@ -1,0 +1,6 @@
+path: C:\Users\abcom\biomass_carbon_estimation\data\samples\detection
+train: train/images
+val: val/images
+test: test/images
+nc: 1
+names: [crown]

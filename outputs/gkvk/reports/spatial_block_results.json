@@ -1,0 +1,36 @@
+{
+  "spatial_block_results": [
+    {
+      "quadrant": "NW",
+      "n_test": 2687,
+      "r2": 0.9978,
+      "rmse_kg": 33.6,
+      "mae_kg": 20.3
+    },
+    {
+      "quadrant": "NE",
+      "n_test": 2554,
+      "r2": 0.9982,
+      "rmse_kg": 28.0,
+      "mae_kg": 17.8
+    },
+    {
+      "quadrant": "SW",
+      "n_test": 2554,
+      "r2": 0.9984,
+      "rmse_kg": 29.9,
+      "mae_kg": 18.3
+    },
+    {
+      "quadrant": "SE",
+      "n_test": 2688,
+      "r2": 0.9985,
+      "rmse_kg": 30.3,
+      "mae_kg": 17.3
+    }
+  ],
+  "r2_spatial": 0.9983,
+  "rmse_kg_spatial": 30.6,
+  "r2_standard_kfold": 0.9983,
+  "rmse_kg_standard_kfold": 30.1
+}

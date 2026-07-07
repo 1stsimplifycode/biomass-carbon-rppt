@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "data_source": "NEON DP1.10098.001 (Woody Vegetation Structure), redistributed via weecology/NeonTreeEvaluation_package",
+    "wood_density_source": "Zanne et al. 2009, Ecology Letters 12:351-366, via Zenodo 13322441",
+    "note": "All values computed on real field measurements. No synthetic or simulated data. This validates the allometric-tautology premise (Table I), not the full RPPT imagery-feature protocol, since no imagery features exist in this field dataset."
+  },
+  "structural_tautology_all_sites": {
+    "n_trees": 6937,
+    "n_sites": 30,
+    "n_species": 150,
+    "r2_log_crown_diam_vs_log_D2H": 0.3338,
+    "site_breakdown_n": {
+      "NIWO": 1440,
+      "MLBS": 763,
+      "GRSM": 645,
+      "RMNP": 471,
+      "SERC": 416,
+      "ORNL": 339,
+      "BART": 337,
+      "DELA": 308,
+      "OSBS": 244,
+      "STEI": 223,
+      "TALL": 208,
+      "LENO": 198,
+      "BLAN": 193,
+      "BONA": 162,
+      "CLBJ": 132,
+      "TREE": 130,
+      "ABBY": 130,
+      "SCBI": 112,
+      "HARV": 96,
+      "ONAQ": 84,
+      "GUAN": 71,
+      "DEJU": 53,
+      "UKFS": 48,
+      "DSNY": 32,
+      "MOAB": 27,
+      "HEAL": 21,
+      "KONZ": 17,
+      "SJER": 15,
+      "YELL": 13,
+      "LAJA": 9
+    },
+    "interpretation": "Tests whether field-measured crown diameter predicts D^2*H (the geometric core common to essentially all power-law allometric biomass equations), independent of any specific equation's coefficients or biome-specific validity. High R^2 here, on a completely independent field-measured dataset spanning 30+ NEON sites and multiple biomes, would support that allometric label tautology (Table I, GKVK) is not specific to imagery-derived, single-site, or single-biome data."
+  },
+  "agb_tautology_guan_tropical": {
+    "n_trees": 71,
+    "n_species": 10,
+    "n_species_total_at_site": 10,
+    "n_dropped_no_wood_density_match": 0,
+    "r2_log_crown_diam_vs_log_chave_agb": 0.2654,
+    "agb_mean_kg": 91.15,
+    "agb_median_kg": 53.81,
+    "comparison_to_gkvk": {
+      "gkvk_r2_log_area_vs_log_jucker_agb": 0.9964,
+      "guan_r2_log_diam_vs_log_chave_agb": 0.2654,
+      "note": "GKVK uses log(crown AREA); GUAN test uses log(crown DIAMETER) since that is the field-measured quantity available. Both are monotone transforms of linear crown size, so R^2 values are qualitatively comparable but not identical measurements."
+    },
+    "interpretation": "Real field DBH, height, and crown diameter at a tropical NEON site (Guanica Forest, Puerto Rico), combined with real genus-level wood density (Zanne et al. 2009) and the real Chave et al. (2014) pantropical AGB equation, already cited in this paper. Small sample (n=71) \u2014 reported as a real but low-power check, not a high-confidence replication."
+  }
+}

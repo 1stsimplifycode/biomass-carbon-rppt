@@ -1,0 +1,220 @@
+{
+  "simulation_type": "DBH_based_field_validation",
+  "n_trees": 100,
+  "sampling": {
+    "mango": 30,
+    "palm": 20,
+    "other": 50
+  },
+  "noise": {
+    "gps_noise_m": 3.0,
+    "dbh_noise_cm": 2.0,
+    "height_noise_m": 1.0
+  },
+  "allometric_comparison": {
+    "jucker2017_vs_chave2014": {
+      "r2": -1.3162,
+      "pearson_r_log": 0.6887,
+      "rmse_kg": 343.3,
+      "bias_pct": 125.1,
+      "n": 100,
+      "interpretation": "Jucker (crown area) vs Chave (DBH+height): Pearson r(log)=0.689 (moderate ranking agreement), but R\u00b2=-1.316 (strongly negative due to 125% systematic over-estimation). R\u00b2 penalises both scale mismatch and ranking errors; Pearson r captures ranking only. Both must be reported honestly."
+    },
+    "rf_spectral_vs_chave2014": {
+      "r2": -0.2763,
+      "rmse_kg": 254.8,
+      "bias_pct": 206.1,
+      "n": 100,
+      "interpretation": "RF spectral model (trained on Jucker labels) vs Chave (DBH+height): lower R\u00b2 than raw Jucker comparison is expected because the RF adds spectral prediction noise on top of the allometric mismatch."
+    }
+  },
+  "per_species": {
+    "mango": {
+      "n": 30,
+      "mean_chave_agb_kg": 407.4,
+      "mean_jucker_agb_kg": 668.2,
+      "r2_jucker_vs_chave": 0.061,
+      "rmse_kg": 272.2,
+      "bias_pct": 100.8
+    },
+    "palm": {
+      "n": 20,
+      "mean_chave_agb_kg": 154.2,
+      "mean_jucker_agb_kg": 84.4,
+      "r2_jucker_vs_chave": -0.9332,
+      "rmse_kg": 118.7,
+      "bias_pct": -22.0
+    },
+    "other": {
+      "n": 50,
+      "mean_chave_agb_kg": 255.0,
+      "mean_jucker_agb_kg": 626.9,
+      "r2_jucker_vs_chave": -4.3334,
+      "rmse_kg": 430.8,
+      "bias_pct": 198.6
+    }
+  },
+  "agb_statistics": {
+    "chave2014": {
+      "mean_kg": 280.6,
+      "std_kg": 225.6,
+      "min_kg": 2.7,
+      "max_kg": 1073.3
+    },
+    "jucker2017": {
+      "mean_kg": 530.8,
+      "std_kg": 390.4,
+      "min_kg": 30.5,
+      "max_kg": 1887.9
+    }
+  },
+  "notes": [
+    "Simulated field data \u2014 no real DBH measurements collected.",
+    "DBH estimated from crown diameter using literature relationships.",
+    "Chave(2014) AGB uses DBH+height+wood_density (independent of crown area).",
+    "Agreement between Jucker and Chave reflects allometric transfer bias.",
+    "True allometric bias estimate: Jucker overestimates by +125.1%."
+  ],
+  "records": [
+    {
+      "tree_id": "SIM001",
+      "crown_idx": 69,
+      "species": "other",
+      "crown_diam_m": 22.15,
+      "crown_area_m2": 385.29,
+      "dbh_cm": 39.6,
+      "height_m": 17.6,
+      "wood_density": 0.58,
+      "chave2014_agb_kg": 852.4,
+      "jucker2017_agb_kg": 1887.9,
+      "x_utm": 780001.72,
+      "y_utm": 1446637.29
+    },
+    {
+      "tree_id": "SIM002",
+      "crown_idx": 292,
+      "species": "other",
+      "crown_diam_m": 19.08,
+      "crown_area_m2": 285.84,
+      "dbh_cm": 39.5,
+      "height_m": 16.8,
+      "wood_density": 0.58,
+      "chave2014_agb_kg": 812.4,
+      "jucker2017_agb_kg": 1486.7,
+      "x_utm": 780261.73,
+      "y_utm": 1445833.06
+    },
+    {
+      "tree_id": "SIM003",
+      "crown_idx": 331,
+      "species": "other",
+      "crown_diam_m": 18.82,
+      "crown_area_m2": 278.1,
+      "dbh_cm": 36.1,
+      "height_m": 15.7,
+      "wood_density": 0.58,
+      "chave2014_agb_kg": 638.1,
+      "jucker2017_agb_kg": 1454.5,
+      "x_utm": 779987.29,
+      "y_utm": 1446658.25
+    },
+    {
+      "tree_id": "SIM004",
+      "crown_idx": 352,
+      "species": "other",
+      "crown_diam_m": 18.7,
+      "crown_area_m2": 274.68,
+      "dbh_cm": 32.9,
+      "height_m": 16.5,
+      "wood_density": 0.58,
+      "chave2014_agb_kg": 559.1,
+      "jucker2017_agb_kg": 1440.1,
+      "x_utm": 779519.14,
+      "y_utm": 1445531.47
+    },
+    {
+      "tree_id": "SIM005",
+      "crown_idx": 744,
+      "species": "other",
+      "crown_diam_m": 16.84,
+      "crown_area_m2": 222.75,
+      "dbh_cm": 30.5,
+      "height_m": 15.7,
+      "wood_density": 0.58,
+      "chave2014_agb_kg": 459.9,
+      "jucker2017_agb_kg": 1217.8,
+      "x_utm": 780534.62,
+      "y_utm": 1446673.6
+    },
+    {
+      "tree_id": "SIM006",
+      "crown_idx": 834,
+      "species": "mango",
+      "crown_diam_m": 16.53,
+      "crown_area_m2": 214.65,
+      "dbh_cm": 43.3,
+      "height_m": 16.1,
+      "wood_density": 0.66,
+      "chave2014_agb_kg": 1057.2,
+      "jucker2017_agb_kg": 1311.5,
+      "x_utm": 779956.03,
+      "y_utm": 1445745.34
+    },
+    {
+      "tree_id": "SIM007",
+      "crown_idx": 855,
+      "species": "other",
+      "crown_diam_m": 16.46,
+      "crown_area_m2": 212.67,
+      "dbh_cm": 33.2,
+      "height_m": 16.4,
+      "wood_density": 0.58,
+      "chave2014_agb_kg": 563.0,
+      "jucker2017_agb_kg": 1173.6,
+      "x_utm": 780291.57,
+      "y_utm": 1445571.43
+    },
+    {
+      "tree_id": "SIM008",
+      "crown_idx": 871,
+      "species": "mango",
+      "crown_diam_m": 16.42,
+      "crown_area_m2": 211.68,
+      "dbh_cm": 43.7,
+      "height_m": 16.1,
+      "wood_density": 0.66,
+      "chave2014_agb_kg": 1073.3,
+      "jucker2017_agb_kg": 1296.7,
+      "x_utm": 779915.47,
+      "y_utm": 1446330.36
+    },
+    {
+      "tree_id": "SIM009",
+      "crown_idx": 916,
+      "species": "mango",
+      "crown_diam_m": 16.29,
+      "crown_area_m2": 208.35,
+      "dbh_cm": 40.8,
+      "height_m": 13.6,
+      "wood_density": 0.66,
+      "chave2014_agb_kg": 797.9,
+      "jucker2017_agb_kg": 1280.2,
+      "x_utm": 779449.68,
+      "y_utm": 1446011.04
+    },
+    {
+      "tree_id": "SIM010",
+      "crown_idx": 1086,
+      "species": "other",
+      "crown_diam_m": 15.8,
+      "crown_area_m2": 196.11,
+      "dbh_cm": 31.3,
+      "height_m": 14.3,
+      "wood_density": 0.58,
+      "chave2014_agb_kg": 441.8,
+      "jucker2017_agb_kg": 1099.9,
+      "x_utm": 780547.91,
+      "y_utm": 1445887.43
+    }
+  ]
+}

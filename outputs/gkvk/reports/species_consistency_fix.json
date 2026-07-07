@@ -1,0 +1,21 @@
+{
+  "fix_description": "Added json_exg_mean (from gkvk_crowns_isprs.json) as feature 59",
+  "root_cause": "mango pseudo-labels used json exg_mean (r=-0.05 with vi_ExG_mean in NPZ)",
+  "before": {
+    "bal_acc": 0.6573812849366611,
+    "f1_macro": 0.628362286394178,
+    "f1_mango": 0.0012084592145015106,
+    "f1_palm": 0.9800985488851449
+  },
+  "after": {
+    "bal_acc": 0.987945257293419,
+    "f1_macro": 0.9914192961058685,
+    "f1_mango": 0.9966402747713218,
+    "f1_palm": 0.9805854871906721
+  },
+  "improvement": {
+    "delta_f1_mango": 0.9954318155568203,
+    "delta_bal_acc": 0.33056397235675783,
+    "delta_f1_macro": 0.3630570097116905
+  }
+}

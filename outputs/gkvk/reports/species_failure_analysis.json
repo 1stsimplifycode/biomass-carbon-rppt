@@ -1,0 +1,93 @@
+{
+  "class_distribution": {
+    "other": 7904,
+    "mango": 1642,
+    "palm": 937
+  },
+  "imbalance_ratio": 8.44,
+  "class_weights": {
+    "other": 0.442,
+    "mango": 2.128,
+    "palm": 3.729
+  },
+  "pseudo_label_audit": {},
+  "benchmark": [
+    {
+      "label": "RF uniform, all features",
+      "balanced_acc": 0.6615,
+      "f1_macro": 0.63,
+      "f1_other": 0.904,
+      "f1_mango": 0.0,
+      "f1_palm": 0.9861
+    },
+    {
+      "label": "RF uniform, geom only",
+      "balanced_acc": 0.6665,
+      "f1_macro": 0.6451,
+      "f1_other": 0.9003,
+      "f1_mango": 0.0425,
+      "f1_palm": 0.9925
+    },
+    {
+      "label": "RF balanced-weight, all features",
+      "balanced_acc": 0.6574,
+      "f1_macro": 0.6284,
+      "f1_other": 0.9038,
+      "f1_mango": 0.0012,
+      "f1_palm": 0.9801
+    },
+    {
+      "label": "RF balanced-weight, no geom",
+      "balanced_acc": 0.4907,
+      "f1_macro": 0.4856,
+      "f1_other": 0.8705,
+      "f1_mango": 0.0,
+      "f1_palm": 0.5862
+    },
+    {
+      "label": "RF balanced-weight, geom only",
+      "balanced_acc": 0.6653,
+      "f1_macro": 0.6396,
+      "f1_other": 0.9022,
+      "f1_mango": 0.0232,
+      "f1_palm": 0.9936
+    },
+    {
+      "label": "RF balanced-weight, gabor only",
+      "balanced_acc": 0.462,
+      "f1_macro": 0.4552,
+      "f1_other": 0.8642,
+      "f1_mango": 0.0,
+      "f1_palm": 0.5013
+    },
+    {
+      "label": "RF balanced-weight, VI only",
+      "balanced_acc": 0.4419,
+      "f1_macro": 0.438,
+      "f1_other": 0.8593,
+      "f1_mango": 0.0187,
+      "f1_palm": 0.4361
+    },
+    {
+      "label": "RF balanced-weight, VI+Gabor+RGB",
+      "balanced_acc": 0.4985,
+      "f1_macro": 0.4921,
+      "f1_other": 0.8715,
+      "f1_mango": 0.0,
+      "f1_palm": 0.6049
+    },
+    {
+      "label": "GBT balanced-weight, all features",
+      "balanced_acc": 0.6631,
+      "f1_macro": 0.6332,
+      "f1_other": 0.9039,
+      "f1_mango": 0.0048,
+      "f1_palm": 0.9909
+    }
+  ],
+  "mango_tp": 1,
+  "mango_fn": 1641,
+  "mango_fp": 2,
+  "mango_fn_as_other": 1641,
+  "mango_fn_as_palm": 0
+}

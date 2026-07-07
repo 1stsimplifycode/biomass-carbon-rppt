@@ -1,0 +1,66 @@
+features:
+  geometric:
+    - area_m2
+    - diameter_m
+    - perimeter_px
+    - circularity
+    - compactness
+    - elongation
+    - bbox_w
+    - bbox_h
+    - aspect_ratio
+
+  spectral:
+    - ndvi_mean
+    - ndvi_std
+    - ndvi_p50
+    - ndvi_density
+    - evi_mean
+    - evi_std
+    - exg_mean
+    - exg_std
+
+  species:
+    - species_0     # palm
+    - species_1     # mango
+    - species_2     # other
+
+target: "agb_kg"
+log_transform: true            # Train on log(1+y) for better fit
+
+models:
+  random_forest:
+    n_estimators: 200
+    max_depth: null
+    min_samples_split: 5
+    min_samples_leaf: 2
+    n_jobs: -1
+
+  xgboost:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    tree_method: "hist"
+    early_stopping_rounds: 30
+
+  lightgbm:
+    n_estimators: 500
+    num_leaves: 63
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_samples: 10
+    early_stopping_rounds: 30
+
+training:
+  test_size: 0.2
+  cv_folds: 5
+  random_state: 42
+
+evaluation:
+  metrics: ["r2", "rmse", "mae", "mape_pct", "bias_pct"]
+  primary_metric: "r2"

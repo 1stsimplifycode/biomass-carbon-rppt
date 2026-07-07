@@ -1,0 +1,71 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.env
+.venv
+venv/
+env/
+
+# Data (large files)
+data/raw/
+data/processed/
+*.tif
+*.tiff
+*.geojson
+*.shp
+*.dbf
+*.shx
+*.prj
+*.nc
+
+# Model weights
+outputs/models/*.pt
+outputs/models/*.pth
+outputs/models/*.pkl
+outputs/models/*.bin
+*.onnx
+models/*.pth
+
+# Large derived-data binaries (regenerate via scripts/acquire_gkvk_data.py,
+# scripts/prepare_gkvk_data.py, scripts/run_gkvk_isprs.py). Multi-GB imagery
+# mosaics and mask rasters do not belong in git; JSON reports/figures and the
+# small (~2MB) feature-matrix .npz files under outputs/gkvk/reports are kept
+# (small, directly cited by the manuscript and needed to reproduce the
+# leakage diagnostics without re-running the full imagery pipeline).
+outputs/gkvk/imagery/
+outputs/gkvk/masks/
+outputs/reforestree_real/*.tif
+outputs/*/imagery/
+outputs/*/masks/
+
+# Experiment artifacts
+experiments/logs/
+mlruns/
+*.log
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials (NEVER commit these)
+*.env
+secrets.yaml
+credentials.json
+api_keys.txt

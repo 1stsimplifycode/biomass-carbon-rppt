@@ -1,0 +1,675 @@
+{
+  "n_crowns": 10483,
+  "n_features": 58,
+  "ablation": {
+    "full_r2": 0.9983108654102992,
+    "full_r2_std": 0.00012003214004624005,
+    "leave_one_out": {
+      "geom": {
+        "r2_without": 0.8883613695456407,
+        "r2_std": 0.00394958358320503,
+        "delta_r2": 0.10994949586465852
+      },
+      "rgb": {
+        "r2_without": 0.9983048583142924,
+        "r2_std": 0.0001155957635419019,
+        "delta_r2": 6.007096006843682e-06
+      },
+      "vi": {
+        "r2_without": 0.9983082225289397,
+        "r2_std": 0.00012603918887671512,
+        "delta_r2": 2.642881359538052e-06
+      },
+      "cs": {
+        "r2_without": 0.9983113944508407,
+        "r2_std": 0.0001234990888874748,
+        "delta_r2": -5.290405414859478e-07
+      },
+      "gabor": {
+        "r2_without": 0.9983043663655089,
+        "r2_std": 0.00011737197621947368,
+        "delta_r2": 6.499044790331254e-06
+      },
+      "topo": {
+        "r2_without": 0.9983104022127707,
+        "r2_std": 0.00010830566668361599,
+        "delta_r2": 4.631975285551704e-07
+      }
+    },
+    "single_modality": {
+      "geom": {
+        "r2": 0.998273738737739,
+        "r2_std": 0.00011582456663610953
+      },
+      "rgb": {
+        "r2": 0.4229919674501307,
+        "r2_std": 0.010847674581769792
+      },
+      "vi": {
+        "r2": 0.5288524905032677,
+        "r2_std": 0.009917404551099759
+      },
+      "cs": {
+        "r2": 0.2606244035620721,
+        "r2_std": 0.008546656509608225
+      },
+      "gabor": {
+        "r2": 0.8600212624437719,
+        "r2_std": 0.004314185028360074
+      },
+      "topo": {
+        "r2": 0.005985111356484852,
+        "r2_std": 0.0068615516443099765
+      }
+    },
+    "scoring": "r2"
+  },
+  "top20_consensus": [
+    {
+      "name": "geom_diameter_m",
+      "rank_gini": 1,
+      "rank_permutation": 1,
+      "gini_importance": 0.5179137893069118,
+      "rank_shap": 1,
+      "shap_mean_abs": 0.15317957038221766,
+      "rank_mi": 1,
+      "mutual_info": 6.6941753047880725,
+      "borda_score": 228,
+      "consensus_rank": 1
+    },
+    {
+      "name": "geom_area_m2",
+      "rank_gini": 2,
+      "rank_permutation": 2,
+      "gini_importance": 0.4804551058969414,
+      "rank_shap": 2,
+      "shap_mean_abs": 0.14171605456374461,
+      "rank_mi": 2,
+      "mutual_info": 6.552914407575823,
+      "borda_score": 224,
+      "consensus_rank": 2
+    },
+    {
+      "name": "geom_major_axis_m",
+      "rank_gini": 4,
+      "rank_permutation": 5,
+      "gini_importance": 0.00010993192097289733,
+      "rank_shap": 5,
+      "shap_mean_abs": 0.0003672331354591073,
+      "rank_mi": 5,
+      "mutual_info": 1.190859365715137,
+      "borda_score": 213,
+      "consensus_rank": 3
+    },
+    {
+      "name": "geom_minor_axis_m",
+      "rank_gini": 6,
+      "rank_permutation": 7,
+      "gini_importance": 4.785415851229419e-05,
+      "rank_shap": 6,
+      "shap_mean_abs": 0.00027458997589767446,
+      "rank_mi": 4,
+      "mutual_info": 1.3377154748431108,
+      "borda_score": 209,
+      "consensus_rank": 4
+    },
+    {
+      "name": "geom_circularity",
+      "rank_gini": 5,
+      "rank_permutation": 4,
+      "gini_importance": 0.00010387826414848937,
+      "rank_shap": 4,
+      "shap_mean_abs": 0.0006066212277816062,
+      "rank_mi": 18,
+      "mutual_info": 0.25815691410771,
+      "borda_score": 201,
+      "consensus_rank": 5
+    },
+    {
+      "name": "gabor_Gabor_90_21_mean",
+      "rank_gini": 8,
+      "rank_permutation": 8,
+      "gini_importance": 3.60715372954166e-05,
+      "rank_shap": 8,
+      "shap_mean_abs": 0.00016320379644203247,
+      "rank_mi": 7,
+      "mutual_info": 0.5121287515954416,
+      "borda_score": 201,
+      "consensus_rank": 6
+    },
+    {
+      "name": "gabor_Gabor_0_21_mean",
+      "rank_gini": 9,
+      "rank_permutation": 9,
+      "gini_importance": 3.5469571317957294e-05,
+      "rank_shap": 9,
+      "shap_mean_abs": 0.0001482769321998182,
+      "rank_mi": 6,
+      "mutual_info": 0.5142755273235151,
+      "borda_score": 199,
+      "consensus_rank": 7
+    },
+    {
+      "name": "gabor_Gabor_0_3_mean",
+      "rank_gini": 7,
+      "rank_permutation": 10,
+      "gini_importance": 3.79534641369627e-05,
+      "rank_shap": 7,
+      "shap_mean_abs": 0.00019871898052884813,
+      "rank_mi": 16,
+      "mutual_info": 0.29265393266727724,
+      "borda_score": 192,
+      "consensus_rank": 8
+    },
+    {
+      "name": "gabor_Gabor_90_8_mean",
+      "rank_gini": 10,
+      "rank_permutation": 12,
+      "gini_importance": 3.2916601613551946e-05,
+      "rank_shap": 10,
+      "shap_mean_abs": 0.00014451659328784116,
+      "rank_mi": 9,
+      "mutual_info": 0.4204724503146702,
+      "borda_score": 191,
+      "consensus_rank": 9
+    },
+    {
+      "name": "geom_perimeter_m",
+      "rank_gini": 13,
+      "rank_permutation": 6,
+      "gini_importance": 3.0163338650528714e-05,
+      "rank_shap": 22,
+      "shap_mean_abs": 0.0001086484097011241,
+      "rank_mi": 3,
+      "mutual_info": 1.434998045130655,
+      "borda_score": 188,
+      "consensus_rank": 10
+    },
+    {
+      "name": "gabor_Gabor_0_8_mean",
+      "rank_gini": 16,
+      "rank_permutation": 15,
+      "gini_importance": 2.9789943409987323e-05,
+      "rank_shap": 17,
+      "shap_mean_abs": 0.0001195296083242113,
+      "rank_mi": 8,
+      "mutual_info": 0.4357174536313604,
+      "borda_score": 176,
+      "consensus_rank": 11
+    },
+    {
+      "name": "geom_elongation",
+      "rank_gini": 3,
+      "rank_permutation": 3,
+      "gini_importance": 0.000324871535583619,
+      "rank_shap": 3,
+      "shap_mean_abs": 0.0016615908511589095,
+      "rank_mi": 57,
+      "mutual_info": 0.007735533800810046,
+      "borda_score": 166,
+      "consensus_rank": 12
+    },
+    {
+      "name": "gabor_Gabor_45_3_mean",
+      "rank_gini": 19,
+      "rank_permutation": 11,
+      "gini_importance": 2.8021640820372493e-05,
+      "rank_shap": 21,
+      "shap_mean_abs": 0.00011084530007973629,
+      "rank_mi": 15,
+      "mutual_info": 0.34234334009137335,
+      "borda_score": 166,
+      "consensus_rank": 13
+    },
+    {
+      "name": "gabor_Gabor_135_21_mean",
+      "rank_gini": 18,
+      "rank_permutation": 20,
+      "gini_importance": 2.846595115504593e-05,
+      "rank_shap": 19,
+      "shap_mean_abs": 0.00011333701319199962,
+      "rank_mi": 10,
+      "mutual_info": 0.41973617584253997,
+      "borda_score": 165,
+      "consensus_rank": 14
+    },
+    {
+      "name": "gabor_Gabor_135_3_mean",
+      "rank_gini": 23,
+      "rank_permutation": 18,
+      "gini_importance": 2.719122382588583e-05,
+      "rank_shap": 14,
+      "shap_mean_abs": 0.0001262089231699709,
+      "rank_mi": 14,
+      "mutual_info": 0.3637831256230015,
+      "borda_score": 163,
+      "consensus_rank": 15
+    },
+    {
+      "name": "gabor_Gabor_45_8_mean",
+      "rank_gini": 22,
+      "rank_permutation": 16,
+      "gini_importance": 2.724996009219673e-05,
+      "rank_shap": 24,
+      "shap_mean_abs": 0.00010513065240887667,
+      "rank_mi": 11,
+      "mutual_info": 0.4182744228084818,
+      "borda_score": 159,
+      "consensus_rank": 16
+    },
+    {
+      "name": "gabor_Gabor_90_3_mean",
+      "rank_gini": 12,
+      "rank_permutation": 33,
+      "gini_importance": 3.0246957953822673e-05,
+      "rank_shap": 11,
+      "shap_mean_abs": 0.0001404607797123653,
+      "rank_mi": 17,
+      "mutual_info": 0.2785321659911917,
+      "borda_score": 159,
+      "consensus_rank": 17
+    },
+    {
+      "name": "gabor_Gabor_45_21_mean",
+      "rank_gini": 20,
+      "rank_permutation": 17,
+      "gini_importance": 2.7479942916149544e-05,
+      "rank_shap": 25,
+      "shap_mean_abs": 9.965966665982533e-05,
+      "rank_mi": 12,
+      "mutual_info": 0.4099346649188158,
+      "borda_score": 158,
+      "consensus_rank": 18
+    },
+    {
+      "name": "geom_solidity",
+      "rank_gini": 14,
+      "rank_permutation": 13,
+      "gini_importance": 3.013673114158271e-05,
+      "rank_shap": 13,
+      "shap_mean_abs": 0.00013265692954498004,
+      "rank_mi": 52,
+      "mutual_info": 0.02190604359062842,
+      "borda_score": 140,
+      "consensus_rank": 19
+    },
+    {
+      "name": "topo_elevation_m",
+      "rank_gini": 11,
+      "rank_permutation": 14,
+      "gini_importance": 3.236987095072541e-05,
+      "rank_shap": 12,
+      "shap_mean_abs": 0.00013622648244637097,
+      "rank_mi": 56,
+      "mutual_info": 0.008570182532327664,
+      "borda_score": 139,
+      "consensus_rank": 20
+    }
+  ],
+  "top20_shap": [
+    {
+      "name": "geom_diameter_m",
+      "shap_mean_abs": 0.15317957038221766,
+      "rank": 1
+    },
+    {
+      "name": "geom_area_m2",
+      "shap_mean_abs": 0.14171605456374461,
+      "rank": 2
+    },
+    {
+      "name": "geom_elongation",
+      "shap_mean_abs": 0.0016615908511589095,
+      "rank": 3
+    },
+    {
+      "name": "geom_circularity",
+      "shap_mean_abs": 0.0006066212277816062,
+      "rank": 4
+    },
+    {
+      "name": "geom_major_axis_m",
+      "shap_mean_abs": 0.0003672331354591073,
+      "rank": 5
+    },
+    {
+      "name": "geom_minor_axis_m",
+      "shap_mean_abs": 0.00027458997589767446,
+      "rank": 6
+    },
+    {
+      "name": "gabor_Gabor_0_3_mean",
+      "shap_mean_abs": 0.00019871898052884813,
+      "rank": 7
+    },
+    {
+      "name": "gabor_Gabor_90_21_mean",
+      "shap_mean_abs": 0.00016320379644203247,
+      "rank": 8
+    },
+    {
+      "name": "gabor_Gabor_0_21_mean",
+      "shap_mean_abs": 0.0001482769321998182,
+      "rank": 9
+    },
+    {
+      "name": "gabor_Gabor_90_8_mean",
+      "shap_mean_abs": 0.00014451659328784116,
+      "rank": 10
+    },
+    {
+      "name": "gabor_Gabor_90_3_mean",
+      "shap_mean_abs": 0.0001404607797123653,
+      "rank": 11
+    },
+    {
+      "name": "topo_elevation_m",
+      "shap_mean_abs": 0.00013622648244637097,
+      "rank": 12
+    },
+    {
+      "name": "geom_solidity",
+      "shap_mean_abs": 0.00013265692954498004,
+      "rank": 13
+    },
+    {
+      "name": "gabor_Gabor_135_3_mean",
+      "shap_mean_abs": 0.0001262089231699709,
+      "rank": 14
+    },
+    {
+      "name": "topo_hillshade",
+      "shap_mean_abs": 0.0001223611434530728,
+      "rank": 15
+    },
+    {
+      "name": "topo_aspect_deg",
+      "shap_mean_abs": 0.00012072323602224715,
+      "rank": 16
+    },
+    {
+      "name": "gabor_Gabor_0_8_mean",
+      "shap_mean_abs": 0.0001195296083242113,
+      "rank": 17
+    },
+    {
+      "name": "vi_SI_mean",
+      "shap_mean_abs": 0.00011630783572926588,
+      "rank": 18
+    },
+    {
+      "name": "gabor_Gabor_135_21_mean",
+      "shap_mean_abs": 0.00011333701319199962,
+      "rank": 19
+    },
+    {
+      "name": "topo_plan_curvature",
+      "shap_mean_abs": 0.00011127140285117267,
+      "rank": 20
+    }
+  ],
+  "top20_rf": [
+    {
+      "name": "geom_diameter_m",
+      "gini_importance": 0.5179137893069118,
+      "permutation_mean": 0.5597317339481495,
+      "permutation_std": 0.008757066642405338,
+      "rank_gini": 1,
+      "rank_permutation": 1
+    },
+    {
+      "name": "geom_area_m2",
+      "gini_importance": 0.4804551058969414,
+      "permutation_mean": 0.49298223654248635,
+      "permutation_std": 0.009711223123125307,
+      "rank_gini": 2,
+      "rank_permutation": 2
+    },
+    {
+      "name": "geom_elongation",
+      "gini_importance": 0.000324871535583619,
+      "permutation_mean": 0.0004403121866152171,
+      "permutation_std": 3.610450523450256e-05,
+      "rank_gini": 3,
+      "rank_permutation": 3
+    },
+    {
+      "name": "geom_circularity",
+      "gini_importance": 0.00010387826414848937,
+      "permutation_mean": 0.00023248909692957564,
+      "permutation_std": 1.7696313314698833e-05,
+      "rank_gini": 5,
+      "rank_permutation": 4
+    },
+    {
+      "name": "geom_major_axis_m",
+      "gini_importance": 0.00010993192097289733,
+      "permutation_mean": 8.483699237612051e-05,
+      "permutation_std": 1.755063007312842e-05,
+      "rank_gini": 4,
+      "rank_permutation": 5
+    },
+    {
+      "name": "geom_minor_axis_m",
+      "gini_importance": 4.785415851229419e-05,
+      "permutation_mean": 1.8635976169982806e-05,
+      "permutation_std": 8.53742989125589e-06,
+      "rank_gini": 6,
+      "rank_permutation": 7
+    },
+    {
+      "name": "gabor_Gabor_90_21_mean",
+      "gini_importance": 3.60715372954166e-05,
+      "permutation_mean": 9.14236325208373e-06,
+      "permutation_std": 4.246015747614349e-06,
+      "rank_gini": 8,
+      "rank_permutation": 8
+    },
+    {
+      "name": "gabor_Gabor_0_3_mean",
+      "gini_importance": 3.79534641369627e-05,
+      "permutation_mean": 3.7924859538729368e-06,
+      "permutation_std": 4.526980534292241e-06,
+      "rank_gini": 7,
+      "rank_permutation": 10
+    },
+    {
+      "name": "gabor_Gabor_0_21_mean",
+      "gini_importance": 3.5469571317957294e-05,
+      "permutation_mean": 4.176624969383092e-06,
+      "permutation_std": 3.492357721034467e-06,
+      "rank_gini": 9,
+      "rank_permutation": 9
+    },
+    {
+      "name": "geom_perimeter_m",
+      "gini_importance": 3.0163338650528714e-05,
+      "permutation_mean": 2.606519267615015e-05,
+      "permutation_std": 5.149404578411919e-06,
+      "rank_gini": 13,
+      "rank_permutation": 6
+    },
+    {
+      "name": "gabor_Gabor_90_8_mean",
+      "gini_importance": 3.2916601613551946e-05,
+      "permutation_mean": 2.325160157641282e-06,
+      "permutation_std": 4.2362490492856785e-06,
+      "rank_gini": 10,
+      "rank_permutation": 12
+    },
+    {
+      "name": "topo_elevation_m",
+      "gini_importance": 3.236987095072541e-05,
+      "permutation_mean": 2.083820049298968e-06,
+      "permutation_std": 2.9196553849364124e-06,
+      "rank_gini": 11,
+      "rank_permutation": 14
+    },
+    {
+      "name": "geom_solidity",
+      "gini_importance": 3.013673114158271e-05,
+      "permutation_mean": 2.1641903116109696e-06,
+      "permutation_std": 1.8573022220562826e-06,
+      "rank_gini": 14,
+      "rank_permutation": 13
+    },
+    {
+      "name": "gabor_Gabor_45_3_mean",
+      "gini_importance": 2.8021640820372493e-05,
+      "permutation_mean": 3.1724841274183295e-06,
+      "permutation_std": 4.714484797615494e-06,
+      "rank_gini": 19,
+      "rank_permutation": 11
+    },
+    {
+      "name": "gabor_Gabor_0_8_mean",
+      "gini_importance": 2.9789943409987323e-05,
+      "permutation_mean": 1.6520183043655656e-06,
+      "permutation_std": 2.8873352465867165e-06,
+      "rank_gini": 16,
+      "rank_permutation": 15
+    },
+    {
+      "name": "topo_hillshade",
+      "gini_importance": 2.99361011208831e-05,
+      "permutation_mean": 4.881755273800081e-07,
+      "permutation_std": 7.641503334107132e-07,
+      "rank_gini": 15,
+      "rank_permutation": 19
+    },
+    {
+      "name": "gabor_Gabor_45_21_mean",
+      "gini_importance": 2.7479942916149544e-05,
+      "permutation_mean": 9.486987879281374e-07,
+      "permutation_std": 3.2526590529575884e-06,
+      "rank_gini": 20,
+      "rank_permutation": 17
+    },
+    {
+      "name": "gabor_Gabor_45_8_mean",
+      "gini_importance": 2.724996009219673e-05,
+      "permutation_mean": 1.1705190061261918e-06,
+      "permutation_std": 3.424287480032355e-06,
+      "rank_gini": 22,
+      "rank_permutation": 16
+    },
+    {
+      "name": "gabor_Gabor_135_21_mean",
+      "gini_importance": 2.846595115504593e-05,
+      "permutation_mean": 3.3693643392007644e-07,
+      "permutation_std": 2.3916279843163206e-06,
+      "rank_gini": 18,
+      "rank_permutation": 20
+    },
+    {
+      "name": "gabor_Gabor_135_3_mean",
+      "gini_importance": 2.719122382588583e-05,
+      "permutation_mean": 7.149074697609946e-07,
+      "permutation_std": 2.1314362021763407e-06,
+      "rank_gini": 23,
+      "rank_permutation": 18
+    }
+  ],
+  "top20_mi": [
+    {
+      "name": "geom_diameter_m",
+      "mutual_info": 6.6941753047880725,
+      "rank": 1
+    },
+    {
+      "name": "geom_area_m2",
+      "mutual_info": 6.552914407575823,
+      "rank": 2
+    },
+    {
+      "name": "geom_perimeter_m",
+      "mutual_info": 1.434998045130655,
+      "rank": 3
+    },
+    {
+      "name": "geom_minor_axis_m",
+      "mutual_info": 1.3377154748431108,
+      "rank": 4
+    },
+    {
+      "name": "geom_major_axis_m",
+      "mutual_info": 1.190859365715137,
+      "rank": 5
+    },
+    {
+      "name": "gabor_Gabor_0_21_mean",
+      "mutual_info": 0.5142755273235151,
+      "rank": 6
+    },
+    {
+      "name": "gabor_Gabor_90_21_mean",
+      "mutual_info": 0.5121287515954416,
+      "rank": 7
+    },
+    {
+      "name": "gabor_Gabor_0_8_mean",
+      "mutual_info": 0.4357174536313604,
+      "rank": 8
+    },
+    {
+      "name": "gabor_Gabor_90_8_mean",
+      "mutual_info": 0.4204724503146702,
+      "rank": 9
+    },
+    {
+      "name": "gabor_Gabor_135_21_mean",
+      "mutual_info": 0.41973617584253997,
+      "rank": 10
+    },
+    {
+      "name": "gabor_Gabor_45_8_mean",
+      "mutual_info": 0.4182744228084818,
+      "rank": 11
+    },
+    {
+      "name": "gabor_Gabor_45_21_mean",
+      "mutual_info": 0.4099346649188158,
+      "rank": 12
+    },
+    {
+      "name": "gabor_Gabor_135_8_mean",
+      "mutual_info": 0.405134874958506,
+      "rank": 13
+    },
+    {
+      "name": "gabor_Gabor_135_3_mean",
+      "mutual_info": 0.3637831256230015,
+      "rank": 14
+    },
+    {
+      "name": "gabor_Gabor_45_3_mean",
+      "mutual_info": 0.34234334009137335,
+      "rank": 15
+    },
+    {
+      "name": "gabor_Gabor_0_3_mean",
+      "mutual_info": 0.29265393266727724,
+      "rank": 16
+    },
+    {
+      "name": "gabor_Gabor_90_3_mean",
+      "mutual_info": 0.2785321659911917,
+      "rank": 17
+    },
+    {
+      "name": "geom_circularity",
+      "mutual_info": 0.25815691410771,
+      "rank": 18
+    },
+    {
+      "name": "vi_VEG_mean",
+      "mutual_info": 0.23437115778619155,
+      "rank": 19
+    },
+    {
+      "name": "vi_VARI_mean",
+      "mutual_info": 0.20191027318894905,
+      "rank": 20
+    }
+  ]
+}

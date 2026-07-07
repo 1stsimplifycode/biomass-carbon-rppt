@@ -1,0 +1,27 @@
+{
+  "Generate Synthetic Data": {
+    "success": true,
+    "elapsed_s": 30.18,
+    "output": "OK"
+  },
+  "Phase 3: Vegetation Segmentation (U-Net)": {
+    "success": true,
+    "elapsed_s": 75.23,
+    "output": "OK"
+  },
+  "Phase 6: Biomass Regression": {
+    "success": true,
+    "elapsed_s": 20.97,
+    "output": "OK"
+  },
+  "Phase 7: Carbon Estimation": {
+    "success": true,
+    "elapsed_s": 3.55,
+    "output": "OK"
+  },
+  "Phase 8: Validation": {
+    "success": true,
+    "elapsed_s": 18.57,
+    "output": "OK"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "site": "GKVK Bengaluru",
+  "imagery": "ESRI World Imagery zoom-19",
+  "gsd_m": 0.3,
+  "epsg": 32643,
+  "area_ha": 182.41027199999996,
+  "total_trees": 10483,
+  "total_agb_Mg": 6139.003131510836,
+  "total_carbon_MgC": 3631.3911817578846,
+  "total_co2e_Mg": 13315.10099977891,
+  "carbon_density_mean_MgC_ha": 21.98591423034668,
+  "carbon_density_max_MgC_ha": 94.89128112792969,
+  "by_species": {
+    "palm": {
+      "count": 937,
+      "total_carbon_MgC": 45.01705720735246,
+      "ci_lower_MgC": 22.035791624815392,
+      "ci_upper_MgC": 82.18002141913287,
+      "cv_pct": 34.574019892548186
+    },
+    "mango": {
+      "count": 1642,
+      "total_carbon_MgC": 765.1540797404807,
+      "ci_lower_MgC": 346.0781699918369,
+      "ci_upper_MgC": 1476.1599692279108,
+      "cv_pct": 38.3886200974128
+    },
+    "other": {
+      "count": 7904,
+      "total_carbon_MgC": 3115.1764377660134,
+      "ci_lower_MgC": 1369.6033998279863,
+      "ci_upper_MgC": 6137.327920252828,
+      "cv_pct": 39.759761689140745
+    }
+  },
+  "species_counts": {
+    "other": 7904,
+    "mango": 1642,
+    "palm": 937
+  },
+  "species_agb_kg": {
+    "other": 4840683.6,
+    "mango": 1219268.4,
+    "palm": 79051.2
+  },
+  "accuracy": {
+    "crown_size_distribution": {
+      "n_crowns": 10483,
+      "area_m2": {
+        "mean": 93.3983649718592,
+        "std": 78.33449243837697,
+        "median": 73.89,
+        "p5": 6.569999999999999,
+        "p25": 36.0,
+        "p75": 130.04999999999998,
+        "p95": 248.75099999999995,
+        "skewness": 1.556967507520579
+      },
+      "diameter_m": {
+        "mean": 9.959287323659996,
+        "std": 4.441968899099125,
+        "p5": 2.8922627489407007,
+        "p95": 17.79661791069947
+      },
+      "circularity": {
+        "mean": 0.4158684553754847,
+        "std": 0.14943637992751127
+      }
+    },
+    "detection_density": {
+      "density_trees_ha": 57.46935097235451,
+      "reference_range": [
+        200.0,
+        800.0
+      ],
+      "in_reference_range": false,
+      "deviation_pct": 71.26532451382275,
+      "note": "under-detection: 71% below reference lower bound"
+    },
+    "species_plausibility": {
+      "palm": {
+        "count": 937,
+        "proportion": 0.08938281025571088,
+        "reference_range": [
+          0.05,
+          0.2
+        ],
+        "plausible": true
+      },
+      "mango": {
+        "count": 1642,
+        "proportion": 0.1566345511631561,
+        "reference_range": [
+          0.2,
+          0.6
+        ],
+        "plausible": false
+      },
+      "other": {
+        "count": 7904,
+        "proportion": 0.7539826384857404,
+        "reference_range": [
+          0.2,
+          0.75
+        ],
+        "plausible": false
+      }
+    },
+    "carbon_plausibility": {
+      "carbon_density_mean_MgC_ha": 21.98591423034668,
+      "reference_range_MgC_ha": [
+        20,
+        80
+      ],
+      "within_reference": true,
+      "ipcc_reference": "IPCC 2006 GL Table 4.7 Tropical dry / sub-tropical",
+      "local_reference": "Singh et al. (2010) Bengaluru urban forest"
+    }
+  },
+  "allometry_reference": "Jucker et al. (2017) Global Change Biology 23(4):1427-1438",
+  "ipcc_cf_reference": "IPCC (2006) GL vol.4 ch.4 Table 4.3",
+  "detection_algorithm": "Li et al. (2012) PE&RS 78(1):75-84 (local-maxima watershed)"
+}

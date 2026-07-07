@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "n_samples": 10483,
+    "random_state": 42
+  },
+  "spatial_block_cv": {
+    "n_blocks": 16,
+    "groups": {
+      "gabor_all": {
+        "r2_raw_spatial_cv": 0.22,
+        "r2_raw_random_cv": 0.2221,
+        "r2_resid_spatial_cv": -0.0017,
+        "r2_resid_random_cv": -0.0009,
+        "lsi_spatial_cv": 1.0,
+        "lsi_random_cv": 1.0
+      },
+      "vi_ensemble": {
+        "r2_raw_spatial_cv": 0.192,
+        "r2_raw_random_cv": 0.1992,
+        "r2_resid_spatial_cv": 0.2466,
+        "r2_resid_random_cv": 0.2461,
+        "lsi_spatial_cv": -0.2844,
+        "lsi_random_cv": -0.2354
+      },
+      "json_exg": {
+        "r2_raw_spatial_cv": -0.0008,
+        "r2_raw_random_cv": -0.0008,
+        "r2_resid_spatial_cv": 0.2428,
+        "r2_resid_random_cv": 0.2422,
+        "lsi_spatial_cv": -241.8,
+        "lsi_random_cv": -241.2
+      }
+    }
+  },
+  "nonlinear_baseline": {
+    "rf_allometric_r2_cv": 0.9973,
+    "ols_allometric_r2": 0.9976,
+    "groups": {
+      "gabor_all": {
+        "r2_raw": 0.2221,
+        "r2_resid_ols_baseline": -0.0009,
+        "r2_resid_rf_baseline": -0.0005,
+        "lsi_ols_baseline": 1.0,
+        "lsi_rf_baseline": 1.0
+      },
+      "vi_ensemble": {
+        "r2_raw": 0.1992,
+        "r2_resid_ols_baseline": 0.2461,
+        "r2_resid_rf_baseline": 0.2212,
+        "lsi_ols_baseline": -0.2353,
+        "lsi_rf_baseline": -0.1103
+      },
+      "json_exg": {
+        "r2_raw": -0.0008,
+        "r2_resid_ols_baseline": 0.2422,
+        "r2_resid_rf_baseline": 0.2182,
+        "lsi_ols_baseline": -241.2472,
+        "lsi_rf_baseline": -217.166
+      }
+    }
+  },
+  "mango_exclusion_check": {
+    "n_excluded_mango": 1642,
+    "n_remaining": 8841,
+    "allometric_r2_non_mango": 0.999,
+    "json_exg_r2_raw": 0.0212,
+    "json_exg_r2_resid": -0.0005,
+    "json_exg_lsi": 1.0,
+    "json_exg_rbis": 0.0,
+    "note": "Compare json_exg_rbis here to the full-sample RBIS=0.243 reported in Table III. If this remains substantially > 0, the 'genuine biological signal' claim is not solely an artifact of the mango labeling rule."
+  }
+}

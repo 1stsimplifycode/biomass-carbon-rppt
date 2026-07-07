@@ -1,0 +1,94 @@
+site:
+  name: "GKVK Bengaluru"
+  full_name: "Gandhi Krishi Vigyana Kendra, UAS Bengaluru"
+  location: "Hebbal, Bengaluru, Karnataka, India"
+
+  # GKVK main campus bounding box (WGS84)
+  bbox:
+    west:  77.5630
+    south: 13.0540
+    east:  77.6020
+    north: 13.0870
+
+  # Demo area (1.2 km x 1.1 km around the main arboretum / mango blocks)
+  bbox_demo:
+    west:  77.5755
+    south: 13.0620
+    east:  77.5875
+    north: 13.0730
+
+  center_lat:  13.0694
+  center_lon:  77.5804
+  epsg: 32643           # UTM Zone 43N -- appropriate for Bengaluru
+  crs: "EPSG:32643"
+  pixel_size_m: 0.3     # Native GSD at zoom-19 (~0.298 m/px at 13 deg N)
+
+  # Dominant species at GKVK (ground-truth knowledge from campus surveys)
+  species_of_interest:
+    - mango             # Mangifera indica -- large blocks across campus
+    - coconut_palm      # Cocos nucifera -- palm rows
+    - jackfruit         # Artocarpus heterophyllus
+    - neem              # Azadirachta indica
+    - other
+
+imagery:
+  primary_source: "esri_world_imagery"   # Sub-meter, no auth needed
+  fallback_source: "sentinel2"           # 10m, free Copernicus
+  zoom_level: 19        # ~0.30 m/pixel at equator
+  tile_server: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+  sentinel2_collection: "SENTINEL-2"
+  sentinel2_max_cloud_pct: 10
+  sentinel2_date_range:
+    start: "2024-01-01"
+    end:   "2024-04-30"    # Dry season -- clearer canopy
+
+pipeline:
+  tile_size: 512
+  stride: 256
+  min_crown_area_m2: 2.0
+  max_crown_area_m2: 2000.0
+  min_circularity: 0.10
+  min_solidity: 0.30
+
+vegetation_mask:
+  method: "exg"              # ExG index (excess green) for RGB tiles
+  exg_threshold: 0.04
+  ndvi_threshold: 0.25       # Used if NIR band available
+
+crown_detection:
+  model: "watershed_li2012"  # Li et al. (2012) scale-space watershed
+  conf_threshold: 0.30
+  iou_threshold: 0.45
+  min_detection_score: 0.30
+  min_dist_m: 3.5            # minimum inter-crown spacing for local maxima (m)
+  nms_dedup_m: 2.0           # centroid NMS distance for cross-tile dedup; ~6 px at 0.3m
+
+biomass:
+  # AGB_kg = exp(a + b * ln(CA_m2))
+  # Calibrated for South Asian managed tropical trees.
+  # Primary reference: Jucker et al. (2017) Glob. Change Biol. 23:1427-1438 (adapted).
+  # Additional references: Pandey & Chaudhry (2008) Indian For. 134(1):57-64;
+  #   Singh et al. (2010) Urban For. Urban Green. 9:289-294.
+  allometry: "jucker2017_adapted_managed"
+  species_mapping:
+    palm:         { a: 2.79, b: 0.74, cf: 0.45, bgb: 0.20 }
+    mango:        { a: 2.83, b: 0.81, cf: 0.47, bgb: 0.26 }
+    jackfruit:    { a: 2.85, b: 0.82, cf: 0.47, bgb: 0.25 }
+    neem:         { a: 2.72, b: 0.79, cf: 0.47, bgb: 0.25 }
+    other:        { a: 2.78, b: 0.80, cf: 0.47, bgb: 0.26 }
+
+carbon:
+  ipcc_cf: 0.47
+  bgb_ratio: 0.26
+  mc_samples: 10000
+  ci_level: 0.95
+  reference_range_MgC_ha: [20, 80]   # IPCC Tier-1: tropical dry forest, peninsular India
+
+output:
+  root: "outputs/gkvk"
+  imagery_dir: "outputs/gkvk/imagery"
+  masks_dir:   "outputs/gkvk/masks"
+  crowns_dir:  "outputs/gkvk/crowns"
+  maps_dir:    "outputs/gkvk/maps"
+  reports_dir: "outputs/gkvk/reports"
+  figures_dir: "outputs/gkvk/figures"

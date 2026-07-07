@@ -1,0 +1,54 @@
+classes:
+  - palm
+  - mango
+  - other
+
+models:
+  resnet50:
+    pretrained: true
+    dropout: 0.3
+    freeze_epochs: 5          # Freeze backbone for first N epochs
+    lr: 0.0001
+    batch_size: 32
+
+  efficientnet:
+    variant: "efficientnet_b3"
+    pretrained: true
+    dropout: 0.3
+    lr: 0.0001
+    batch_size: 32
+
+  vit:
+    variant: "deit_small"
+    pretrained: true
+    dropout: 0.1
+    img_size: 224
+    lr: 0.00005
+    batch_size: 16
+
+training:
+  epochs: 50
+  label_smoothing: 0.1
+  weight_decay: 0.0001
+  scheduler: "cosine"
+  gradient_clip: 1.0
+  early_stopping_patience: 10
+
+data:
+  root_dir: "data/processed/classification"
+  patch_size: 128
+  val_split: 0.2
+  augmentation:
+    horizontal_flip: true
+    vertical_flip: true
+    random_crop: true
+    color_jitter: true
+    mixup_alpha: 0.2
+
+evaluation:
+  metrics: ["accuracy", "f1_macro", "f1_weighted", "confusion_matrix"]
+  primary_metric: "f1_macro"
+
+imbalance_handling:
+  method: "class_weights"     # or "oversample" or "none"
+  compute_weights: true

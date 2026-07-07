@@ -1,0 +1,52 @@
+{
+  "n_trees": 4663,
+  "source": "synthetic",
+  "allometric_tautology": {
+    "r2_log_area_vs_log_jucker_agb": 0.9805,
+    "r2_log_area_vs_log_chave_agb": 0.5834,
+    "delta": 0.397,
+    "interpretation": "Crown area explains R\u00b2=0.9805 of Jucker AGB variance vs R\u00b2=0.5834 of Chave AGB variance. Difference = 0.3970 (= degree of allometric tautology reduction from field labels)."
+  },
+  "correlations": {
+    "r_log_area_log_jucker": 0.9902,
+    "r_log_area_log_chave": 0.7638,
+    "r_log_jucker_log_chave": 0.7371
+  },
+  "bias_jucker_vs_chave": {
+    "mean_bias_pct": -91.9,
+    "rmse_kg": 52.0,
+    "direction": "under-estimate"
+  },
+  "per_species": {
+    "timber": {
+      "n": 700,
+      "mean_dbh_cm": 14.8,
+      "mean_crown_area_m2": 10.22,
+      "mean_agb_chave_kg": 83.5,
+      "mean_agb_jucker_kg": 1.6,
+      "r2_area_vs_jucker_agb": 0.971,
+      "r2_area_vs_chave_agb": 0.8194,
+      "jucker_chave_ratio": 0.019
+    },
+    "cacao": {
+      "n": 1865,
+      "mean_dbh_cm": 10.5,
+      "mean_crown_area_m2": 5.72,
+      "mean_agb_chave_kg": 14.4,
+      "mean_agb_jucker_kg": 0.9,
+      "r2_area_vs_jucker_agb": 0.9804,
+      "r2_area_vs_chave_agb": 0.7953,
+      "jucker_chave_ratio": 0.063
+    },
+    "musacea": {
+      "n": 2098,
+      "mean_dbh_cm": 24.7,
+      "mean_crown_area_m2": 20.32,
+      "mean_agb_chave_kg": 32.7,
+      "mean_agb_jucker_kg": 3.1,
+      "r2_area_vs_jucker_agb": 0.9955,
+      "r2_area_vs_chave_agb": 0.7078,
+      "jucker_chave_ratio": 0.095
+    }
+  }
+}

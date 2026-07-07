@@ -1,0 +1,39 @@
+model:
+  name: "unet"              # or "deeplabv3plus"
+  encoder: "resnet34"       # timm/torchvision encoder backbone
+  pretrained: true
+  n_channels: 3
+  n_classes: 1
+
+training:
+  epochs: 100
+  batch_size: 8
+  lr: 0.0001
+  weight_decay: 0.0001
+  scheduler: "cosine"
+  loss: "bce_dice"          # or "focal"
+  bce_weight: 0.5
+  early_stopping_patience: 15
+  gradient_clip: 1.0
+
+augmentation:
+  target_size: 512
+  horizontal_flip: true
+  vertical_flip: true
+  random_rotate90: true
+  color_jitter: true
+  gaussian_noise: true
+
+data:
+  image_dir: "data/processed/imagery"
+  mask_dir: "data/processed/vegetation_masks"
+  val_split: 0.15
+  test_split: 0.15
+
+evaluation:
+  threshold: 0.5
+  metrics: ["iou", "dice", "precision", "recall", "f1"]
+
+output:
+  save_best: true
+  save_path: "outputs/models/{model}_best.pth"

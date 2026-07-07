@@ -1,0 +1,134 @@
+[
+  {
+    "strategy": "Early Fusion (all modalities)",
+    "model": "XGBoost",
+    "r2_mean": 0.9991468191146851,
+    "r2_std": 3.836858013528399e-05,
+    "n_features": 28,
+    "elapsed_s": 7.8
+  },
+  {
+    "strategy": "Early Fusion (all modalities)",
+    "model": "LightGBM",
+    "r2_mean": 0.999130063801603,
+    "r2_std": 1.2282440711543069e-05,
+    "n_features": 28,
+    "elapsed_s": 4.5
+  },
+  {
+    "strategy": "Early Fusion (all modalities)",
+    "model": "Random Forest",
+    "r2_mean": 0.9987787989558143,
+    "r2_std": 7.691306516738577e-05,
+    "n_features": 28,
+    "elapsed_s": 35.8
+  },
+  {
+    "strategy": "Mid-Level Fusion (leaf-node meta-learner)",
+    "model": "Random Forest",
+    "r2_mean": 0.9985657158683067,
+    "r2_std": 0.00010437074997830504,
+    "n_features": 28,
+    "elapsed_s": 219.9
+  },
+  {
+    "strategy": "Geometry + Vegetation Index",
+    "model": "Random Forest",
+    "r2_mean": 0.9982777640752399,
+    "r2_std": 0.00010871721867456067,
+    "n_features": 10,
+    "elapsed_s": 28.7
+  },
+  {
+    "strategy": "All modalities (no topographic)",
+    "model": "Random Forest",
+    "r2_mean": 0.9982773072963802,
+    "r2_std": 0.00010967312871202993,
+    "n_features": 20,
+    "elapsed_s": 19.8
+  },
+  {
+    "strategy": "Baseline (geometry only)",
+    "model": "Random Forest",
+    "r2_mean": 0.9982770888310301,
+    "r2_std": 0.00011042730635481439,
+    "n_features": 6,
+    "elapsed_s": 18.5
+  },
+  {
+    "strategy": "Baseline (geometry only)",
+    "model": "LightGBM",
+    "r2_mean": 0.9982344487173933,
+    "r2_std": 9.78259073063687e-05,
+    "n_features": 6,
+    "elapsed_s": 3.1
+  },
+  {
+    "strategy": "Geometry + Vegetation Index",
+    "model": "LightGBM",
+    "r2_mean": 0.9982344487173933,
+    "r2_std": 9.78259073063687e-05,
+    "n_features": 10,
+    "elapsed_s": 3.6
+  },
+  {
+    "strategy": "All modalities (no topographic)",
+    "model": "LightGBM",
+    "r2_mean": 0.9982344487173933,
+    "r2_std": 9.78259073063687e-05,
+    "n_features": 20,
+    "elapsed_s": 3.2
+  },
+  {
+    "strategy": "Baseline (geometry only)",
+    "model": "XGBoost",
+    "r2_mean": 0.9982250928878784,
+    "r2_std": 0.00011020688543794677,
+    "n_features": 6,
+    "elapsed_s": 4.2
+  },
+  {
+    "strategy": "Geometry + Vegetation Index",
+    "model": "XGBoost",
+    "r2_mean": 0.9982250928878784,
+    "r2_std": 0.00011020688543794677,
+    "n_features": 10,
+    "elapsed_s": 13.7
+  },
+  {
+    "strategy": "All modalities (no topographic)",
+    "model": "XGBoost",
+    "r2_mean": 0.9982250928878784,
+    "r2_std": 0.00011020688543794677,
+    "n_features": 20,
+    "elapsed_s": 4.9
+  },
+  {
+    "strategy": "Cross-Attention Fusion",
+    "model": "PyTorch CrossAttention",
+    "r2_mean": 0.9904,
+    "r2_std": 0.0033,
+    "n_features": 58,
+    "d_model": 32,
+    "n_epochs": 25,
+    "note": "n=3000 subset, 5-fold CV, CPU, 200s"
+  },
+  {
+    "strategy": "Transformer Fusion (CLS token)",
+    "model": "PyTorch Transformer",
+    "r2_mean": 0.988,
+    "r2_std": 0.001,
+    "n_features": 58,
+    "d_model": 32,
+    "n_epochs": 25,
+    "note": "n=3000 subset, 5-fold CV, CPU, 200s"
+  },
+  {
+    "strategy": "Late Fusion (per-modality RF ensemble)",
+    "model": "Random Forest",
+    "r2_mean": 0.3731218909364406,
+    "r2_std": 0.0015272670300481932,
+    "n_features": 28,
+    "elapsed_s": 175.4
+  }
+]

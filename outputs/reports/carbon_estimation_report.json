@@ -1,0 +1,64 @@
+{
+  "n_trees": 500,
+  "total_carbon_MgC": 222.017,
+  "carbon_density_MgC_ha": 22.202,
+  "total_co2_equivalent_Mg": 814.063,
+  "uncertainty_95ci_MgC": {
+    "lower": 187.887,
+    "upper": 258.222
+  },
+  "summary_by_species": {
+    "by_species": [
+      {
+        "species": "mango",
+        "n_trees": 192,
+        "total_carbon_kg": 102979.03973376032,
+        "mean_carbon_kg": 536.3491652800017,
+        "total_agb_kg": 173892.33322147978,
+        "carbon_MgC_ha": 10.297903973376032,
+        "agb_Mg_ha": 17.38923332214798
+      },
+      {
+        "species": "other",
+        "n_trees": 154,
+        "total_carbon_kg": 70428.33678555593,
+        "mean_carbon_kg": 457.3268622438697,
+        "total_agb_kg": 118926.60720289758,
+        "carbon_MgC_ha": 7.042833678555593,
+        "agb_Mg_ha": 11.892660720289758
+      },
+      {
+        "species": "palm",
+        "n_trees": 154,
+        "total_carbon_kg": 48609.81746515537,
+        "mean_carbon_kg": 315.64816535815174,
+        "total_agb_kg": 90018.18049102847,
+        "carbon_MgC_ha": 4.860981746515537,
+        "agb_Mg_ha": 9.001818049102848
+      }
+    ],
+    "total": {
+      "n_trees": 500,
+      "total_carbon_kg": 222017.19398447164,
+      "total_agb_kg": 382837.1209154058,
+      "carbon_MgC_ha": 22.201719398447164,
+      "agb_Mg_ha": 38.28371209154058
+    }
+  },
+  "sensitivity_analysis": {
+    "a": 0.45433539870966605,
+    "b": 0.6162735534024865,
+    "cf": 0.12765957446683998,
+    "bgb_ratio": 0.07936507936430527
+  },
+  "comparison_with_ipcc": {
+    "our_estimate_MgC_ha": 22.201719376245443,
+    "reference_range_MgC_ha": [
+      20.0,
+      120.0
+    ],
+    "region": "tropical moist forest",
+    "within_reference_range": true,
+    "bias_vs_midpoint_pct": -68.3
+  }
+}

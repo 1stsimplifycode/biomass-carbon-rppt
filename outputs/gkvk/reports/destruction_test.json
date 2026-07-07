@@ -1,0 +1,38 @@
+{
+  "full_58": {
+    "r2": 0.9943525059078894,
+    "rmse_kg": NaN
+  },
+  "no_area": {
+    "r2": 0.9943355684469988,
+    "rmse_kg": NaN
+  },
+  "no_diam": {
+    "r2": 0.9943357658503913,
+    "rmse_kg": NaN
+  },
+  "no_area_diam": {
+    "r2": 0.9860231311388665,
+    "rmse_kg": NaN
+  },
+  "no_geom": {
+    "r2": 0.7683917395350578,
+    "rmse_kg": NaN
+  },
+  "gabor_only": {
+    "r2": 0.7152465301598117,
+    "rmse_kg": NaN
+  },
+  "rgb_only": {
+    "r2": 0.2974879597087602,
+    "rmse_kg": NaN
+  },
+  "vi_only": {
+    "r2": 0.36020784988228993,
+    "rmse_kg": NaN
+  },
+  "spectral_only": {
+    "r2": 0.7711685162788071,
+    "rmse_kg": NaN
+  }
+}

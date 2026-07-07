@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "data_source": "ReforesTree (Reiersen et al. 2022), Zenodo 6813783, real data, tabular files only (~22MB) via remotezip partial access",
+    "n_total_dataset": 4663,
+    "n_valid_after_filtering": 2621,
+    "filter_criteria": "bbox_area>0, AGB>0, diameter>0 (diameter>0 selects real individually-measured trees; verified that diameter==0 rows have only 19 unique AGB values across 2,042 rows, i.e. group-mean imputed, vs. 884 unique AGB values across 2,621 diameter>0 rows)",
+    "note": "AGB column is the original ReforesTree authors' field-measured (DBH+height+species-group based) AGB, NOT constructed from the UAV bounding box tested here. No Jucker/Chave coefficients were invented or reused in this script."
+  },
+  "main_test": {
+    "n": 2621,
+    "r2_log_bbox_area_vs_log_AGB": 0.0024,
+    "r2_ci95": [
+      0.0001,
+      0.008
+    ],
+    "comparison_to_gkvk": {
+      "gkvk_r2_log_area_vs_log_jucker_agb": 0.9964,
+      "reforestree_r2_log_bbox_area_vs_log_field_agb": 0.0024,
+      "note": "GKVK's AGB is constructed directly from crown area (Jucker equation) -> near-total tautology. ReforesTree's AGB is NOT constructed from the UAV bounding box -> this tests whether imagery-derived crown geometry explains independently-labeled AGB, the same design logic as the NEON check (Section V-H) but with real UAV-detected (not field-measured) crown geometry."
+    }
+  },
+  "per_group": {
+    "banana": {
+      "n": 1480,
+      "r2": 0.0143
+    },
+    "cacao": {
+      "n": 236,
+      "r2": 0.0179
+    },
+    "fruit": {
+      "n": 638,
+      "r2": 0.007
+    },
+    "other": {
+      "n": 154,
+      "r2": 0.0058
+    },
+    "timber": {
+      "n": 110,
+      "r2": 0.0037
+    }
+  },
+  "scope_note": "This validates the allometric-tautology premise using real UAV-detected crown geometry, extending the NEON field-only check (Section V-H). It does NOT replicate the Gabor-texture RPPT protocol itself, since re-deriving Gabor texture features would require downloading and processing the full orthomosaic TIFFs (~850MB+ per site, not attempted given remaining disk constraints)."
+}

@@ -1,0 +1,95 @@
+{
+  "srtm_source": "N13E077.SRTMGL1.hgt (ESA STEP, 1-arcsec, ~30m native)",
+  "src_crs": "EPSG:4326",
+  "dst_crs": "EPSG:32643",
+  "native_gsd_m": 30.0,
+  "output_gsd_m": 0.3,
+  "output_shape": [
+    4488,
+    4516
+  ],
+  "features": [
+    "elevation_m",
+    "slope_deg",
+    "aspect_deg",
+    "profile_curvature",
+    "plan_curvature",
+    "roughness_m",
+    "twi",
+    "hillshade"
+  ],
+  "feature_stats": [
+    {
+      "name": "elevation_m",
+      "min": 628.0090942382812,
+      "max": 652.9955444335938,
+      "mean": 641.1321411132812,
+      "std": 4.83657169342041,
+      "n_valid": 20267808,
+      "n_nan": 0
+    },
+    {
+      "name": "slope_deg",
+      "min": 0.0,
+      "max": 10.4376859664917,
+      "mean": 2.7615861892700195,
+      "std": 1.518067479133606,
+      "n_valid": 20267808,
+      "n_nan": 0
+    },
+    {
+      "name": "aspect_deg",
+      "min": 0.0,
+      "max": 359.9615783691406,
+      "mean": 177.15272521972656,
+      "std": 107.66084289550781,
+      "n_valid": 20267808,
+      "n_nan": 0
+    },
+    {
+      "name": "profile_curvature",
+      "min": -564.76953125,
+      "max": 573.881591796875,
+      "mean": -0.0005154912360012531,
+      "std": 1.7438663244247437,
+      "n_valid": 20267808,
+      "n_nan": 0
+    },
+    {
+      "name": "plan_curvature",
+      "min": -1196.81298828125,
+      "max": 1067.648681640625,
+      "mean": -0.0008561434224247932,
+      "std": 1.4186302423477173,
+      "n_valid": 20267808,
+      "n_nan": 0
+    },
+    {
+      "name": "roughness_m",
+      "min": 0.0,
+      "max": 0.04512351378798485,
+      "mean": 0.011831069365143776,
+      "std": 0.0065100244246423244,
+      "n_valid": 20267808,
+      "n_nan": 0
+    },
+    {
+      "name": "twi",
+      "min": -0.7162902355194092,
+      "max": 11.407565116882324,
+      "mean": 1.1834830045700073,
+      "std": 2.25551438331604,
+      "n_valid": 20267808,
+      "n_nan": 0
+    },
+    {
+      "name": "hillshade",
+      "min": 0.5679861903190613,
+      "max": 0.8109212517738342,
+      "mean": 0.7065854072570801,
+      "std": 0.02719118818640709,
+      "n_valid": 20267808,
+      "n_nan": 0
+    }
+  ]
+}

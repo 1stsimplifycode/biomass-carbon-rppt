@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "site": "Carlos Vera Guevara RGB (ReforesTree, Ecuador)",
+    "tile": "outputs/reforestree_real/tiles/Carlos Vera Guevara RGB/Carlos Vera Guevara RGB_1_0_3800_4000_7800.png",
+    "tile_index": 1,
+    "gsd_m_per_px": 0.01192,
+    "gsd_source": "Carlos Vera Guevara RGB.tfw (real TIFF world file, downloaded from Zenodo 6813783), NOT estimated from degree-span metadata (checked and found unreliable for this file)",
+    "note": "Real imagery, real field-measured crowns only (diameter>0 filter). No simulated or imputed data.",
+    "n_candidate": 101,
+    "n_dropped_too_small_for_kernel": 1,
+    "n_final": 100
+  },
+  "allometric_baseline": {
+    "r2_bbox_area_vs_AGB": 0.0098,
+    "residual_std": 0.8251,
+    "note": "Same-measurement baseline (bbox area used both as feature and to define the residual target) \u2014 matches GKVK's own protocol (Section IV-A), NOT the independent-label test in Table IV."
+  },
+  "gabor_rppt": {
+    "same_pixel_kernels_3_8_21px": {
+      "n_features": 12,
+      "n": 100,
+      "cv_folds": 5,
+      "r2_raw": -0.1102,
+      "r2_resid": -0.1394,
+      "lsi": 1.0,
+      "per_feature": {
+        "same_Gabor_0_3": {
+          "pds": 10.1679,
+          "rbis": 0.0076
+        },
+        "same_Gabor_45_3": {
+          "pds": 6.4604,
+          "rbis": 0.0129
+        },
+        "same_Gabor_90_3": {
+          "pds": 33.6245,
+          "rbis": 0.0145
+        },
+        "same_Gabor_135_3": {
+          "pds": 44.4768,
+          "rbis": 0.0009
+        },
+        "same_Gabor_0_8": {
+          "pds": 3.0668,
+          "rbis": 0.0377
+        },
+        "same_Gabor_45_8": {
+          "pds": 8.1835,
+          "rbis": 0.015
+        },
+        "same_Gabor_90_8": {
+          "pds": 774.3022,
+          "rbis": 0.0021
+        },
+        "same_Gabor_135_8": {
+          "pds": 2.6447,
+          "rbis": 0.0831
+        },
+        "same_Gabor_0_21": {
+          "pds": 17.2964,
+          "rbis": 0.0027
+        },
+        "same_Gabor_45_21": {
+          "pds": null,
+          "rbis": 0.0027
+        },
+        "same_Gabor_90_21": {
+          "pds": 170.2432,
+          "rbis": 0.0001
+        },
+        "same_Gabor_135_21": {
+          "pds": 31.2953,
+          "rbis": 0.0018
+        }
+      }
+    },
+    "crown_relative_matched_kernels_18_49_128px": {
+      "n_features": 12,
+      "n": 100,
+      "cv_folds": 5,
+      "r2_raw": -0.329,
+      "r2_resid": -0.3388,
+      "lsi": 1.0,
+      "per_feature": {
+        "phys_Gabor_0_18": {
+          "pds": 13.0539,
+          "rbis": 0.0047
+        },
+        "phys_Gabor_45_18": {
+          "pds": 58.6171,
+          "rbis": 0.0003
+        },
+        "phys_Gabor_90_18": {
+          "pds": 287.7071,
+          "rbis": 0.0003
+        },
+        "phys_Gabor_135_18": {
+          "pds": 16.0697,
+          "rbis": 0.0076
+        },
+        "phys_Gabor_0_49": {
+          "pds": 13.7314,
+          "rbis": 0.0062
+        },
+        "phys_Gabor_45_49": {
+          "pds": 87.0485,
+          "rbis": 0.01
+        },
+        "phys_Gabor_90_49": {
+          "pds": 24.5908,
+          "rbis": 0.003
+        },
+        "phys_Gabor_135_49": {
+          "pds": 25.4383,
+          "rbis": 0.0023
+        },
+        "phys_Gabor_0_128": {
+          "pds": 63.5786,
+          "rbis": 0.0135
+        },
+        "phys_Gabor_45_128": {
+          "pds": 26.6408,
+          "rbis": 0.0035
+        },
+        "phys_Gabor_90_128": {
+          "pds": 115.7981,
+          "rbis": 0.0093
+        },
+        "phys_Gabor_135_128": {
+          "pds": null,
+          "rbis": 0.0016
+        }
+      }
+    }
+  },
+  "additional_analyses": {
+    "crown_density_per_ha": 439.87,
+    "tile_area_ha": 0.227,
+    "gkvk_crown_density_per_ha": 57.5,
+    "boundary_to_area_ratio_mean": 1.6803,
+    "note_detection_completeness": "Not computed: no independent botanical survey density reference is available for this ReforesTree site (unlike GKVK's 200-400 trees/ha reference range, Section II), so a completeness percentage cannot be honestly estimated here. Reporting raw crown density instead.",
+    "n_overlapping_bbox_pairs": 46,
+    "n_total_bbox_pairs": 5050,
+    "mean_iou_among_overlapping_pairs": 0.3354,
+    "frac_pairs_overlapping": 0.0091
+  }
+}
