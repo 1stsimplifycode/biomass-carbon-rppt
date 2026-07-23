@@ -28,10 +28,28 @@ from src.evaluation.leakage_metrics import fit_allometric_baseline
 OUT = Path("outputs/paper_figures")
 OUT.mkdir(parents=True, exist_ok=True)
 
+SUBMISSION_OUT = Path("outputs/submission/iforest/figures")
+SUBMISSION_OUT.mkdir(parents=True, exist_ok=True)
+
+
+def savefig_submission(fig, png_path):
+    """Save the manuscript-repo PNG (existing behaviour) plus a vector PDF in
+    outputs/submission/iforest/figures/ for the actual iForest submission,
+    which prefers EPS/PDF for diagrams over PNG (Authors Guidelines,
+    https://iforest.sisef.org/users/?id=authors)."""
+    fig.savefig(png_path)
+    fig.savefig(SUBMISSION_OUT / (Path(png_path).stem + ".pdf"))
+
 plt.rcParams.update({
+    # iForest figure spec (Authors Guidelines, https://iforest.sisef.org/users/?id=authors):
+    # sans-serif labels, no gridlines, >=300 dpi, closely cropped, >=18 cm width (all
+    # figsize widths below are >=8 in = 20.3 cm).
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
     "font.size": 10,
     "axes.spines.top": False,
     "axes.spines.right": False,
+    "axes.grid": False,
     "figure.dpi": 150,
     "savefig.dpi": 300,
     "savefig.bbox": "tight",
@@ -128,7 +146,7 @@ def fig1_workflow():
     ax.set_ylim(0, 0.9)
     ax.set_title("Figure 1. RPPT workflow (schematic — illustrates the real protocol\n"
                   "defined in Section IV-A/B; not a data plot)", fontsize=10)
-    fig.savefig(OUT / "fig1_rppt_workflow.png")
+    savefig_submission(fig, OUT / "fig1_rppt_workflow.png")
     plt.close(fig)
 
 
@@ -168,7 +186,7 @@ def fig2_taxonomy():
             ha="center", va="center", fontsize=8.2, style="italic")
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
-    fig.savefig(OUT / "fig2_leakage_taxonomy.png")
+    savefig_submission(fig, OUT / "fig2_leakage_taxonomy.png")
     plt.close(fig)
 
 
@@ -210,7 +228,7 @@ def fig3_scatter():
     fig.suptitle("Figure 3. Real out-of-fold predictions: raw AGB collapses to noise on\n"
                   "residuals for Gabor but not for VI ensemble (n=10,483, 5-fold CV)", y=1.01)
     fig.tight_layout()
-    fig.savefig(OUT / "fig3_raw_vs_residual_scatter.png")
+    savefig_submission(fig, OUT / "fig3_raw_vs_residual_scatter.png")
     plt.close(fig)
 
 
@@ -251,7 +269,7 @@ def fig4_lsi_comparison():
                   "(real data, n=10,483; note VI-ensemble sign flip between linear and tree models)")
     ax.legend(ncol=5, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.18))
     fig.tight_layout()
-    fig.savefig(OUT / "fig4_lsi_comparison.png")
+    savefig_submission(fig, OUT / "fig4_lsi_comparison.png")
     plt.close(fig)
 
 
@@ -285,7 +303,7 @@ def fig5_cross_site():
                   "tested measurement (GKVK vs. NEON/ReforesTree), and further depends on\n"
                   "measurement quality (NEON field calipers vs. ReforesTree UAV detection)")
     fig.tight_layout()
-    fig.savefig(OUT / "fig5_cross_site_validation.png")
+    savefig_submission(fig, OUT / "fig5_cross_site_validation.png")
     plt.close(fig)
 
 
@@ -318,7 +336,7 @@ def fig6_baseline_decomposition():
 
     fig.suptitle("Figure 6. Allometric baseline decomposition (real data)", y=1.03)
     fig.tight_layout()
-    fig.savefig(OUT / "fig6_allometric_baseline_decomposition.png")
+    savefig_submission(fig, OUT / "fig6_allometric_baseline_decomposition.png")
     plt.close(fig)
 
 
@@ -372,7 +390,7 @@ def fig7_proxy_map():
                  "json_exg_mean's apparent outlier position reverses under mango exclusion)")
     ax.legend(fontsize=7, loc="upper right")
     fig.tight_layout()
-    fig.savefig(OUT / "fig7_feature_space_proxy_map.png")
+    savefig_submission(fig, OUT / "fig7_feature_space_proxy_map.png")
     plt.close(fig)
 
 
@@ -448,7 +466,87 @@ def fig8_gabor_generalization():
 
     fig.suptitle("Figure 8. Real Gabor-proxy generalization test at two independent ReforesTree sites", y=1.03)
     fig.tight_layout()
-    fig.savefig(OUT / "fig8_gabor_generalization.png")
+    savefig_submission(fig, OUT / "fig8_gabor_generalization.png")
+    plt.close(fig)
+
+
+# ── Figure 9: VI-ensemble LSI under three annotation-leakage corrections (REAL) ──
+def load_full_sweep():
+    with open("outputs/gkvk/reports/annotation_leakage_full_sweep.json") as f:
+        return json.load(f)
+
+
+def load_baseline_spec():
+    with open("outputs/gkvk/reports/baseline_specification_check.json") as f:
+        return json.load(f)
+
+
+def load_real_jucker():
+    with open("outputs/gkvk/reports/real_jucker_sensitivity_check.json") as f:
+        return json.load(f)
+
+
+def fig9_vi_ensemble_corrections():
+    sweep = load_full_sweep()
+    bspec = load_baseline_spec()
+    rjuck = load_real_jucker()
+
+    models = ["ridge", "elasticnet", "rf", "xgboost", "lightgbm"]
+    labels = {"ridge": "Ridge", "elasticnet": "Elastic Net", "rf": "Random Forest",
+              "xgboost": "XGBoost", "lightgbm": "LightGBM"}
+    colors = {"ridge": "#2c3e50", "elasticnet": "#5b7fa6", "rf": "#0e6b1f",
+              "xgboost": "#8a6d08", "lightgbm": "#8a0e0e"}
+
+    def bar_panel(ax, values, cis, title):
+        x = np.arange(len(models))
+        vals = [values.get(m, np.nan) for m in models]
+        lo = [values.get(m, 0) - cis.get(m, [values.get(m, 0)] * 2)[0] if m in values else 0 for m in models]
+        hi = [cis.get(m, [values.get(m, 0)] * 2)[1] - values.get(m, 0) if m in values else 0 for m in models]
+        bar_colors = [colors[m] for m in models]
+        ax.bar(x, vals, color=bar_colors, width=0.6,
+               yerr=[np.abs(lo), np.abs(hi)], capsize=3, error_kw={"linewidth": 0.8})
+        ax.axhline(0, color="black", lw=0.8)
+        ax.axhline(1, color="gray", lw=0.6, ls=":")
+        ax.set_xticks(x)
+        ax.set_xticklabels([labels[m] for m in models], rotation=20, ha="right", fontsize=8)
+        ax.set_ylim(-1.2, 1.15)
+        ax.set_title(title, fontsize=9)
+
+    fig, axes = plt.subplots(2, 2, figsize=(9.5, 8.5))
+
+    # (a) full sample, area+diameter baseline
+    vals_a = {m: sweep["group_level"]["full_sample"][m]["lsi"] for m in models if m in sweep["group_level"]["full_sample"]}
+    cis_a = {m: sweep["group_level"]["full_sample"][m]["lsi_ci95"] for m in vals_a}
+    bar_panel(axes[0, 0], vals_a, cis_a, "(a) Full sample, area+diameter baseline")
+
+    # (b) non-mango subgroup, same baseline
+    vals_b = {m: sweep["group_level"]["non_mango_subgroup"][m]["lsi"] for m in models if m in sweep["group_level"]["non_mango_subgroup"]}
+    cis_b = {m: sweep["group_level"]["non_mango_subgroup"][m]["lsi_ci95"] for m in vals_b}
+    bar_panel(axes[0, 1], vals_b, cis_b, "(b) Non-mango subgroup, area+diameter baseline")
+
+    # (c) full sample, per-species-fit baseline
+    vals_c, cis_c = {}, {}
+    for m in models:
+        entry = bspec["groups"]["vi_ensemble_15"].get(m, {}).get("per_species_fit")
+        if entry is not None:
+            vals_c[m] = entry["lsi"]
+            cis_c[m] = entry["lsi_ci95"]
+    bar_panel(axes[1, 0], vals_c, cis_c, "(c) Full sample, per-species-fitted baseline")
+
+    # (d) full sample, real Jucker (2017) label (Ridge + RF only — see Methods)
+    vals_d, cis_d = {}, {}
+    for m in ["ridge", "rf"]:
+        entry = rjuck["real_jucker"]["vi_ensemble_15"].get(m, {}).get("full_sample")
+        if entry is not None:
+            vals_d[m] = entry["lsi"]
+            cis_d[m] = [entry["lsi"], entry["lsi"]]  # no bootstrap CI computed for this sensitivity check
+    bar_panel(axes[1, 1], vals_d, cis_d, "(d) Full sample, real Jucker et al. (2017) label\n(Ridge + Random Forest only; see Methods)")
+    axes[1, 1].set_xlim(-0.7, 4.7)
+
+    fig.suptitle("Figure 9. Vegetation-index ensemble LSI under three independent corrections\n"
+                  "for the mango-labeling annotation-leakage channel (real data, n=10,483)", y=1.0)
+    fig.tight_layout()
+    savefig_submission(fig, OUT / "fig9_vi_ensemble_corrections.png")
     plt.close(fig)
 
 
@@ -469,4 +567,6 @@ if __name__ == "__main__":
     print("fig7 done")
     fig8_gabor_generalization()
     print("fig8 done")
+    fig9_vi_ensemble_corrections()
+    print("fig9 done")
     print(f"\nAll figures saved to {OUT}/")

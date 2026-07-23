@@ -14,9 +14,12 @@ All metrics are computable from existing data; no additional field data required
 """
 from __future__ import annotations
 
+import logging
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 try:
     from sklearn.ensemble import RandomForestRegressor
@@ -250,7 +253,7 @@ def feature_group_diagnostic(
         lsi = leakage_sensitivity_index(r2_raw, r2_resid)
     else:
         r2_raw = r2_resid = lsi = float("nan")
-        logger.warning("Skipped CV (sklearn unavailable or n too small)")  # noqa: F821
+        logger.warning("Skipped CV (sklearn unavailable or n too small)")
 
     return {
         "n_features": p,

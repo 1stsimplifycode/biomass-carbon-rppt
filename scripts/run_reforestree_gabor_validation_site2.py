@@ -176,6 +176,20 @@ def main():
             r2_resid = r2_score_np(resid, pred_resid)
             lsi = leakage_sensitivity_index(r2_raw, r2_resid)
 
+            rng = np.random.default_rng(RANDOM_STATE)
+            n_boot = 1000
+            boot_r2_raw = np.empty(n_boot)
+            boot_r2_resid = np.empty(n_boot)
+            n_ = len(log_agb)
+            for b in range(n_boot):
+                idx = rng.integers(0, n_, n_)
+                boot_r2_raw[b] = r2_score_np(log_agb[idx], pred_raw[idx])
+                boot_r2_resid[b] = r2_score_np(resid[idx], pred_resid[idx])
+            r2_raw_ci = [round(float(np.percentile(boot_r2_raw, 2.5)), 4),
+                         round(float(np.percentile(boot_r2_raw, 97.5)), 4)]
+            r2_resid_ci = [round(float(np.percentile(boot_r2_resid, 2.5)), 4),
+                           round(float(np.percentile(boot_r2_resid, 97.5)), 4)]
+
             log_area = np.log1p(fdf["bbox_area_m2"].values)
             per_feat = {}
             for c in cols:
@@ -188,7 +202,9 @@ def main():
             result["gabor_rppt"][label] = {
                 "n_features": len(cols),
                 "r2_raw": round(float(r2_raw), 4),
+                "r2_raw_ci95": r2_raw_ci,
                 "r2_resid": round(float(r2_resid), 4),
+                "r2_resid_ci95": r2_resid_ci,
                 "lsi": round(float(lsi), 4) if not np.isnan(lsi) else None,
                 "lsi_note": "undefined (R2_raw below LSI validity floor)" if np.isnan(lsi) else None,
                 "per_feature": per_feat,

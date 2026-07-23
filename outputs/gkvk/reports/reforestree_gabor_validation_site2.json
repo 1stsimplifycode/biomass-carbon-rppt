@@ -28,7 +28,15 @@
     "same_pixel_kernels_3_8_21px": {
       "n_features": 12,
       "r2_raw": -0.3341,
+      "r2_raw_ci95": [
+        -0.7262,
+        -0.1507
+      ],
       "r2_resid": -0.3346,
+      "r2_resid_ci95": [
+        -0.7272,
+        -0.1504
+      ],
       "lsi": null,
       "lsi_note": "undefined (R2_raw below LSI validity floor)",
       "per_feature": {
@@ -85,7 +93,15 @@
     "crown_relative_matched_kernels_29_77_201px": {
       "n_features": 12,
       "r2_raw": -0.0665,
+      "r2_raw_ci95": [
+        -0.5369,
+        0.1473
+      ],
       "r2_resid": -0.0656,
+      "r2_resid_ci95": [
+        -0.5365,
+        0.1478
+      ],
       "lsi": null,
       "lsi_note": "undefined (R2_raw below LSI validity floor)",
       "per_feature": {

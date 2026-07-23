@@ -195,6 +195,22 @@ def main():
             r2_resid = r2_score_np(resid, pred_resid)
             lsi = leakage_sensitivity_index(r2_raw, r2_resid)
 
+            # Bootstrap CIs (added in response to external peer review: Table 5's
+            # small-n point estimates need an uncertainty interval, not just a sign).
+            rng = np.random.default_rng(RANDOM_STATE)
+            n_boot = 1000
+            boot_r2_raw = np.empty(n_boot)
+            boot_r2_resid = np.empty(n_boot)
+            n_ = len(log_agb)
+            for b in range(n_boot):
+                idx = rng.integers(0, n_, n_)
+                boot_r2_raw[b] = r2_score_np(log_agb[idx], pred_raw[idx])
+                boot_r2_resid[b] = r2_score_np(resid[idx], pred_resid[idx])
+            r2_raw_ci = [round(float(np.percentile(boot_r2_raw, 2.5)), 4),
+                         round(float(np.percentile(boot_r2_raw, 97.5)), 4)]
+            r2_resid_ci = [round(float(np.percentile(boot_r2_resid, 2.5)), 4),
+                           round(float(np.percentile(boot_r2_resid, 97.5)), 4)]
+
             # Per-feature PDS/RBIS using the first (0-degree) orientation of each wavelength
             log_area = np.log1p(fdf["bbox_area_m2"].values)
             per_feat = {}
@@ -210,7 +226,9 @@ def main():
                 "n": int(n_final),
                 "cv_folds": int(max(2, cv)),
                 "r2_raw": round(float(r2_raw), 4),
+                "r2_raw_ci95": r2_raw_ci,
                 "r2_resid": round(float(r2_resid), 4),
+                "r2_resid_ci95": r2_resid_ci,
                 "lsi": round(float(lsi), 4),
                 "per_feature": per_feat,
             }

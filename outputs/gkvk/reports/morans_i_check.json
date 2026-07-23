@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "n": 10483,
+    "k": 8,
+    "method": "k=8 nearest-neighbour contiguity, Moran's I"
+  },
+  "allometric_residual": {
+    "morans_i": 0.2325,
+    "expected_null": -0.0001,
+    "permutation": {
+      "n_permutations": 999,
+      "null_mean": -0.0003,
+      "null_std": 0.0046,
+      "p_value": 0.001
+    }
+  },
+  "gabor_oof_residual": {
+    "morans_i": 0.1469,
+    "expected_null": -0.0001,
+    "permutation": {
+      "n_permutations": 999,
+      "null_mean": 0.0002,
+      "null_std": 0.0048,
+      "p_value": 0.001
+    }
+  },
+  "vi_ensemble_15_oof_residual_full_sample": {
+    "morans_i": 0.068,
+    "expected_null": -0.0001,
+    "permutation": {
+      "n_permutations": 999,
+      "null_mean": -0.0002,
+      "null_std": 0.0048,
+      "p_value": 0.001
+    }
+  },
+  "vi_ensemble_15_oof_residual_non_mango": {
+    "morans_i": 0.0025,
+    "expected_null": -0.0001,
+    "permutation": {
+      "n_permutations": 999,
+      "null_mean": -0.0003,
+      "null_std": 0.0053,
+      "p_value": 0.299
+    }
+  }
+}

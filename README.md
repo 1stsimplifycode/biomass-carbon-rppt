@@ -126,9 +126,7 @@ biomass_carbon_estimation/
 ├── run_tests.bat               # Windows: run pytest
 ├── requirements.txt
 ├── environment.yml
-├── PROJECT_PLAN.md
-├── TODO.md
-└── RESEARCH_LOG.md
+└── archive/                    # Superseded documents and internal process records
 ```
 
 ## Pipeline Phases

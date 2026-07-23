@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "n_samples": 10483,
+    "n_boot": 1000,
+    "n_permutations": 999,
+    "models": [
+      "ridge",
+      "elasticnet",
+      "rf",
+      "xgboost",
+      "lightgbm"
+    ],
+    "random_state": 42,
+    "purpose": "Reviewer Major Issue 1 follow-up: extend annotation-leakage check from json_exg_mean alone to the full 15-feature vegetation-index ensemble, and test baseline specification sensitivity (Priority 2)."
+  },
+  "baseline_variants": {
+    "area_diam": {
+      "r2": 0.9974,
+      "description": "log(AGB) ~ log(area) + log(diameter)"
+    },
+    "area_diam_species_additive": {
+      "r2": 0.99983,
+      "description": "log(AGB) ~ log(area) + log(diameter) + species (additive dummies)"
+    },
+    "per_species_fit": {
+      "r2": 0.99989,
+      "description": "separate log(AGB) ~ log(area) + log(diameter) OLS fit per species"
+    },
+    "area_diam_species_interaction": {
+      "r2": 0.99986,
+      "description": "log(AGB) ~ log(area) + log(diameter) + species + species:log(area)"
+    },
+    "area_diam_non_mango_subgroup": {
+      "r2": 0.99896,
+      "n": 8578,
+      "description": "log(AGB) ~ log(area) + log(diameter), refit on non-mango crowns only"
+    }
+  },
+  "per_feature_sweep": {
+    "vi_BI_mean": {
+      "pds_full": 0.9,
+      "rbis_area_diam_full": 0.0185,
+      "rbis_area_diam_species_additive_full": 0.0017,
+      "rbis_per_species_fit_full": 0.0031,
+      "rbis_area_diam_species_interaction_full": 0.0026,
+      "rbis_area_diam_non_mango_subgroup": 0.008
+    },
+    "vi_CIVE_mean": {
+      "pds_full": 0.8136,
+      "rbis_area_diam_full": 0.2742,
+      "rbis_area_diam_species_additive_full": 0.0001,
+      "rbis_per_species_fit_full": 0.0008,
+      "rbis_area_diam_species_interaction_full": 0.0008,
+      "rbis_area_diam_non_mango_subgroup": 0.0054
+    },
+    "vi_ExGR_mean": {
+      "pds_full": 0.8493,
+      "rbis_area_diam_full": 0.1761,
+      "rbis_area_diam_species_additive_full": 0.001,
+      "rbis_per_species_fit_full": 0.003,
+      "rbis_area_diam_species_interaction_full": 0.0025,
+      "rbis_area_diam_non_mango_subgroup": 0.0096
+    },
+    "vi_ExG_mean": {
+      "pds_full": 0.8014,
+      "rbis_area_diam_full": 0.277,
+      "rbis_area_diam_species_additive_full": 0.0,
+      "rbis_per_species_fit_full": 0.0004,
+      "rbis_area_diam_species_interaction_full": 0.0005,
+      "rbis_area_diam_non_mango_subgroup": 0.0036
+    },
+    "vi_GLI_mean": {
+      "pds_full": 0.8564,
+      "rbis_area_diam_full": 0.1298,
+      "rbis_area_diam_species_additive_full": 0.0003,
+      "rbis_per_species_fit_full": 0.0018,
+      "rbis_area_diam_species_interaction_full": 0.0014,
+      "rbis_area_diam_non_mango_subgroup": 0.0046
+    },
+    "vi_MGRVI_mean": {
+      "pds_full": 0.8712,
+      "rbis_area_diam_full": 0.0945,
+      "rbis_area_diam_species_additive_full": 0.0002,
+      "rbis_per_species_fit_full": 0.0016,
+      "rbis_area_diam_species_interaction_full": 0.0012,
+      "rbis_area_diam_non_mango_subgroup": 0.0048
+    },
+    "vi_NGRDI_mean": {
+      "pds_full": 0.8669,
+      "rbis_area_diam_full": 0.0915,
+      "rbis_area_diam_species_additive_full": 0.0001,
+      "rbis_per_species_fit_full": 0.0016,
+      "rbis_area_diam_species_interaction_full": 0.0011,
+      "rbis_area_diam_non_mango_subgroup": 0.0043
+    },
+    "vi_NRDI_mean": {
+      "pds_full": 0.9055,
+      "rbis_area_diam_full": 0.004,
+      "rbis_area_diam_species_additive_full": 0.0,
+      "rbis_per_species_fit_full": 0.0003,
+      "rbis_area_diam_species_interaction_full": 0.0001,
+      "rbis_area_diam_non_mango_subgroup": 0.0009
+    },
+    "vi_RGBVI_mean": {
+      "pds_full": 0.8613,
+      "rbis_area_diam_full": 0.1308,
+      "rbis_area_diam_species_additive_full": 0.0003,
+      "rbis_per_species_fit_full": 0.0017,
+      "rbis_area_diam_species_interaction_full": 0.0014,
+      "rbis_area_diam_non_mango_subgroup": 0.0051
+    },
+    "vi_SAVI_p_mean": {
+      "pds_full": 0.8536,
+      "rbis_area_diam_full": 0.1454,
+      "rbis_area_diam_species_additive_full": 0.0003,
+      "rbis_per_species_fit_full": 0.0023,
+      "rbis_area_diam_species_interaction_full": 0.0017,
+      "rbis_area_diam_non_mango_subgroup": 0.0058
+    },
+    "vi_SI_mean": {
+      "pds_full": 0.8733,
+      "rbis_area_diam_full": 0.0981,
+      "rbis_area_diam_species_additive_full": 0.0003,
+      "rbis_per_species_fit_full": 0.0011,
+      "rbis_area_diam_species_interaction_full": 0.0011,
+      "rbis_area_diam_non_mango_subgroup": 0.0038
+    },
+    "vi_TGI_mean": {
+      "pds_full": 0.7885,
+      "rbis_area_diam_full": 0.2537,
+      "rbis_area_diam_species_additive_full": 0.0,
+      "rbis_per_species_fit_full": 0.0001,
+      "rbis_area_diam_species_interaction_full": 0.0002,
+      "rbis_area_diam_non_mango_subgroup": 0.0018
+    },
+    "vi_VARI_mean": {
+      "pds_full": 0.7247,
+      "rbis_area_diam_full": 0.0,
+      "rbis_area_diam_species_additive_full": 0.0,
+      "rbis_per_species_fit_full": 0.0,
+      "rbis_area_diam_species_interaction_full": 0.0,
+      "rbis_area_diam_non_mango_subgroup": 0.0001
+    },
+    "vi_VDVI_mean": {
+      "pds_full": 0.8564,
+      "rbis_area_diam_full": 0.1298,
+      "rbis_area_diam_species_additive_full": 0.0003,
+      "rbis_per_species_fit_full": 0.0018,
+      "rbis_area_diam_species_interaction_full": 0.0014,
+      "rbis_area_diam_non_mango_subgroup": 0.0046
+    },
+    "vi_VEG_mean": {
+      "pds_full": 0.4282,
+      "rbis_area_diam_full": 0.0286,
+      "rbis_area_diam_species_additive_full": 0.0002,
+      "rbis_per_species_fit_full": 0.0015,
+      "rbis_area_diam_species_interaction_full": 0.0013,
+      "rbis_area_diam_non_mango_subgroup": 0.0008
+    },
+    "json_exg_mean": {
+      "pds_full": 0.7775,
+      "rbis_area_diam_full": 0.272,
+      "rbis_area_diam_species_additive_full": 0.0,
+      "rbis_per_species_fit_full": 0.0004,
+      "rbis_area_diam_species_interaction_full": 0.0004,
+      "rbis_area_diam_non_mango_subgroup": 0.0009
+    }
+  },
+  "group_level": {
+    "full_sample": {
+      "ridge": {
+        "r2_raw": 0.2082,
+        "r2_raw_ci95": [
+          0.1933,
+          0.2227
+        ],
+        "r2_resid": 0.2901,
+        "r2_resid_ci95": [
+          0.2716,
+          0.3072
+        ],
+        "lsi": -0.3934,
+        "lsi_ci95": [
+          -0.5275,
+          -0.2649
+        ]
+      },
+      "elasticnet": {
+        "r2_raw": 0.1372,
+        "r2_raw_ci95": [
+          0.1248,
+          0.1492
+        ],
+        "r2_resid": 0.2642,
+        "r2_resid_ci95": [
+          0.2503,
+          0.2778
+        ],
+        "lsi": -0.9257,
+        "lsi_ci95": [
+          -1.1397,
+          -0.7535
+        ]
+      },
+      "rf": {
+        "r2_raw": 0.5348,
+        "r2_raw_ci95": [
+          0.5196,
+          0.5495
+        ],
+        "r2_resid": 0.4382,
+        "r2_resid_ci95": [
+          0.4161,
+          0.4599
+        ],
+        "lsi": 0.1806,
+        "lsi_ci95": [
+          0.1321,
+          0.2243
+        ]
+      },
+      "xgboost": {
+        "r2_raw": 0.5589,
+        "r2_raw_ci95": [
+          0.5443,
+          0.5747
+        ],
+        "r2_resid": 0.4266,
+        "r2_resid_ci95": [
+          0.404,
+          0.4505
+        ],
+        "lsi": 0.2366,
+        "lsi_ci95": [
+          0.1895,
+          0.2784
+        ]
+      },
+      "lightgbm": {
+        "r2_raw": 0.5689,
+        "r2_raw_ci95": [
+          0.5547,
+          0.5839
+        ],
+        "r2_resid": 0.4381,
+        "r2_resid_ci95": [
+          0.4168,
+          0.4605
+        ],
+        "lsi": 0.2299,
+        "lsi_ci95": [
+          0.1872,
+          0.2709
+        ]
+      }
+    },
+    "non_mango_subgroup": {
+      "ridge": {
+        "n": 8578,
+        "r2_raw": 0.2007,
+        "r2_raw_ci95": [
+          0.1847,
+          0.2158
+        ],
+        "r2_resid": 0.0098,
+        "r2_resid_ci95": [
+          0.0028,
+          0.0163
+        ],
+        "lsi": 0.951,
+        "lsi_ci95": [
+          0.9179,
+          0.9862
+        ]
+      },
+      "elasticnet": {
+        "n": 8578,
+        "r2_raw": 0.1094,
+        "r2_raw_ci95": [
+          0.0955,
+          0.1221
+        ],
+        "r2_resid": -0.0001,
+        "r2_resid_ci95": [
+          -0.0007,
+          0.0
+        ],
+        "lsi": 1.0,
+        "lsi_ci95": [
+          0.9999,
+          1.0
+        ]
+      },
+      "rf": {
+        "n": 8578,
+        "r2_raw": 0.5636,
+        "r2_raw_ci95": [
+          0.5483,
+          0.5786
+        ],
+        "r2_resid": -0.0399,
+        "r2_resid_ci95": [
+          -0.062,
+          -0.0199
+        ],
+        "lsi": 1.0,
+        "lsi_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "xgboost": {
+        "n": 8578,
+        "r2_raw": 0.5927,
+        "r2_raw_ci95": [
+          0.5777,
+          0.6074
+        ],
+        "r2_resid": -0.0776,
+        "r2_resid_ci95": [
+          -0.1044,
+          -0.0526
+        ],
+        "lsi": 1.0,
+        "lsi_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "lightgbm": {
+        "n": 8578,
+        "r2_raw": 0.5974,
+        "r2_raw_ci95": [
+          0.5825,
+          0.6116
+        ],
+        "r2_resid": -0.0553,
+        "r2_resid_ci95": [
+          -0.0784,
+          -0.0334
+        ],
+        "lsi": 1.0,
+        "lsi_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "permutation_tests": {
+    "vi_ensemble_15_full_sample": {
+      "target": "allometric_residuals",
+      "model": "ridge",
+      "r2_observed": 0.2901,
+      "null_mean": -0.0016,
+      "null_std": 0.0008,
+      "p_value": 0.001,
+      "n_permutations": 999
+    },
+    "vi_ensemble_15_non_mango_subgroup": {
+      "target": "allometric_residuals_non_mango",
+      "model": "ridge",
+      "r2_observed": 0.0098,
+      "null_mean": -0.002,
+      "null_std": 0.001,
+      "p_value": 0.001,
+      "n_permutations": 999
+    }
+  }
+}

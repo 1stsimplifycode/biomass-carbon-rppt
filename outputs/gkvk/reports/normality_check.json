@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "n": 10483,
+    "target": "allometric_baseline_residual (log-log OLS, area+diameter vs AGB)",
+    "note": "scipy.stats.shapiro flags computed p-value as potentially inaccurate for N>5000; Anderson-Darling is the primary test here for that reason."
+  },
+  "anderson_darling": {
+    "statistic": 622.7385,
+    "critical_value_5pct": 0.752,
+    "reject_normality_5pct": true,
+    "critical_values_all": {
+      "15.0pct": 0.561,
+      "10.0pct": 0.631,
+      "5.0pct": 0.752,
+      "2.5pct": 0.873,
+      "1.0pct": 1.035
+    }
+  },
+  "shapiro_wilk": {
+    "statistic": 0.871174,
+    "p_value": 2.2546179380902577e-68,
+    "caveat": "N > 5000: scipy reports this p-value may not be accurate."
+  },
+  "skewness": 0.3567,
+  "excess_kurtosis": 0.0164
+}

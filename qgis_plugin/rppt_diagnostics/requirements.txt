@@ -1,0 +1,14 @@
+# Packages the vendored core/ needs that QGIS's bundled Python does NOT ship
+# by default (verified empirically against QGIS 3.44.11: numpy, scipy,
+# matplotlib, and osgeo.gdal are already present -- do not list or reinstall
+# them here, see adapters/dependency_check.py).
+#
+# scikit-image is deliberately NOT listed: it is not actually imported
+# anywhere in this plugin (core/geometry.py uses scipy.spatial.ConvexHull,
+# not skimage.measure.regionprops -- see dependency_check.py's docstring).
+#
+# Deliberately excludes xgboost, lightgbm, shap, streamlit, plotly -- not
+# needed for the Ridge-only on-demand diagnostic path (those support the
+# manuscript's extended 5-model/bootstrap analysis, out of scope for MVP).
+scikit-learn
+opencv-python-headless

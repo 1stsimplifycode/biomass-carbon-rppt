@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "n_samples": 10483,
+    "n_permutations": 999,
+    "cv_folds": 5,
+    "model": "ridge",
+    "target": "allometric_residuals"
+  },
+  "gabor_all": {
+    "r2_observed": 0.0373,
+    "null_mean": -0.0017,
+    "null_std": 0.0007,
+    "p_value": 0.001,
+    "n_permutations": 999
+  },
+  "vi_ensemble": {
+    "r2_observed": 0.2976,
+    "null_mean": -0.0017,
+    "null_std": 0.0008,
+    "p_value": 0.001,
+    "n_permutations": 999
+  },
+  "vi_no_exg": {
+    "r2_observed": 0.2901,
+    "null_mean": -0.0016,
+    "null_std": 0.0008,
+    "p_value": 0.001,
+    "n_permutations": 999
+  },
+  "json_exg": {
+    "r2_observed": 0.2717,
+    "null_mean": -0.0003,
+    "null_std": 0.0003,
+    "p_value": 0.001,
+    "n_permutations": 999
+  }
+}

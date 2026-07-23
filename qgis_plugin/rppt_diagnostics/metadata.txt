@@ -1,0 +1,16 @@
+[general]
+name=RPPT Leakage Diagnostics
+qgisMinimumVersion=3.28
+description=Run the Residual Predictive Power Test (RPPT) on a user-supplied orthomosaic and crown-polygon layer to diagnose whether a spectral/texture feature's predictive power on tree biomass is a crown-geometry proxy rather than genuine biological signal.
+about=Companion tool to "A diagnostic framework for allometric leakage in image-derived individual tree biomass models: the Residual Predictive Power Test" (target venue: iForest - Biogeosciences and Forestry). Wraps the manuscript's diagnostic pipeline (src/evaluation/leakage_metrics.py) for on-demand, single-run use in QGIS's Processing Toolbox. Needs scikit-learn and opencv-python-headless, which are not bundled with QGIS by default -- use the "RPPT: Check/Install Dependencies..." menu action before first use.
+version=0.1.0
+author=Anindya Gupta
+email=gupta.anindya.01@gmail.com
+tracker=https://github.com/1stsimplifycode/biomass-carbon-rppt/issues
+repository=https://github.com/1stsimplifycode/biomass-carbon-rppt
+homepage=https://github.com/1stsimplifycode/biomass-carbon-rppt
+category=Analysis
+tags=biomass,carbon,remote sensing,forestry,leakage,diagnostics,tree crown,allometry
+experimental=True
+deprecated=False
+hasProcessingProvider=yes

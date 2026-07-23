@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "n": 10483
+  },
+  "labels": {
+    "original_species_allometry": {
+      "mean_kg": 588.82,
+      "total_Mg": 6172.6
+    },
+    "real_jucker_2017": {
+      "mean_kg": 13700.63,
+      "total_Mg": 143623.7,
+      "correlation_log_scale": 0.9985
+    }
+  },
+  "gabor": {},
+  "vi_ensemble_15": {},
+  "original": {
+    "allometric_r2": 0.9974,
+    "allometric_r2_non_mango": 0.999,
+    "models": {},
+    "gabor": {
+      "ridge": {
+        "full_sample": {
+          "r2_raw": 0.2196,
+          "r2_resid": 0.0373,
+          "lsi": 0.8302
+        },
+        "non_mango": {
+          "r2_raw": 0.2131,
+          "r2_resid": 0.0028,
+          "lsi": 0.987
+        }
+      },
+      "rf": {
+        "full_sample": {
+          "r2_raw": 0.8552,
+          "r2_resid": 0.0545,
+          "lsi": 0.9363
+        },
+        "non_mango": {
+          "r2_raw": 0.8761,
+          "r2_resid": 0.0363,
+          "lsi": 0.9586
+        }
+      }
+    },
+    "vi_ensemble_15": {
+      "ridge": {
+        "full_sample": {
+          "r2_raw": 0.2082,
+          "r2_resid": 0.2901,
+          "lsi": -0.3934
+        },
+        "non_mango": {
+          "r2_raw": 0.2007,
+          "r2_resid": 0.0098,
+          "lsi": 0.951
+        }
+      },
+      "rf": {
+        "full_sample": {
+          "r2_raw": 0.5354,
+          "r2_resid": 0.4385,
+          "lsi": 0.181
+        },
+        "non_mango": {
+          "r2_raw": 0.564,
+          "r2_resid": -0.0395,
+          "lsi": 1.0
+        }
+      }
+    }
+  },
+  "real_jucker": {
+    "allometric_r2": 0.9997,
+    "allometric_r2_non_mango": 0.9997,
+    "models": {},
+    "gabor": {
+      "ridge": {
+        "full_sample": {
+          "r2_raw": 0.2178,
+          "r2_resid": 0.2531,
+          "lsi": -0.1618
+        },
+        "non_mango": {
+          "r2_raw": 0.209,
+          "r2_resid": 0.2684,
+          "lsi": -0.2847
+        }
+      },
+      "rf": {
+        "full_sample": {
+          "r2_raw": 0.8614,
+          "r2_resid": 0.4974,
+          "lsi": 0.4225
+        },
+        "non_mango": {
+          "r2_raw": 0.8779,
+          "r2_resid": 0.4975,
+          "lsi": 0.4333
+        }
+      }
+    },
+    "vi_ensemble_15": {
+      "ridge": {
+        "full_sample": {
+          "r2_raw": 0.1961,
+          "r2_resid": 0.0052,
+          "lsi": 0.9733
+        },
+        "non_mango": {
+          "r2_raw": 0.1984,
+          "r2_resid": 0.0127,
+          "lsi": 0.9361
+        }
+      },
+      "rf": {
+        "full_sample": {
+          "r2_raw": 0.5303,
+          "r2_resid": -0.0089,
+          "lsi": 1.0
+        },
+        "non_mango": {
+          "r2_raw": 0.561,
+          "r2_resid": -0.0111,
+          "lsi": 1.0
+        }
+      }
+    }
+  }
+}
